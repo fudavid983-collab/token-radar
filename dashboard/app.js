@@ -23,8 +23,9 @@ if (snapshot) {
 
   function render() {
     const sorted = [...top50].sort((a, b) => {
-      const left = sortKey === 'fdv' ? a.potentialFdv.low : a[sortKey]
-      const right = sortKey === 'fdv' ? b.potentialFdv.low : b[sortKey]
+      const key = sortKey === 'fdv' ? 'fdvLow' : sortKey
+      const left = a[key]
+      const right = b[key]
       const comparison = typeof left === 'number' ? left - right : left.localeCompare(right, 'en')
       return direction * comparison || a.rank - b.rank
     })
@@ -33,13 +34,16 @@ if (snapshot) {
       const tr = document.createElement('tr')
       const values = [
         row.rank, row.name, row.category, row.score.toFixed(2), money.format(row.tvl), row.twin,
-        `${money.format(row.potentialFdv.low)} – ${money.format(row.potentialFdv.high)}`
+        `${money.format(row.fdvLow)} – ${money.format(row.fdvHigh)}`
       ]
       for (const [index, value] of values.entries()) {
         const cell = tr.insertCell()
         cell.textContent = value
         if ([3, 4, 6].includes(index)) cell.className = 'numeric'
-        if (index === 3) cell.title = `Observed dimensions cover ${row.weightUsed}% of scoring weight`
+        if (index === 3) {
+          cell.title = `Observed dimensions cover ${row.weightUsed}% of scoring weight`
+          if (row.missingDimensions.length) cell.title += `. Missing: ${row.missingDimensions.join(', ')}`
+        }
       }
       return tr
     }))

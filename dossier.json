@@ -86930,7 +86930,12 @@
         "readiness"
       ],
       "valuation": null,
-      "missingReason": "No CDP Manager peer in the snapshot with TVL ≥ $1M passing the status/category filters and a positive circulating market cap. No supported alternative multiple in the saved data."
+      "missingReason": "No CDP Manager peer in the snapshot with TVL ≥ $1M passing the status/category filters and a positive circulating market cap. No supported alternative multiple in the saved data.",
+      "airdropScenario": {
+        "low": null,
+        "high": null,
+        "reason": "暂无对标，无法估算"
+      }
     },
     {
       "slug": "symbiotic",
@@ -86969,7 +86974,12 @@
       "feesAdapter": "symbiotic",
       "missingDimensions": [],
       "valuation": null,
-      "missingReason": "No Collateral Markets peer in the snapshot with TVL ≥ $1M passing the status/category filters and a positive circulating market cap. No supported alternative multiple in the saved data."
+      "missingReason": "No Collateral Markets peer in the snapshot with TVL ≥ $1M passing the status/category filters and a positive circulating market cap. No supported alternative multiple in the saved data.",
+      "airdropScenario": {
+        "low": null,
+        "high": null,
+        "reason": "暂无对标，无法估算"
+      }
     },
     {
       "slug": "figure-markets-exchange",
@@ -87008,7 +87018,12 @@
       "feesAdapter": "figure-markets",
       "missingDimensions": [],
       "valuation": null,
-      "missingReason": "No OTC Marketplace peer in the snapshot with TVL ≥ $1M passing the status/category filters and a positive circulating market cap. No supported alternative multiple in the saved data."
+      "missingReason": "No OTC Marketplace peer in the snapshot with TVL ≥ $1M passing the status/category filters and a positive circulating market cap. No supported alternative multiple in the saved data.",
+      "airdropScenario": {
+        "low": null,
+        "high": null,
+        "reason": "暂无对标，无法估算"
+      }
     },
     {
       "slug": "firelight",
@@ -87049,7 +87064,12 @@
         "monetization"
       ],
       "valuation": null,
-      "missingReason": "No Insurance peer in the snapshot with TVL ≥ $1M passing the status/category filters and a positive circulating market cap. No supported alternative multiple in the saved data."
+      "missingReason": "No Insurance peer in the snapshot with TVL ≥ $1M passing the status/category filters and a positive circulating market cap. No supported alternative multiple in the saved data.",
+      "airdropScenario": {
+        "low": null,
+        "high": null,
+        "reason": "暂无对标，无法估算"
+      }
     },
     {
       "slug": "mezo-earn",
@@ -87090,7 +87110,12 @@
         "monetization"
       ],
       "valuation": null,
-      "missingReason": "No Governance Incentives peer in the snapshot with TVL ≥ $1M passing the status/category filters and a positive circulating market cap. No supported alternative multiple in the saved data."
+      "missingReason": "No Governance Incentives peer in the snapshot with TVL ≥ $1M passing the status/category filters and a positive circulating market cap. No supported alternative multiple in the saved data.",
+      "airdropScenario": {
+        "low": null,
+        "high": null,
+        "reason": "暂无对标，无法估算"
+      }
     },
     {
       "slug": "rysk-v12",
@@ -87131,7 +87156,12 @@
         "monetization"
       ],
       "valuation": null,
-      "missingReason": "No Options Vault peer in the snapshot with TVL ≥ $1M passing the status/category filters and a positive circulating market cap. No supported alternative multiple in the saved data."
+      "missingReason": "No Options Vault peer in the snapshot with TVL ≥ $1M passing the status/category filters and a positive circulating market cap. No supported alternative multiple in the saved data.",
+      "airdropScenario": {
+        "low": null,
+        "high": null,
+        "reason": "暂无对标，无法估算"
+      }
     },
     {
       "slug": "plasma-one",
@@ -87172,7 +87202,12 @@
         "readiness"
       ],
       "valuation": null,
-      "missingReason": "No Crypto Card Issuer peer in the snapshot with TVL ≥ $1M passing the status/category filters and a positive circulating market cap. No supported alternative multiple in the saved data."
+      "missingReason": "No Crypto Card Issuer peer in the snapshot with TVL ≥ $1M passing the status/category filters and a positive circulating market cap. No supported alternative multiple in the saved data.",
+      "airdropScenario": {
+        "low": null,
+        "high": null,
+        "reason": "暂无对标，无法估算"
+      }
     },
     {
       "slug": "gondi-v3",
@@ -87211,7 +87246,12 @@
       "feesAdapter": "gondi-v3",
       "missingDimensions": [],
       "valuation": null,
-      "missingReason": "No NFT Lending peer in the snapshot with TVL ≥ $1M passing the status/category filters and a positive circulating market cap. No supported alternative multiple in the saved data."
+      "missingReason": "No NFT Lending peer in the snapshot with TVL ≥ $1M passing the status/category filters and a positive circulating market cap. No supported alternative multiple in the saved data.",
+      "airdropScenario": {
+        "low": null,
+        "high": null,
+        "reason": "暂无对标，无法估算"
+      }
     },
     {
       "slug": "ensuro",
@@ -87250,7 +87290,12 @@
       "feesAdapter": "ensuro",
       "missingDimensions": [],
       "valuation": null,
-      "missingReason": "No Insurance peer in the snapshot with TVL ≥ $1M passing the status/category filters and a positive circulating market cap. No supported alternative multiple in the saved data."
+      "missingReason": "No Insurance peer in the snapshot with TVL ≥ $1M passing the status/category filters and a positive circulating market cap. No supported alternative multiple in the saved data.",
+      "airdropScenario": {
+        "low": null,
+        "high": null,
+        "reason": "暂无对标，无法估算"
+      }
     },
     {
       "slug": "tokenworks",
@@ -87289,7 +87334,12 @@
       "feesAdapter": "token-works",
       "missingDimensions": [],
       "valuation": null,
-      "missingReason": "No NFT Automated Strategies peer in the snapshot with TVL ≥ $1M passing the status/category filters and a positive circulating market cap. No supported alternative multiple in the saved data."
+      "missingReason": "No NFT Automated Strategies peer in the snapshot with TVL ≥ $1M passing the status/category filters and a positive circulating market cap. No supported alternative multiple in the saved data.",
+      "airdropScenario": {
+        "low": null,
+        "high": null,
+        "reason": "暂无对标，无法估算"
+      }
     },
     {
       "slug": "etherflip",
@@ -87330,7 +87380,12 @@
         "monetization"
       ],
       "valuation": null,
-      "missingReason": "No Luck Games peer in the snapshot with TVL ≥ $1M passing the status/category filters and a positive circulating market cap. No supported alternative multiple in the saved data."
+      "missingReason": "No Luck Games peer in the snapshot with TVL ≥ $1M passing the status/category filters and a positive circulating market cap. No supported alternative multiple in the saved data.",
+      "airdropScenario": {
+        "low": null,
+        "high": null,
+        "reason": "暂无对标，无法估算"
+      }
     },
     {
       "slug": "katana",
@@ -87371,7 +87426,12 @@
         "monetization"
       ],
       "valuation": null,
-      "missingReason": "No Options Vault peer in the snapshot with TVL ≥ $1M passing the status/category filters and a positive circulating market cap. No supported alternative multiple in the saved data."
+      "missingReason": "No Options Vault peer in the snapshot with TVL ≥ $1M passing the status/category filters and a positive circulating market cap. No supported alternative multiple in the saved data.",
+      "airdropScenario": {
+        "low": null,
+        "high": null,
+        "reason": "暂无对标，无法估算"
+      }
     }
   ],
   "entries": [
@@ -87481,41 +87541,56 @@
       },
       "farming": {
         "status": "conditional_checklist",
+        "guide": "https://app.morpho.org/base/vault/0xeE8F4eC5672F09119b96Ab6fB59C27E1b7e44b61/gauntlet-usdc-prime",
+        "tiers": {
+          "P0": {
+            "label": "必做 · Essential",
+            "description": "Identify the exact product and verify one entry or unsigned preview."
+          },
+          "P1": {
+            "label": "加分 · Bonus",
+            "description": "Check the exposures, activity or rewards specific to the position."
+          },
+          "P2": {
+            "label": "进阶 · Advanced",
+            "description": "Test exit mechanics or an optional advanced route within the same risk budget."
+          }
+        },
         "steps": [
           {
             "tier": "P0",
-            "action": "From Gauntlet’s site, identify a public curated lending vault and record its chain, asset and contract.",
-            "cost": "No gas or funds · 10 min",
-            "verification": "Match the curator and contract on the host vault page.",
-            "risk": "Lookalike vaults and unsupported chains."
+            "action": "Open Gauntlet USDC Prime on Base in Morpho. Check the linked contract and vault version before selecting Deposit.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Match the address and Gauntlet curator on the Morpho vault page.",
+            "risk": "Prime vaults on different chains or versions can allocate to different markets."
           },
           {
             "tier": "P0",
-            "action": "If eligible, supply a small amount of the documented asset to that vault.",
-            "cost": "Approval and deposit gas · test principal · 5 min",
-            "verification": "Check your shares and the deposit receipt on the chain explorer.",
-            "risk": "Contract and underlying lending-market losses."
+            "action": "In Deposit, preview 10 USDC. Confirm only if Base, the spend approval and the share quote all match.",
+            "cost": "Gas 未公开/待核实 (approval + deposit; check wallet quote) · Capital 10 USDC example · Time 未公开/待核实",
+            "verification": "Check Your Position and the vault share mint in the Base explorer.",
+            "risk": "Underlying lending bad debt and contract failures can impair shares."
           },
           {
             "tier": "P1",
-            "action": "Inspect the vault’s individual market caps and collateral exposure.",
-            "cost": "No gas or extra funds · 10 min",
-            "verification": "Read allocations and caps on the host market dashboard.",
-            "risk": "A diversified label can conceal correlated collateral."
+            "action": "Open Exposure and inspect the top two markets by allocated USDC. Read the collateral and utilization of each.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Match allocation rows to their individual Morpho market pages.",
+            "risk": "Several markets may ultimately rely on the same collateral or oracle."
           },
           {
             "tier": "P1",
-            "action": "Redeem part of your shares into the original asset.",
-            "cost": "Redeem gas · remaining shares stay deployed · 5 min plus available liquidity",
-            "verification": "Check the redeem event and wallet balance.",
-            "risk": "Utilization can limit immediate redemption."
+            "action": "Compare Prime’s available liquidity to the 10 USDC example position in Withdraw. Record the actual withdrawable amount.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Use the Morpho withdrawal preview alongside the vault liquidity figure.",
+            "risk": "A vault can have enough assets on paper while loans remain outstanding."
           },
           {
             "tier": "P2",
-            "action": "Compare share-price changes against a same-asset uncurated lending market.",
-            "cost": "No extra funds or gas · 15 min",
-            "verification": "Compare dated vault and benchmark observations.",
-            "risk": "A short sample can exaggerate excess yield."
+            "action": "If liquid, enter 5 USDC in Withdraw. Compare the share burn to the original share mint.",
+            "cost": "Gas 未公开/待核实 (withdrawal; check wallet quote) · Capital up to 5 USDC withdrawn from the example position · Time 未公开/待核实",
+            "verification": "Match the USDC transfer and reduced share balance on Base.",
+            "risk": "Liquidity can change before inclusion and cause a revert."
           }
         ],
         "airdropScenario": {
@@ -87525,8 +87600,8 @@
             0.05,
             0.1
           ],
-          "low": 1769835.9000000001,
-          "high": 3539671.8000000003,
+          "low": 1769835.9,
+          "high": 3539671.8,
           "scope": "Hypothetical total distribution value in USD. Eligibility, issuance and individual allocations are unverified."
         }
       }
@@ -87637,41 +87712,56 @@
       },
       "farming": {
         "status": "conditional_checklist",
+        "guide": "https://vfat.io/docs/yield",
+        "tiers": {
+          "P0": {
+            "label": "必做 · Essential",
+            "description": "Identify the exact product and verify one entry or unsigned preview."
+          },
+          "P1": {
+            "label": "加分 · Bonus",
+            "description": "Check the exposures, activity or rewards specific to the position."
+          },
+          "P2": {
+            "label": "进阶 · Advanced",
+            "description": "Test exit mechanics or an optional advanced route within the same risk budget."
+          }
+        },
         "steps": [
           {
             "tier": "P0",
-            "action": "Open the official yield app and compare two Sickle-compatible pools for a chain you already use.",
-            "cost": "No gas or funds · 10 min",
-            "verification": "Check pool and deposit-token addresses in the pool details.",
-            "risk": "Quoted rewards can expire or be illiquid."
+            "action": "In Yield, select Base and filter for WETH/USDC. Choose an active pool with a Sickle deposit preview and inspect its underlying DEX and range.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Match the pool contract in the preview to that DEX’s pool details.",
+            "risk": "Two rows with the same token symbols can have different fees and ranges."
           },
           {
             "tier": "P0",
-            "action": "Use the deposit preview, then open a small Sickle position if the route and minimum output are acceptable.",
-            "cost": "Approval and entry gas · test LP principal · 5 min",
-            "verification": "Find the Sickle position in the dashboard and inspect the entry receipt.",
-            "risk": "Zap slippage, LP loss and approval risk."
+            "action": "Open that row’s Deposit action. Preview 10 USDC as a single-token zap if offered and keep the automatic settings disabled for the first position.",
+            "cost": "Gas 未公开/待核实 (approval + zap; first deposit may deploy Sickle; check wallet quote) · Capital 10 USDC example · Time 未公开/待核实",
+            "verification": "Open Positions and verify the LP position under your Sickle address.",
+            "risk": "The zap can incur swap slippage and exposure to impermanent loss."
           },
           {
             "tier": "P1",
-            "action": "Inspect pending rewards and compare their value with the compound quote.",
-            "cost": "No gas or extra funds · 5 min",
-            "verification": "Check pending tokens and route preview in the position.",
-            "risk": "Reward prices can be stale."
+            "action": "Open the Sickle position History. Compare pending rewards with the simulated output of Compound before signing.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Match claimed and pending rewards to the position and underlying pool.",
+            "risk": "Quoted reward prices can be stale for illiquid tokens."
           },
           {
             "tier": "P1",
-            "action": "If economical and supported, compound once from the position screen.",
-            "cost": "Compound gas · original principal stays deployed · 5 min",
-            "verification": "Compare position liquidity before and after the compound receipt.",
-            "risk": "Conversion fees can exceed earned rewards."
+            "action": "Use the position’s Compound action only if the preview shows net proceeds after route costs and gas. Compound the pending rewards into the same position.",
+            "cost": "Gas 未公开/待核实 (compound; check wallet quote) · Capital $0 additional principal · Time 未公开/待核实",
+            "verification": "Check the increased liquidity and the conversion swaps in History.",
+            "risk": "Gas and price impact can exceed the reward value."
           },
           {
             "tier": "P2",
-            "action": "Preview an exit, then unwind a small position into a supported withdrawal asset.",
-            "cost": "Exit gas · principal released on success · 5 min",
-            "verification": "Confirm wallet proceeds and reduced position balance.",
-            "risk": "Exit can route through thin pools."
+            "action": "Use the position’s Exit preview for 100% of the example position. Confirm the output asset and only submit if it matches the intended exit.",
+            "cost": "Gas 未公开/待核实 (exit; check wallet quote) · Capital original LP stays deployed until exit · Time 未公开/待核实",
+            "verification": "Check the Sickle history and final output token transfer to your wallet.",
+            "risk": "A single-asset exit adds conversion and slippage risk."
           }
         ],
         "airdropScenario": {
@@ -87793,41 +87883,56 @@
       },
       "farming": {
         "status": "conditional_checklist",
+        "guide": "https://help.ether.fi/en/articles/517109-how-liquid-works",
+        "tiers": {
+          "P0": {
+            "label": "必做 · Essential",
+            "description": "Identify the exact product and verify one entry or unsigned preview."
+          },
+          "P1": {
+            "label": "加分 · Bonus",
+            "description": "Check the exposures, activity or rewards specific to the position."
+          },
+          "P2": {
+            "label": "进阶 · Advanced",
+            "description": "Test exit mechanics or an optional advanced route within the same risk budget."
+          }
+        },
         "steps": [
           {
             "tier": "P0",
-            "action": "Choose a public Veda-powered vault linked by its distributor and read its asset policy.",
-            "cost": "No gas or funds · 10 min",
-            "verification": "Match distributor docs and the deployed vault address.",
-            "risk": "Different distributors have different eligibility and contracts."
+            "action": "Open ether.fi Liquid → ETH Yield, the Veda-powered product. Read the accepted-assets selector and verify the Ethereum vault.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Match LiquidETH in ether.fi’s product docs and in the asset preview.",
+            "risk": "Ether.fi Stake and Liquid ETH Yield have distinct shares and redemption paths."
           },
           {
             "tier": "P0",
-            "action": "Deposit the supported asset in a small amount if the distributor currently accepts it.",
-            "cost": "Approval and deposit gas · test principal · 5 min",
-            "verification": "Verify vault shares in the distributor app and explorer.",
-            "risk": "Contract, strategy and share-price risks."
+            "action": "In ETH Yield, open Deposit and preview $10 worth of ETH if offered. Compare input to quoted LiquidETH shares before submitting.",
+            "cost": "Gas 未公开/待核实 (deposit; check wallet quote) · Capital $10 of ETH example · Time 未公开/待核实",
+            "verification": "Check LiquidETH in the ether.fi position view and its mint on the Ethereum explorer.",
+            "risk": "ETH price and the strategy’s share price can both move."
           },
           {
             "tier": "P1",
-            "action": "Record share-price and underlying strategy allocations for the chosen product.",
-            "cost": "No gas or extra funds · 10 min",
-            "verification": "Use the distributor vault page and onchain share conversion.",
-            "risk": "Reported APY can lag realized performance."
+            "action": "Identify which Liquid ETH Yield strategy allocations carry staking or restaking exposure. Record the displayed share conversion at entry.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Use the ETH Yield strategy view and the share conversion shown in ether.fi.",
+            "risk": "Slashing or an underlying LST discount can affect the vault."
           },
           {
             "tier": "P1",
-            "action": "If exposed, preview the withdrawal path and inspect the redemption asset and timing.",
-            "cost": "No gas or extra funds · 5 min",
-            "verification": "Read the redemption preview and product terms.",
-            "risk": "Queues and fees can delay or reduce proceeds."
+            "action": "Open ETH Yield’s Withdraw flow and preview 25% of the shares. Record the payout asset and applicable queue terms.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Check the ether.fi withdrawal preview and Liquid withdrawal help page.",
+            "risk": "Share amounts and payout amounts use different units and exchange rates."
           },
           {
             "tier": "P2",
-            "action": "Test the published redemption flow with a fraction of the position.",
-            "cost": "Request and possible claim gas · shares may remain locked · active time 10 min plus queue",
-            "verification": "Check the request status and eventual wallet receipt.",
-            "risk": "Redemption terms can change with vault liquidity."
+            "action": "If the preview accepts the amount, submit the 25% withdrawal and follow its status to payout.",
+            "cost": "Gas 未公开/待核实 (request; possible claim; check wallet quote) · Capital 25% of example shares pending · Time 未公开/待核实",
+            "verification": "Check its ether.fi withdrawal status and verify the payout asset on the explorer.",
+            "risk": "Redemption can take longer when the vault has to free underlying liquidity."
           }
         ],
         "airdropScenario": {
@@ -87837,8 +87942,8 @@
             0.05,
             0.1
           ],
-          "low": 6681297.300000001,
-          "high": 13362594.600000001,
+          "low": 6681297.3,
+          "high": 13362594.6,
           "scope": "Hypothetical total distribution value in USD. Eligibility, issuance and individual allocations are unverified."
         }
       }
@@ -87949,41 +88054,56 @@
       },
       "farming": {
         "status": "conditional_checklist",
+        "guide": "https://app.morpho.org/curator/steakhouse-financial",
+        "tiers": {
+          "P0": {
+            "label": "必做 · Essential",
+            "description": "Identify the exact product and verify one entry or unsigned preview."
+          },
+          "P1": {
+            "label": "加分 · Bonus",
+            "description": "Check the exposures, activity or rewards specific to the position."
+          },
+          "P2": {
+            "label": "进阶 · Advanced",
+            "description": "Test exit mechanics or an optional advanced route within the same risk budget."
+          }
+        },
         "steps": [
           {
             "tier": "P0",
-            "action": "Find a Steakhouse-curated Morpho vault from the official site and verify its underlying loan asset.",
-            "cost": "No gas or funds · 10 min",
-            "verification": "Match the curator on Morpho and the deployed vault address.",
-            "risk": "Vaults with similar names can use different risk policies."
+            "action": "From Steakhouse’s Morpho curator page, select Steakhouse High Yield USDC Edition. Read the collateral list before using Deposit.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Match the full vault name, network and address in Steakhouse’s curator listing.",
+            "risk": "Prime and High Yield editions have different mandates."
           },
           {
             "tier": "P0",
-            "action": "Supply a small amount to the verified vault using the host interface.",
-            "cost": "Approval and supply gas · test principal · 5 min",
-            "verification": "Check the Morpho position and minted vault shares.",
-            "risk": "Borrower bad debt can reduce share value."
+            "action": "In Deposit, enter 10 USDC on the vault’s displayed network. Proceed only if the preview accepts the amount and shows the expected shares.",
+            "cost": "Gas 未公开/待核实 (approval + deposit; check wallet quote) · Capital 10 USDC example · Time 未公开/待核实",
+            "verification": "Check the Morpho position’s share balance and the matching mint event.",
+            "risk": "Borrower bad debt can pass through to vault depositors."
           },
           {
             "tier": "P1",
-            "action": "Check which collateral markets receive the largest allocations.",
-            "cost": "No gas or extra funds · 10 min",
-            "verification": "Review allocations and collateral oracles on Morpho.",
-            "risk": "Concentrated collateral and oracle failures."
+            "action": "Open the largest collateral market in Exposure. Record its oracle and liquidation loan-to-value alongside vault exposure.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Cross-check the market parameters on its Morpho page.",
+            "risk": "A common oracle or collateral issuer can concentrate liquidation risk."
           },
           {
             "tier": "P1",
-            "action": "Track one dated share-price reading alongside the displayed net APY.",
-            "cost": "No gas or extra funds · 5 min",
-            "verification": "Compare the vault analytics with the explorer share conversion.",
-            "risk": "Current APY can include transient incentives."
+            "action": "Compare the share conversion with the displayed Net APY and note any rewards included in the headline rate.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Use the vault APY breakdown and compare dated share conversion values.",
+            "risk": "Temporary incentives can inflate annualized returns."
           },
           {
             "tier": "P2",
-            "action": "Preview and execute a small redemption only if liquidity is available.",
-            "cost": "Withdrawal gas · unreleased balance remains deployed · 5 min",
-            "verification": "Confirm assets received and post-redemption shares.",
-            "risk": "Withdrawable liquidity can shrink before execution."
+            "action": "Preview withdrawing 5 USDC from High Yield, then compare its liquid USDC with the amount deployed in its largest market before submitting.",
+            "cost": "Gas 未公开/待核实 (withdrawal; check wallet quote) · Capital 5 USDC example withdrawal · Time 未公开/待核实",
+            "verification": "Check the share burn and USDC received in the transaction receipt.",
+            "risk": "Heavy utilization in the largest market can limit exit size."
           }
         ],
         "airdropScenario": {
@@ -87993,8 +88113,8 @@
             0.05,
             0.1
           ],
-          "low": 1769835.9000000001,
-          "high": 3539671.8000000003,
+          "low": 1769835.9,
+          "high": 3539671.8,
           "scope": "Hypothetical total distribution value in USD. Eligibility, issuance and individual allocations are unverified."
         }
       }
@@ -88105,41 +88225,56 @@
       },
       "farming": {
         "status": "conditional_checklist",
+        "guide": "https://app.upshift.finance/vaults/ethereum/upshift-usdc",
+        "tiers": {
+          "P0": {
+            "label": "必做 · Essential",
+            "description": "Identify the exact product and verify one entry or unsigned preview."
+          },
+          "P1": {
+            "label": "加分 · Bonus",
+            "description": "Check the exposures, activity or rewards specific to the position."
+          },
+          "P2": {
+            "label": "进阶 · Advanced",
+            "description": "Test exit mechanics or an optional advanced route within the same risk budget."
+          }
+        },
         "steps": [
           {
             "tier": "P0",
-            "action": "Compare deposit assets and redemption windows on the Upshift vault page.",
-            "cost": "No gas or funds · 10 min",
-            "verification": "Check the selected network and exact asset in the vault terms.",
-            "risk": "Cross-chain strategies add operational exposure."
+            "action": "Open the Ethereum Upshift USDC vault. Read the August OTC borrower strategy and verify the deposit and redemption assets.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Match the Upshift USDC vault page and its listed receipt token.",
+            "risk": "Overcollateralized OTC loans still carry collateral and borrower risk."
           },
           {
             "tier": "P0",
-            "action": "Supply a test amount to an open vault whose redemption window you can tolerate.",
-            "cost": "Approval and deposit gas · test principal · 5 min",
-            "verification": "Confirm receipt shares and the vault entry in the app.",
-            "risk": "Liquidity and strategy losses."
+            "action": "Select Deposit for USDC and preview 10 USDC, checking the receipt-token quote and availability before signing.",
+            "cost": "Gas 未公开/待核实 (approval + deposit; check wallet quote) · Capital 10 USDC example · Time 未公开/待核实",
+            "verification": "Check the vault position and upUSDC issuance on the Ethereum explorer.",
+            "risk": "Pauses or limits can change between preview and execution."
           },
           {
             "tier": "P1",
-            "action": "Review the vault’s cross-chain allocations and any reported yield sources.",
-            "cost": "No gas or extra funds · 10 min",
-            "verification": "Check the vault strategy breakdown and linked disclosures.",
-            "risk": "Cross-chain positions may be hard to unwind."
+            "action": "Check whether the vault quote includes any separate reward and compare it with the base lending return disclosed for the August allocation.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Reconcile the vault’s strategy disclosure with the rewards and fee panel when shown.",
+            "risk": "Headline yield can change as loans roll off."
           },
           {
             "tier": "P1",
-            "action": "Record the redemption quote and any applicable cutoff or delay.",
-            "cost": "No gas or extra funds · 5 min",
-            "verification": "Check the app withdrawal screen and vault terms.",
-            "risk": "A quote can change before settlement."
+            "action": "Open Withdraw and enter 5 USDC worth of shares without submitting. Check the expected payout currency and whether the app shows a queue.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Check the Upshift redemption quote and terms for the selected vault.",
+            "risk": "Processing and payout timing depend on the vault’s liquidity."
           },
           {
             "tier": "P2",
-            "action": "Submit a small withdrawal and monitor it through any required claim.",
-            "cost": "Withdrawal and possible claim gas · requested funds may be locked · active time 10 min plus settlement",
-            "verification": "Watch withdrawal status and verify the payout transaction.",
-            "risk": "Settlement timing can vary."
+            "action": "Submit the 5-USDC-equivalent request if supported. Check pending and claimable balances, then use Claim if the app requires it.",
+            "cost": "Gas 未公开/待核实 (request + possible claim; check wallet quote) · Capital requested shares pending payout · Time 未公开/待核实",
+            "verification": "Match the Upshift status to the final USDC wallet transfer.",
+            "risk": "A queued request ties up capital and may settle later than expected."
           }
         ],
         "airdropScenario": {
@@ -88261,41 +88396,56 @@
       },
       "farming": {
         "status": "conditional_checklist",
+        "guide": "https://docs.lagoon.finance/vault/deposit-and-withdraw-flows",
+        "tiers": {
+          "P0": {
+            "label": "必做 · Essential",
+            "description": "Identify the exact product and verify one entry or unsigned preview."
+          },
+          "P1": {
+            "label": "加分 · Bonus",
+            "description": "Check the exposures, activity or rewards specific to the position."
+          },
+          "P2": {
+            "label": "进阶 · Advanced",
+            "description": "Test exit mechanics or an optional advanced route within the same risk budget."
+          }
+        },
         "steps": [
           {
             "tier": "P0",
-            "action": "Select a public Lagoon vault after checking its curator and settlement terms.",
-            "cost": "No gas or funds · 10 min",
-            "verification": "Match the curator, vault contract and asset in the app.",
-            "risk": "Manager discretion and illiquid holdings."
+            "action": "In the Lagoon vault directory, filter for Base and USDC. Choose a public vault that displays its curator and settlement policy.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Match the wrapped vault’s address, underlying asset and curator on the Lagoon page.",
+            "risk": "Each curator can apply different access, pricing and liquidity policies."
           },
           {
             "tier": "P0",
-            "action": "Submit a small ERC-7540 deposit request if the vault is open.",
-            "cost": "Approval and request gas · funds pending settlement · 5 min",
-            "verification": "Find the pending request in the vault app and explorer.",
-            "risk": "Funds may be committed while the request waits."
+            "action": "Use the vault’s Deposit request flow with 10 USDC if accepted. Record the request hash and controller wallet.",
+            "cost": "Gas 未公开/待核实 (approval + requestDeposit; check wallet quote) · Capital 10 USDC example in pending deposit · Time 未公开/待核实",
+            "verification": "Check Pending in the app or pendingDepositRequest for your controller on the explorer.",
+            "risk": "The request may remain pending until the curator settles it."
           },
           {
             "tier": "P1",
-            "action": "After settlement, follow the app’s share claim flow if required.",
-            "cost": "Possible claim gas · original funds remain invested · 5 min plus settlement",
-            "verification": "Confirm claimable or received shares in the vault app.",
-            "risk": "Settlement NAV can differ from the preview."
+            "action": "Wait for the request to become claimable. Use Claim for the resulting shares if prompted.",
+            "cost": "Gas 未公开/待核实 (share claim if required; check wallet quote) · Capital existing 10 USDC example remains deployed · Time 未公开/待核实",
+            "verification": "Confirm claimableDepositRequest clears and shares arrive in the controller wallet.",
+            "risk": "Share issuance uses the settlement NAV, which may differ from the preview."
           },
           {
             "tier": "P1",
-            "action": "Review the withdrawal epoch and compare available liquidity with the desired redemption.",
-            "cost": "No gas or extra funds · 10 min",
-            "verification": "Check the vault’s request and settlement information.",
-            "risk": "A vault can have a long redemption cycle."
+            "action": "Compare requested USDC to shares received using the settlement conversion. Check the next redeem settlement terms.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Read the Lagoon request/claim history and share conversion at settlement.",
+            "risk": "An old NAV can overstate the amount available at the next epoch."
           },
           {
             "tier": "P2",
-            "action": "Request a partial redemption and claim assets when the app marks them available.",
-            "cost": "Request and possible claim gas · requested shares pending · active time 10 min plus queue",
-            "verification": "Confirm both request and final wallet proceeds.",
-            "risk": "Redemption settlement price and timing can vary."
+            "action": "Use Withdraw to request redemption of 25% of shares. Claim the settled assets when the app shows them as available.",
+            "cost": "Gas 未公开/待核实 (requestRedeem + claim; check wallet quote) · Capital 25% of example shares awaiting settlement · Time 未公开/待核实",
+            "verification": "Check pendingRedeemRequest, claimable status and finally the USDC transfer.",
+            "risk": "Settlement timing and NAV can both change before funds arrive."
           }
         ],
         "airdropScenario": {
@@ -88305,8 +88455,8 @@
             0.05,
             0.1
           ],
-          "low": 174444.55000000002,
-          "high": 348889.10000000003,
+          "low": 174444.55,
+          "high": 348889.1,
           "scope": "Hypothetical total distribution value in USD. Eligibility, issuance and individual allocations are unverified."
         }
       }
@@ -88417,41 +88567,56 @@
       },
       "farming": {
         "status": "conditional_checklist",
+        "guide": "https://docs.steer.finance/flagship-apps/smart-pools/how-to-invest/",
+        "tiers": {
+          "P0": {
+            "label": "必做 · Essential",
+            "description": "Identify the exact product and verify one entry or unsigned preview."
+          },
+          "P1": {
+            "label": "加分 · Bonus",
+            "description": "Check the exposures, activity or rewards specific to the position."
+          },
+          "P2": {
+            "label": "进阶 · Advanced",
+            "description": "Test exit mechanics or an optional advanced route within the same risk budget."
+          }
+        },
         "steps": [
           {
             "tier": "P0",
-            "action": "Pick a Steer liquidity vault only after checking its underlying DEX, pair and range policy.",
-            "cost": "No gas or funds · 10 min",
-            "verification": "Match the DEX pool and vault address in the official app.",
-            "risk": "Volatile pairs and narrow ranges can amplify loss."
+            "action": "In Smart Pools, enable Verified Vaults. On Base, look up WETH/USDC and choose a pool only if its DEX and active range are visible.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Match the underlying AMM pool address and strategy page.",
+            "risk": "Verified vault status does not guarantee that a range will stay active."
           },
           {
             "tier": "P0",
-            "action": "Deposit a small balanced amount of the required assets if the strategy accepts it.",
-            "cost": "Approvals and deposit gas · test LP principal · 5 min",
-            "verification": "Verify share balance and the underlying pool in the position view.",
-            "risk": "Slippage and impermanent loss."
+            "action": "Open Deposit on that Smart Pool. Enter $10 total split using the displayed deposit ratio, then check the minimum shares.",
+            "cost": "Gas 未公开/待核实 (token approvals + deposit; check wallet quote) · Capital $10 total example in two pool tokens · Time 未公开/待核实",
+            "verification": "Check Steer’s position and LP token mint.",
+            "risk": "A ratio change can leave unused tokens or cause the deposit to revert."
           },
           {
             "tier": "P1",
-            "action": "Review range placement and fee accrual after a price move.",
-            "cost": "No gas or extra funds · 10 min",
-            "verification": "Look at range information and reported fee activity in the vault.",
-            "risk": "An out-of-range position can stop earning fees."
+            "action": "In the pool detail, note the active price bands and compare them against the current tick after a price move.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Cross-check range and price on the underlying DEX pool.",
+            "risk": "Liquidity outside its range can stop earning fees."
           },
           {
             "tier": "P1",
-            "action": "Compare the position value with holding both assets using the same prices.",
-            "cost": "No gas or extra funds · 10 min",
-            "verification": "Record the pool quote and wallet-denominated value.",
-            "risk": "Gross fees can mask LP underperformance."
+            "action": "Open Steer Points if available and compare the connected address with the LP holder. Check the rules for the exact pool.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Read the Steer Points view; pool eligibility or credit that is absent is 未公开/待核实.",
+            "risk": "Points can change, expire or carry no airdrop entitlement."
           },
           {
             "tier": "P2",
-            "action": "Remove a small amount after checking the token mix and minimum received.",
-            "cost": "Withdrawal gas · remaining LP stays deployed · 5 min",
-            "verification": "Check both token transfers in the explorer.",
-            "risk": "Exit mix can differ substantially from entry mix."
+            "action": "Use Withdraw for 25% of the LP shares and check both minimum token outputs before confirming.",
+            "cost": "Gas 未公开/待核实 (withdrawal; check wallet quote) · Capital 25% of LP shares removed · Time 未公开/待核实",
+            "verification": "Reconcile both token transfers and remaining shares in the explorer.",
+            "risk": "The exit token mix can differ substantially from the original split."
           }
         ],
         "airdropScenario": {
@@ -88573,41 +88738,56 @@
       },
       "farming": {
         "status": "conditional_checklist",
+        "guide": "https://app.morpho.org/curator/clearstar",
+        "tiers": {
+          "P0": {
+            "label": "必做 · Essential",
+            "description": "Identify the exact product and verify one entry or unsigned preview."
+          },
+          "P1": {
+            "label": "加分 · Bonus",
+            "description": "Check the exposures, activity or rewards specific to the position."
+          },
+          "P2": {
+            "label": "进阶 · Advanced",
+            "description": "Test exit mechanics or an optional advanced route within the same risk budget."
+          }
+        },
         "steps": [
           {
             "tier": "P0",
-            "action": "Locate a Clearstar strategy via its official links and identify the host protocol.",
-            "cost": "No gas or funds · 10 min",
-            "verification": "Verify the named curator and contract on the host page.",
-            "risk": "A similarly named product may have a different curator."
+            "action": "Find Clearstar cbAssets Vault in Morpho on Base. Check the loan asset field before connecting.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Compare the curator listing’s vault address and USDC denomination.",
+            "risk": "Collateral names in the vault title can be mistaken for the deposit asset."
           },
           {
             "tier": "P0",
-            "action": "If the linked vault is public, test a small deposit of its specified asset.",
-            "cost": "Approval and deposit gas · test principal · 5 min",
-            "verification": "Confirm the share mint on the host explorer.",
-            "risk": "Host contracts and strategy adapters can both fail."
+            "action": "Open Deposit and preview 10 USDC in cbAssets Vault. Approve only the quoted amount if the cap has room.",
+            "cost": "Gas 未公开/待核实 (approval + deposit; check wallet quote) · Capital 10 USDC example · Time 未公开/待核实",
+            "verification": "Check Morpho Your Position and the Base mint event.",
+            "risk": "A capped or paused vault may revert."
           },
           {
             "tier": "P1",
-            "action": "Trace the largest allocation to its underlying market or adapter.",
-            "cost": "No gas or extra funds · 15 min",
-            "verification": "Compare the host allocation page with the market contract.",
-            "risk": "Interconnected adapters can concentrate exposure."
+            "action": "In Exposure, group cbAsset collateral by issuer rather than by market. Open the top nonzero market to inspect its oracle and cap.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Use the vault’s exposure rows and each Morpho linked market page.",
+            "risk": "Several collateral tokens may share issuer or redemption risk."
           },
           {
             "tier": "P1",
-            "action": "Check whether redemptions are synchronous and preview the amount available.",
-            "cost": "No gas or extra funds · 5 min",
-            "verification": "Use the host withdrawal view.",
-            "risk": "Available liquidity may be less than account value."
+            "action": "Compare the vault’s liquid USDC to liquidity of its top cbAsset market and preview a full exit without signing.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Use available liquidity and the Withdraw preview on Morpho.",
+            "risk": "Collateral liquidity during a depeg can deteriorate faster than the vault dashboard updates."
           },
           {
             "tier": "P2",
-            "action": "Try a small redemption using the host protocol’s documented route.",
-            "cost": "Withdrawal or claim gas · remaining balance deployed · 5 min plus any queue",
-            "verification": "Reconcile received assets with the vault share burn.",
-            "risk": "Queued redemption and share-price loss."
+            "action": "If still liquid, withdraw the example position with Max. Confirm that USDC comes directly from the vault rather than a swap.",
+            "cost": "Gas 未公开/待核实 (withdrawal; check wallet quote) · Capital full example position released on success · Time 未公开/待核实",
+            "verification": "Verify USDC transfer and remaining shares on Base.",
+            "risk": "Position values and liquidity can change while the transaction is pending."
           }
         ],
         "airdropScenario": {
@@ -88617,8 +88797,8 @@
             0.05,
             0.1
           ],
-          "low": 1769835.9000000001,
-          "high": 3539671.8000000003,
+          "low": 1769835.9,
+          "high": 3539671.8,
           "scope": "Hypothetical total distribution value in USD. Eligibility, issuance and individual allocations are unverified."
         }
       }
@@ -88729,41 +88909,56 @@
       },
       "farming": {
         "status": "conditional_checklist",
+        "guide": "https://app.morpho.org/opmainnet/vault/0x3d63934715b6D4c4DFbBC1a00Fe2A2145079DD76/re7-weth",
+        "tiers": {
+          "P0": {
+            "label": "必做 · Essential",
+            "description": "Identify the exact product and verify one entry or unsigned preview."
+          },
+          "P1": {
+            "label": "加分 · Bonus",
+            "description": "Check the exposures, activity or rewards specific to the position."
+          },
+          "P2": {
+            "label": "进阶 · Advanced",
+            "description": "Test exit mechanics or an optional advanced route within the same risk budget."
+          }
+        },
         "steps": [
           {
             "tier": "P0",
-            "action": "Find a public Re7 vault via the official site and read which product entity curates it.",
-            "cost": "No gas or funds · 10 min",
-            "verification": "Match Re7 and the contract on the host protocol.",
-            "risk": "Private or unrelated Re7 strategies can have different terms."
+            "action": "Open Re7 WETH on OP Mainnet. In Morpho, confirm that the loan asset is WETH and read the LST/LRT collateral list.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Match the Re7 Labs curator, WETH address and vault version.",
+            "risk": "Native ETH and WETH use distinct balances and approval flows."
           },
           {
             "tier": "P0",
-            "action": "If eligible, deposit a test amount in a base asset you already hold.",
-            "cost": "Approval and deposit gas · test principal · 5 min",
-            "verification": "Verify the vault share balance and deposit event.",
-            "risk": "Underlying borrowing or strategy losses."
+            "action": "Under Deposit, preview $10 worth of WETH already on OP Mainnet. Confirm if the app accepts that amount.",
+            "cost": "Gas 未公开/待核实 (approval + deposit; check wallet quote) · Capital $10 WETH example · Time 未公开/待核实",
+            "verification": "Match WETH spent to the share mint on the Optimism explorer.",
+            "risk": "Re7 lending exposure adds vault and credit risk to ETH volatility."
           },
           {
             "tier": "P1",
-            "action": "Inspect exposure limits and whether yield depends on token incentives.",
-            "cost": "No gas or extra funds · 10 min",
-            "verification": "Check the allocation view and incentive disclosures.",
-            "risk": "Incentive APR may vanish before exit."
+            "action": "Open the WETH markets with LST or LRT collateral and record which have a nonzero allocation and their LLTV.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Use Morpho Exposure and each linked market’s collateral parameters.",
+            "risk": "A restaking collateral discount can create liquidation losses for WETH lenders."
           },
           {
             "tier": "P1",
-            "action": "Check the largest allocation’s utilization before planning a withdrawal.",
-            "cost": "No gas or extra funds · 5 min",
-            "verification": "Read utilization on the underlying market page.",
-            "risk": "A fully utilized market may delay proceeds."
+            "action": "Compare the net WETH lending yield excluding separable rewards with the vault’s stated staking benchmark.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Check the Net APY breakdown and the benchmark described in the Re7 vault overview.",
+            "risk": "Incentive APY and staking APR may use different conventions."
           },
           {
             "tier": "P2",
-            "action": "Withdraw a small amount when the host preview shows usable liquidity.",
-            "cost": "Withdrawal gas · remaining shares deployed · 5 min",
-            "verification": "Review payout and post-withdraw shares in the host app.",
-            "risk": "Usable liquidity may change before inclusion."
+            "action": "Preview redeeming half the position and withdraw only if WETH liquidity covers the amount.",
+            "cost": "Gas 未公开/待核实 (withdrawal; check wallet quote) · Capital half of the example WETH position · Time 未公开/待核实",
+            "verification": "Check the WETH transfer, then verify remaining Morpho shares.",
+            "risk": "An exit returns WETH according to the quote and can be constrained by borrower utilization."
           }
         ],
         "airdropScenario": {
@@ -88773,8 +88968,8 @@
             0.05,
             0.1
           ],
-          "low": 1769835.9000000001,
-          "high": 3539671.8000000003,
+          "low": 1769835.9,
+          "high": 3539671.8,
           "scope": "Hypothetical total distribution value in USD. Eligibility, issuance and individual allocations are unverified."
         }
       }
@@ -88885,41 +89080,56 @@
       },
       "farming": {
         "status": "conditional_checklist",
+        "guide": "https://docs.native.org/native-dev/user-guide/add-liquidity",
+        "tiers": {
+          "P0": {
+            "label": "必做 · Essential",
+            "description": "Identify the exact product and verify one entry or unsigned preview."
+          },
+          "P1": {
+            "label": "加分 · Bonus",
+            "description": "Check the exposures, activity or rewards specific to the position."
+          },
+          "P2": {
+            "label": "进阶 · Advanced",
+            "description": "Test exit mechanics or an optional advanced route within the same risk budget."
+          }
+        },
         "steps": [
           {
             "tier": "P0",
-            "action": "Open Native Credit Pool from Native’s official site and read the selected supply pool’s borrower model.",
-            "cost": "No gas or funds · 10 min",
-            "verification": "Match chain, loan asset and pool address in the app.",
-            "risk": "Market-maker credit and collateral risk."
+            "action": "Open Native V1 Credit Pool. Under Base Tokens look for a USDC supply row on your current supported network. Stop at review if unavailable.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Match the USDC contract and Credit Pool network in the Native app.",
+            "risk": "Base Tokens is an asset classification, and bridged USDC variants can differ."
           },
           {
             "tier": "P0",
-            "action": "Supply a small amount of the pool’s supported asset if deposits are open.",
-            "cost": "Approval and supply gas · test principal · 5 min",
-            "verification": "Check supplied balance and transaction receipt.",
-            "risk": "Supplied assets may be lent out and become illiquid."
+            "action": "Choose Supply on that USDC row and preview 10 USDC in the single-sided pool. Check which spender is approved.",
+            "cost": "Gas 未公开/待核实 (approval + supply; check wallet quote) · Capital 10 USDC example · Time 未公开/待核实",
+            "verification": "Verify Your supplied in Credit Pool and the supply transaction on that chain.",
+            "risk": "The deposit funds market-maker credit and carries utilization and contract risk."
           },
           {
             "tier": "P1",
-            "action": "Record utilization and compare supply APY with any separate incentive rates.",
-            "cost": "No gas or extra funds · 5 min",
-            "verification": "Check the supply dashboard and pool parameters.",
-            "risk": "Variable APR changes as borrowing demand changes."
+            "action": "Compare Total borrowed with Total supplied for the same USDC row. Open the borrow interface only to see whether the wallet has borrowing access.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Check Native’s Credit Pool balances and borrower eligibility; unavailable retail eligibility is 未公开/待核实.",
+            "risk": "Borrowing access can be restricted to eligible market makers."
           },
           {
             "tier": "P1",
-            "action": "Preview withdrawing part of your supply without adding borrowing exposure.",
-            "cost": "No gas or extra funds · 5 min",
-            "verification": "Read available liquidity and any cooldown in the withdrawal view.",
-            "risk": "Displayed account value may exceed the withdrawable amount."
+            "action": "For an eligible account, preview a 5 USDC borrow and compare interest and collateral terms before considering any borrow-and-resupply loop. Leave the preview unsigned.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Use the borrow quote, then check Your borrowed remains unchanged.",
+            "risk": "Looping compounds interest, collateral and liquidation exposure."
           },
           {
             "tier": "P2",
-            "action": "Execute a partial withdrawal within available pool liquidity.",
-            "cost": "Withdraw gas · remaining supply stays deployed · 5 min plus any delay",
-            "verification": "Verify underlying asset proceeds and reduced supply balance.",
-            "risk": "Credit impairment can reduce redemptions."
+            "action": "Return to Supply and preview Withdraw for 5 USDC. Submit only if the app displays enough available liquidity.",
+            "cost": "Gas 未公开/待核实 (withdrawal; check wallet quote) · Capital 5 USDC example withdrawal · Time 未公开/待核实",
+            "verification": "Match the lower Your supplied balance to the USDC wallet transfer.",
+            "risk": "Market-maker borrowing can absorb withdrawal liquidity."
           }
         ],
         "airdropScenario": {
@@ -89041,41 +89251,56 @@
       },
       "farming": {
         "status": "conditional_checklist",
+        "guide": "https://app.morpho.org/curator/k3-capital",
+        "tiers": {
+          "P0": {
+            "label": "必做 · Essential",
+            "description": "Identify the exact product and verify one entry or unsigned preview."
+          },
+          "P1": {
+            "label": "加分 · Bonus",
+            "description": "Check the exposures, activity or rewards specific to the position."
+          },
+          "P2": {
+            "label": "进阶 · Advanced",
+            "description": "Test exit mechanics or an optional advanced route within the same risk budget."
+          }
+        },
         "steps": [
           {
             "tier": "P0",
-            "action": "Identify a publicly accessible k3-curated lending vault from its official links.",
-            "cost": "No gas or funds · 10 min",
-            "verification": "Verify curator attribution and vault address with the host.",
-            "risk": "Institutional strategies may have access restrictions."
+            "action": "Choose K3 cbMaxxxing USDC in Morpho’s K3 curator directory. Check the Base network and identify the cbAsset markets.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Match the curator, network and displayed loan asset in the directory.",
+            "risk": "The strategy can concentrate in collateral from the same issuer."
           },
           {
             "tier": "P0",
-            "action": "Supply a small amount once you have checked the vault’s deposit cap.",
-            "cost": "Approval and supply gas · test principal · 5 min",
-            "verification": "Verify vault shares and available capacity in the app.",
-            "risk": "Caps can fill and the supply may revert."
+            "action": "Preview 10 USDC in Deposit. Read the remaining vault capacity before signing the example supply.",
+            "cost": "Gas 未公开/待核实 (approval + deposit; check wallet quote) · Capital 10 USDC example · Time 未公开/待核实",
+            "verification": "Verify the K3 vault shares under Your Position on Base.",
+            "risk": "A cap or a vault pause can cause the supply to revert."
           },
           {
             "tier": "P1",
-            "action": "Read collateral concentration and loan-to-value limits in the top market.",
-            "cost": "No gas or extra funds · 10 min",
-            "verification": "Check the host lending market parameters.",
-            "risk": "High collateral correlation increases liquidation pressure."
+            "action": "Inspect the top two cbAsset markets in Exposure. Compare absolute and relative caps where the vault publishes them.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Use the Morpho market and curator configuration views.",
+            "risk": "Several separate caps can still permit large aggregate exposure to cbAssets."
           },
           {
             "tier": "P1",
-            "action": "Compare host net yield with the same asset in a simple supply market.",
-            "cost": "No gas or extra funds · 10 min",
-            "verification": "Capture both net rates at the same time.",
-            "risk": "Comparable rates may exclude rewards or fees."
+            "action": "Calculate how much of the vault is immediately liquid from the displayed liquidity and total deposits. Preview Max in Withdraw without signing.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Reconcile your available balance against the vault’s Morpho liquidity.",
+            "risk": "A large reported TVL does not imply unlimited withdrawal capacity."
           },
           {
             "tier": "P2",
-            "action": "Redeem part of the test supply after checking exit liquidity.",
-            "cost": "Redeem gas · unredeemed position stays deployed · 5 min",
-            "verification": "Reconcile the explorer asset transfer with vault shares burned.",
-            "risk": "Low liquidity or a paused market may block exit."
+            "action": "Withdraw 5 USDC if the liquidity check passes and compare the realized asset amount with the preview.",
+            "cost": "Gas 未公开/待核实 (withdrawal; check wallet quote) · Capital 5 USDC example withdrawal · Time 未公开/待核实",
+            "verification": "Use Base explorer to reconcile the USDC transfer and the exact shares burned.",
+            "risk": "Rounding and rate updates can change the shares used for a fixed-asset withdrawal."
           }
         ],
         "airdropScenario": {
@@ -89085,8 +89310,8 @@
             0.05,
             0.1
           ],
-          "low": 1769835.9000000001,
-          "high": 3539671.8000000003,
+          "low": 1769835.9,
+          "high": 3539671.8,
           "scope": "Hypothetical total distribution value in USD. Eligibility, issuance and individual allocations are unverified."
         }
       }
@@ -89197,41 +89422,56 @@
       },
       "farming": {
         "status": "conditional_checklist",
+        "guide": "https://app.morpho.org/curator/rockawayx",
+        "tiers": {
+          "P0": {
+            "label": "必做 · Essential",
+            "description": "Identify the exact product and verify one entry or unsigned preview."
+          },
+          "P1": {
+            "label": "加分 · Bonus",
+            "description": "Check the exposures, activity or rewards specific to the position."
+          },
+          "P2": {
+            "label": "进阶 · Advanced",
+            "description": "Test exit mechanics or an optional advanced route within the same risk budget."
+          }
+        },
         "steps": [
           {
             "tier": "P0",
-            "action": "Choose a public RockawayX-curated product and check whether it is lending or a market-neutral strategy.",
-            "cost": "No gas or funds · 10 min",
-            "verification": "Confirm the classification and curator on the linked platform.",
-            "risk": "Market-neutral exposure can still lose money."
+            "action": "In RockawayX’s Morpho list, open RockawayX USPC ecosystem vault on Ethereum and confirm the deposit field shows USDC.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Match the USPC ecosystem vault name and USDC loan asset in Morpho.",
+            "risk": "USPC ecosystem collateral exposure differs from simply holding USDC."
           },
           {
             "tier": "P0",
-            "action": "For a public lending vault, test a small same-chain deposit of the supported asset.",
-            "cost": "Approval and deposit gas · test principal · 5 min",
-            "verification": "Verify the host vault position and chain receipt.",
-            "risk": "Cross-chain products may impose different exit mechanics."
+            "action": "Use Deposit to preview 10 USDC if open. Review the USPC exposure before approving the example deposit.",
+            "cost": "Gas 未公开/待核实 (approval + deposit; check wallet quote) · Capital 10 USDC example · Time 未公开/待核实",
+            "verification": "Check the position and USDC transfer paired with the share mint.",
+            "risk": "An ecosystem collateral shock can spill into the vault."
           },
           {
             "tier": "P1",
-            "action": "Inspect the largest underlying lending market and collateral exposure.",
-            "cost": "No gas or extra funds · 10 min",
-            "verification": "Read the allocation panel and market details.",
-            "risk": "An illiquid collateral asset can leave bad debt."
+            "action": "Open the largest USPC-related allocation and read the market’s collateral redemption terms and oracle if linked.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Compare the allocation and market page against the issuer’s linked terms; absent terms are 未公开/待核实.",
+            "risk": "Limited underlying redemption can leave bad debt after liquidation."
           },
           {
             "tier": "P1",
-            "action": "Check whether the advertised yield includes separate incentives or fees.",
-            "cost": "No gas or extra funds · 5 min",
-            "verification": "Compare the host quote and official fee disclosure.",
-            "risk": "Temporary rewards can dominate quoted APY."
+            "action": "Compare available liquidity of the USPC ecosystem vault against RockawayX USDC Yield. Record both with their respective mandates.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Compare the two Morpho pages on the same date, checking chain and asset.",
+            "risk": "A shared curator does not imply shared liquidity."
           },
           {
             "tier": "P2",
-            "action": "Test a partial exit into the same asset deposited.",
-            "cost": "Redeem gas · unredeemed position stays deployed · 5 min plus any queue",
-            "verification": "Confirm the wallet transfer and host position update.",
-            "risk": "A withdrawal can be delayed by utilization."
+            "action": "Preview a 50% share redemption from the USPC ecosystem position. Submit only if the quote returns USDC at acceptable terms.",
+            "cost": "Gas 未公开/待核实 (withdrawal; check wallet quote) · Capital half the example shares redeemed · Time 未公开/待核实",
+            "verification": "Check the USDC payout and share burn on the Ethereum explorer.",
+            "risk": "Exiting during collateral stress can be limited by pool utilization."
           }
         ],
         "airdropScenario": {
@@ -89241,8 +89481,8 @@
             0.05,
             0.1
           ],
-          "low": 1769835.9000000001,
-          "high": 3539671.8000000003,
+          "low": 1769835.9,
+          "high": 3539671.8,
           "scope": "Hypothetical total distribution value in USD. Eligibility, issuance and individual allocations are unverified."
         }
       }
@@ -89353,41 +89593,56 @@
       },
       "farming": {
         "status": "conditional_checklist",
+        "guide": "https://app.morpho.org/curator/hyperithm",
+        "tiers": {
+          "P0": {
+            "label": "必做 · Essential",
+            "description": "Identify the exact product and verify one entry or unsigned preview."
+          },
+          "P1": {
+            "label": "加分 · Bonus",
+            "description": "Check the exposures, activity or rewards specific to the position."
+          },
+          "P2": {
+            "label": "进阶 · Advanced",
+            "description": "Test exit mechanics or an optional advanced route within the same risk budget."
+          }
+        },
         "steps": [
           {
             "tier": "P0",
-            "action": "Find a Hyperithm-attributed public vault via the host’s curator directory and check official attribution.",
-            "cost": "No gas or funds · 15 min",
-            "verification": "Match the address with the host and official materials.",
-            "risk": "Institutional services may lack a public deposit path."
+            "action": "From Hyperithm’s Morpho directory, select Monad and Hyperithm USDC Apex. Open Exposure to locate any aHYPER-backed USDC market.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Match the Monad vault and check the linked market’s oracle, collateral and allocation.",
+            "risk": "The same Apex name can appear on several networks with different allocations."
           },
           {
             "tier": "P0",
-            "action": "If a public vault is open, test a small deposit after reading the mandate.",
-            "cost": "Approval and deposit gas · test principal · 5 min",
-            "verification": "Confirm the vault share transfer on the correct chain.",
-            "risk": "A strategy mandate may allow exposures you did not expect."
+            "action": "In Deposit, preview 10 USDC on Monad only if the vault accepts the wallet’s USDC contract.",
+            "cost": "Gas 未公开/待核实 (approval + deposit; check wallet quote) · Capital 10 USDC example · Time 未公开/待核实",
+            "verification": "Check the Monad share mint and Morpho position.",
+            "risk": "Collateral volatility and low market depth can impair liquidation proceeds."
           },
           {
             "tier": "P1",
-            "action": "Check whether the product uses offchain venues, leverage or derivatives.",
-            "cost": "No gas or extra funds · 10 min",
-            "verification": "Read the strategy disclosures and any published allocation report.",
-            "risk": "Offchain counterparty and leverage risks."
+            "action": "Inspect the aHYPER market’s utilization and liquidation threshold when a nonzero allocation is shown. Record it alongside the vault’s exposure.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Match the linked market to the vault’s actual allocation rather than total market supply.",
+            "risk": "A high utilization rate can block immediate withdrawals or drive rates up."
           },
           {
             "tier": "P1",
-            "action": "Record redemption timing and any performance fee before committing further funds.",
-            "cost": "No gas or extra funds · 5 min",
-            "verification": "Read the host terms and withdrawal preview.",
-            "risk": "Quoted yield may be before fees."
+            "action": "Open the APY breakdown and separate borrowing yield from rewards. Compare with the previous share conversion if available.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Use Morpho vault metrics; unavailable historical conversion is 未公开/待核实.",
+            "risk": "A temporary reward can dominate the displayed return."
           },
           {
             "tier": "P2",
-            "action": "Test the documented redemption flow for a small share amount.",
-            "cost": "Request or redemption gas · requested capital may wait · active time 10 min plus settlement",
-            "verification": "Verify the request and eventual proceeds using the host and explorer.",
-            "risk": "Redemption can be gated or delayed."
+            "action": "Preview a 5 USDC withdrawal and submit only if quoted liquidity covers it without relying on a market other than the selected Apex vault.",
+            "cost": "Gas 未公开/待核实 (withdrawal; check wallet quote) · Capital 5 USDC example withdrawal · Time 未公开/待核实",
+            "verification": "Reconcile the USDC receipt and remaining shares on Monad.",
+            "risk": "Liquidity in another Apex deployment cannot fund this withdrawal."
           }
         ],
         "airdropScenario": {
@@ -89397,8 +89652,8 @@
             0.05,
             0.1
           ],
-          "low": 1769835.9000000001,
-          "high": 3539671.8000000003,
+          "low": 1769835.9,
+          "high": 3539671.8,
           "scope": "Hypothetical total distribution value in USD. Eligibility, issuance and individual allocations are unverified."
         }
       }
@@ -89509,41 +89764,56 @@
       },
       "farming": {
         "status": "conditional_checklist",
+        "guide": "https://app.morpho.org/curator/sentora",
+        "tiers": {
+          "P0": {
+            "label": "必做 · Essential",
+            "description": "Identify the exact product and verify one entry or unsigned preview."
+          },
+          "P1": {
+            "label": "加分 · Bonus",
+            "description": "Check the exposures, activity or rewards specific to the position."
+          },
+          "P2": {
+            "label": "进阶 · Advanced",
+            "description": "Test exit mechanics or an optional advanced route within the same risk budget."
+          }
+        },
         "steps": [
           {
             "tier": "P0",
-            "action": "Identify a Sentora-curated public vault and the network it settles on.",
-            "cost": "No gas or funds · 10 min",
-            "verification": "Confirm the product’s curator and address on the host.",
-            "risk": "Different chains can use different assets and contracts."
+            "action": "In Sentora’s Morpho listing choose Ethereum’s Sentora x Spark RLUSD. Check the deposit asset and available capacity.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Match the curator attribution and RLUSD token address on the vault page.",
+            "risk": "RLUSD introduces separate issuer, freeze and depeg risk."
           },
           {
             "tier": "P0",
-            "action": "Use the host’s deposit flow to test the documented base asset.",
-            "cost": "Approval and deposit gas · test principal · 5 min",
-            "verification": "Check host shares and the deposit event.",
-            "risk": "Contract, credit and strategy risk."
+            "action": "Open Deposit and preview 10 RLUSD only if capacity remains. Keep the preview unsigned if the vault is full.",
+            "cost": "Gas 未公开/待核实 (approval + deposit; check wallet quote) · Capital 10 RLUSD example if open · Time 未公开/待核实",
+            "verification": "For a completed supply, verify the RLUSD spend and shares in Your Position.",
+            "risk": "A full cap can prevent entry between preview and submission."
           },
           {
             "tier": "P1",
-            "action": "Inspect the vault risk disclosures for allocation constraints and manager permissions.",
-            "cost": "No gas or extra funds · 10 min",
-            "verification": "Check the vault docs and any visible role or cap settings.",
-            "risk": "Manager permissions can affect strategy and withdrawals."
+            "action": "In Exposure, distinguish idle RLUSD from Spark or other allocated markets, then inspect the largest collateral position.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Read the Morpho vault exposure and the underlying market or adapter page.",
+            "risk": "Available vault liquidity depends on adapter and market liquidity."
           },
           {
             "tier": "P1",
-            "action": "Compare current utilization with the requested withdrawal size.",
-            "cost": "No gas or extra funds · 5 min",
-            "verification": "Check the host withdrawal view and liquid balance.",
-            "risk": "Utilization can rise between preview and execution."
+            "action": "Open Withdraw and compare quoted RLUSD to the balance deployable now. Check whether any displayed incentives use a different asset.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Check Morpho liquidity and labeled reward tokens; absent rewards are 未公开/待核实.",
+            "risk": "Reward balances may be illiquid and have separate claim conditions."
           },
           {
             "tier": "P2",
-            "action": "Redeem a small share amount and reconcile gross versus received assets.",
-            "cost": "Redeem gas · remaining funds deployed · 5 min plus any queue",
-            "verification": "Inspect the redemption receipt and wallet balance.",
-            "risk": "Fees and NAV movement can reduce proceeds."
+            "action": "Try a 5 RLUSD partial withdrawal if liquid and check the returned token contract.",
+            "cost": "Gas 未公开/待核实 (withdrawal; check wallet quote) · Capital 5 RLUSD example withdrawal · Time 未公开/待核实",
+            "verification": "Verify the wallet’s RLUSD balance and vault share burn on Ethereum.",
+            "risk": "Receiving RLUSD leaves exposure to the issuer and secondary-market liquidity."
           }
         ],
         "airdropScenario": {
@@ -89553,8 +89823,8 @@
             0.05,
             0.1
           ],
-          "low": 1769835.9000000001,
-          "high": 3539671.8000000003,
+          "low": 1769835.9,
+          "high": 3539671.8,
           "scope": "Hypothetical total distribution value in USD. Eligibility, issuance and individual allocations are unverified."
         }
       }
@@ -89665,41 +89935,56 @@
       },
       "farming": {
         "status": "conditional_checklist",
+        "guide": "https://ultrayield.app/vaults/ultrayield-usd",
+        "tiers": {
+          "P0": {
+            "label": "必做 · Essential",
+            "description": "Identify the exact product and verify one entry or unsigned preview."
+          },
+          "P1": {
+            "label": "加分 · Bonus",
+            "description": "Check the exposures, activity or rewards specific to the position."
+          },
+          "P2": {
+            "label": "进阶 · Advanced",
+            "description": "Test exit mechanics or an optional advanced route within the same risk budget."
+          }
+        },
         "steps": [
           {
             "tier": "P0",
-            "action": "Select a public UltraYield vault and identify its strategy and underlying assets.",
-            "cost": "No gas or funds · 10 min",
-            "verification": "Match its curator and contract on the official app.",
-            "risk": "Similar yield labels can hide different risk exposures."
+            "action": "Open UltraYield USD. Read the NAV reserve policy and confirm USDC in the deposit selector before connecting.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Use the vault’s asset list and written operating-expense disclosure.",
+            "risk": "Some strategy gains may be held in a reserve before appearing in share NAV."
           },
           {
             "tier": "P0",
-            "action": "Make a small deposit only if the stated asset and exit path suit you.",
-            "cost": "Approval and deposit gas · test principal · 5 min",
-            "verification": "Verify position shares and the deposit receipt.",
-            "risk": "Strategy losses can outweigh yield."
+            "action": "Select Deposit with USDC and preview 10 USDC. Keep it unsigned if the app quotes a higher minimum or gates access.",
+            "cost": "Gas 未公开/待核实 (approval + deposit; check wallet quote) · Capital 10 USDC example if accepted · Time 未公开/待核实",
+            "verification": "Verify the app position and share mint on its displayed network.",
+            "risk": "Vault fees and underlying positions can reduce net returns."
           },
           {
             "tier": "P1",
-            "action": "Check the strategy breakdown for exposure to external lending or LP venues.",
-            "cost": "No gas or extra funds · 10 min",
-            "verification": "Use the vault detail page and linked underlying markets.",
-            "risk": "Adapter and external venue risk can compound."
+            "action": "Record the share conversion and compare later with the net APY. Check the reserve disclosure before interpreting a flat conversion as no yield.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Compare dated app conversion quotes and the UltraYield USD NAV policy.",
+            "risk": "The reserve and operating expenses can delay or absorb reported gains."
           },
           {
             "tier": "P1",
-            "action": "Record management fees and the value of a share at a dated observation.",
-            "cost": "No gas or extra funds · 5 min",
-            "verification": "Compare fee terms with the vault conversion quote.",
-            "risk": "App APR may lag net realized returns."
+            "action": "Open the withdrawal screen and check if 25% of the shares is withdrawable now or requires a later claim.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Read the withdrawal panel and the posted terms for UltraYield USD specifically.",
+            "risk": "Different UltraYield vaults can have different exit mechanics."
           },
           {
             "tier": "P2",
-            "action": "Request or execute a partial withdrawal using its stated exit mechanism.",
-            "cost": "Withdrawal and possible claim gas · requested assets may remain pending · active time 10 min plus settlement",
-            "verification": "Check receipt, claim status and eventual payout.",
-            "risk": "Liquidity terms can delay exits."
+            "action": "If eligible, submit the 25% withdrawal and claim only when the product marks it ready.",
+            "cost": "Gas 未公开/待核实 (withdrawal + possible claim; check wallet quote) · Capital 25% of example shares pending if queued · Time 未公开/待核实",
+            "verification": "Verify final USDC credited versus shares debited.",
+            "risk": "Redemption NAV can decline before settlement."
           }
         ],
         "airdropScenario": {
@@ -89709,8 +89994,8 @@
             0.05,
             0.1
           ],
-          "low": 1769835.9000000001,
-          "high": 3539671.8000000003,
+          "low": 1769835.9,
+          "high": 3539671.8,
           "scope": "Hypothetical total distribution value in USD. Eligibility, issuance and individual allocations are unverified."
         }
       }
@@ -89821,41 +90106,56 @@
       },
       "farming": {
         "status": "conditional_checklist",
+        "guide": "https://ipor.io/",
+        "tiers": {
+          "P0": {
+            "label": "必做 · Essential",
+            "description": "Identify the exact product and verify one entry or unsigned preview."
+          },
+          "P1": {
+            "label": "加分 · Bonus",
+            "description": "Check the exposures, activity or rewards specific to the position."
+          },
+          "P2": {
+            "label": "进阶 · Advanced",
+            "description": "Test exit mechanics or an optional advanced route within the same risk budget."
+          }
+        },
         "steps": [
           {
             "tier": "P0",
-            "action": "Verify IPOR token and incentive disclosures, then identify a public Fusion vault from the official app.",
-            "cost": "No gas or funds · 10 min",
-            "verification": "Check the product, token scope and vault address in official material.",
-            "risk": "Product-level snapshot classification can miss an ecosystem token."
+            "action": "Open Fusion and select Ethereum’s IPOR USDC Lending Optimizer if listed. Confirm the vault’s USDC asset and strategy before connecting.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Match the published Fusion vault and chain in the IPOR app.",
+            "risk": "Fusion strategies are distinct from the ecosystem’s IPOR token."
           },
           {
             "tier": "P0",
-            "action": "Choose a vault with understandable exposures and test a small deposit.",
-            "cost": "Approval and deposit gas · test principal · 5 min",
-            "verification": "Find the Fusion share balance and deposit event.",
-            "risk": "Nested strategies can amplify contract exposure."
+            "action": "In Deposit, preview 10 USDC and check the resulting Plasma Vault shares. Approve only the amount entered.",
+            "cost": "Gas 未公开/待核实 (approval + deposit; check wallet quote) · Capital 10 USDC example · Time 未公开/待核实",
+            "verification": "Check share balance and the Plasma Vault deposit receipt.",
+            "risk": "A share depends on multiple underlying vault and lending contracts."
           },
           {
             "tier": "P1",
-            "action": "Identify the main lending or execution adapters and whether the vault uses leverage.",
-            "cost": "No gas or extra funds · 10 min",
-            "verification": "Review the vault strategy and linked adapter information.",
-            "risk": "Leveraged strategies add liquidation and unwind risk."
+            "action": "Open strategy allocations and trace the largest lending allocation to its Fuse and execution venue.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Match the app allocation to the strategy’s disclosed Fuse and onchain market.",
+            "risk": "A malfunctioning Fuse or underlying market can affect both NAV and exits."
           },
           {
             "tier": "P1",
-            "action": "Inspect the quoted withdrawal liquidity and applicable fees.",
-            "cost": "No gas or extra funds · 5 min",
-            "verification": "Check the Fusion withdrawal preview and fee terms.",
-            "risk": "Liquidity may be tied up in the underlying adapters."
+            "action": "Inspect the strategy for outstanding debt or repeated collateral cycles. Compare its borrow cost and net yield without opening your own borrow.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Use the position breakdown; unpublished debt or strategy exposure is 未公开/待核实.",
+            "risk": "If used, looping adds financing, unwind and liquidation risk."
           },
           {
             "tier": "P2",
-            "action": "Test a small withdrawal from the same vault and reconcile NAV movement.",
-            "cost": "Withdrawal gas · unredeemed shares stay deployed · 5 min plus any delay",
-            "verification": "Verify underlying asset transfers and the remaining share balance.",
-            "risk": "A withdrawal may be affected by deleveraging costs."
+            "action": "Enter 5 USDC in Withdraw, check which liquidity source covers the quote and submit only if the amount is available.",
+            "cost": "Gas 未公开/待核实 (withdrawal; check wallet quote) · Capital 5 USDC example withdrawal · Time 未公开/待核实",
+            "verification": "Check USDC received and share changes in the Fusion position and explorer.",
+            "risk": "Adapter liquidity and deleveraging costs can affect the exit."
           }
         ],
         "airdropScenario": {
@@ -89865,8 +90165,8 @@
             0.05,
             0.1
           ],
-          "low": 174444.55000000002,
-          "high": 348889.10000000003,
+          "low": 174444.55,
+          "high": 348889.1,
           "scope": "Hypothetical total distribution value in USD. Eligibility, issuance and individual allocations are unverified."
         }
       }
@@ -89977,41 +90277,56 @@
       },
       "farming": {
         "status": "conditional_checklist",
+        "guide": "https://syncswap.xyz/",
+        "tiers": {
+          "P0": {
+            "label": "必做 · Essential",
+            "description": "Identify the exact product and verify one entry or unsigned preview."
+          },
+          "P1": {
+            "label": "加分 · Bonus",
+            "description": "Check the exposures, activity or rewards specific to the position."
+          },
+          "P2": {
+            "label": "进阶 · Advanced",
+            "description": "Test exit mechanics or an optional advanced route within the same risk budget."
+          }
+        },
         "steps": [
           {
             "tier": "P0",
-            "action": "Check the official SyncSwap app for supported chains, pool contracts and current incentive rules.",
-            "cost": "No gas or funds · 10 min",
-            "verification": "Match the selected pool and token addresses in official docs.",
-            "risk": "Incentive eligibility and chain support can change."
+            "action": "In SyncSwap select zkSync Era. Open Swap and check the ETH → USDC route and token contract before signing.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Compare the quote route and output token to the same network’s Pool and explorer listings.",
+            "risk": "Bridged and native USDC may appear under similar symbols."
           },
           {
             "tier": "P0",
-            "action": "Preview and execute one small swap with an acceptable minimum output.",
-            "cost": "Swap and possible approval gas · swap notional used · 5 min",
-            "verification": "Confirm the output token and swap event in the explorer.",
-            "risk": "Price impact, MEV and malicious token lookalikes."
+            "action": "In Swap, preview $10 of ETH to USDC and retain separate ETH for gas. Submit if the route and minimum received are acceptable.",
+            "cost": "Gas 未公开/待核实 (swap; check wallet quote) · Capital $10 ETH swap example · Time 未公开/待核实",
+            "verification": "Verify the SyncSwap router receipt and received USDC on zkSync Era.",
+            "risk": "Price impact, slippage and router exposure can reduce the net output."
           },
           {
             "tier": "P1",
-            "action": "Choose a pool and compare its fee tier and token composition with your intended exposure.",
-            "cost": "No gas or extra funds · 10 min",
-            "verification": "Check pool details and deposit preview.",
-            "risk": "Fees may not cover impermanent loss."
+            "action": "In Pool, choose the zkSync Era ETH/USDC Classic pool if active. Preview Add Liquidity with $10 total at the ratio quoted by the app.",
+            "cost": "Gas 未公开/待核实 (approval + add liquidity if submitted; check wallet quote) · Capital $10 total LP example · Time 未公开/待核实",
+            "verification": "Check Portfolio or the pool LP mint on the explorer if submitted.",
+            "risk": "Two-sided liquidity adds impermanent loss and pool contract risk."
           },
           {
             "tier": "P1",
-            "action": "If comfortable with LP exposure, add small liquidity and verify receipt ownership.",
-            "cost": "Approvals and add-liquidity gas · test LP principal · 5 min",
-            "verification": "Check position balance in SyncSwap and the explorer.",
-            "risk": "Thin liquidity and volatile tokens increase exit risk."
+            "action": "Compare Portfolio liquidity and recent pool fees with simply holding the same token amounts. Check any campaign rules for this exact pool.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Use Portfolio and official campaign details; absent eligibility is 未公开/待核实.",
+            "risk": "Fees can fail to offset divergence losses, and points confer no guaranteed airdrop."
           },
           {
             "tier": "P2",
-            "action": "Remove part of the liquidity after checking both minimum outputs.",
-            "cost": "Remove-liquidity gas · remaining LP stays deployed · 5 min",
-            "verification": "Confirm received tokens and decreased position balance.",
-            "risk": "Pool composition may shift while the position is open."
+            "action": "If testing another supported network, use Bridge to preview $10 of ETH from zkSync Era to Linea. Submit only if both the bridge quote and destination ETH/USDC pool are available.",
+            "cost": "Gas 未公开/待核实 (source gas + bridge fee; possible destination gas; check wallet quote) · Capital $10 ETH example in transit until delivered · Time 未公开/待核实",
+            "verification": "Track the bridge transfer and destination receipt before opening Linea Pool.",
+            "risk": "Bridge finality, fees and destination token variants can make cross-chain LP impractical."
           }
         ],
         "airdropScenario": {
@@ -90133,41 +90448,56 @@
       },
       "farming": {
         "status": "conditional_checklist",
+        "guide": "https://app.lagoon.finance/vault/1/0xce0b790ae0d8cf91e01f3fb69025e14569b574f3",
+        "tiers": {
+          "P0": {
+            "label": "必做 · Essential",
+            "description": "Identify the exact product and verify one entry or unsigned preview."
+          },
+          "P1": {
+            "label": "加分 · Bonus",
+            "description": "Check the exposures, activity or rewards specific to the position."
+          },
+          "P2": {
+            "label": "进阶 · Advanced",
+            "description": "Test exit mechanics or an optional advanced route within the same risk budget."
+          }
+        },
         "steps": [
           {
             "tier": "P0",
-            "action": "Find a disclosed Tulipa-curated vault and check if it is accessible to retail wallets.",
-            "cost": "No gas or funds · 10 min",
-            "verification": "Match curator and eligibility terms on the host platform.",
-            "risk": "An institutional mandate can restrict access."
+            "action": "Open Tulipa USDC on Lagoon Ethereum. Read the mandate for tokenized real-world assets, private deals and structured yield.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Match the Tulipa curator, USDC and contract shown on the Lagoon vault page.",
+            "risk": "Private assets and RWA issuers can restrict transfers or redemptions."
           },
           {
             "tier": "P0",
-            "action": "If eligible, test a small deposit into a strategy whose base asset you already hold.",
-            "cost": "Approval and deposit gas · test principal · 5 min",
-            "verification": "Confirm host shares and the deposit log.",
-            "risk": "Vaults may allocate into illiquid markets."
+            "action": "If the vault permits your wallet, preview a 10 USDC Deposit request. Confirm the pending status mechanics before signing.",
+            "cost": "Gas 未公开/待核实 (approval + deposit request; check wallet quote) · Capital 10 USDC example queued if accepted · Time 未公开/待核实",
+            "verification": "Match the pending request to your wallet in Lagoon, then check share credit at settlement.",
+            "risk": "Eligibility limits and forward NAV pricing can affect the entry."
           },
           {
             "tier": "P1",
-            "action": "Review how the strategy manages liquidity and which markets supply most yield.",
-            "cost": "No gas or extra funds · 10 min",
-            "verification": "Check the vault allocation report and host risk disclosures.",
-            "risk": "Reported yield may depend on one concentrated market."
+            "action": "In the vault disclosures, trace one named RWA or private credit allocation to its issuer, redemption terms and valuation date.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Use the Lagoon vault disclosures; granular holdings or issuer confirmation not shown are 未公开/待核实.",
+            "risk": "Lagged marks can obscure credit losses or the size of liquid reserves."
           },
           {
             "tier": "P1",
-            "action": "Compare the withdrawal window with your cash needs using the vault’s posted terms.",
-            "cost": "No gas or extra funds · 5 min",
-            "verification": "Check the current exit preview and any notice requirements.",
-            "risk": "Notice periods may prevent a fast exit."
+            "action": "Check the intended payout date against the vault’s terms and the last settlement history. Keep a 25% redemption preview unsigned.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Compare Lagoon request history, NAV and the stated settlement policy.",
+            "risk": "Historical settlement time can differ from future realizations of private assets."
           },
           {
             "tier": "P2",
-            "action": "Withdraw or request redemption for a fraction of shares under the posted terms.",
-            "cost": "Request or redeem gas · requested shares may be locked · active time 10 min plus settlement",
-            "verification": "Track the request and verify final proceeds in the wallet.",
-            "risk": "Settlement and liquidity risk."
+            "action": "Request redemption of 25% of settled shares only if the expected wait is acceptable, then claim the settled USDC.",
+            "cost": "Gas 未公开/待核实 (request + claim; check wallet quote) · Capital 25% of settled shares pending until claim · Time 未公开/待核实",
+            "verification": "Match request, settlement and final USDC transfer in Lagoon and the explorer.",
+            "risk": "Underlying RWA liquidity and offchain counterparties can delay redemption."
           }
         ],
         "airdropScenario": {
@@ -90177,8 +90507,8 @@
             0.05,
             0.1
           ],
-          "low": 1769835.9000000001,
-          "high": 3539671.8000000003,
+          "low": 1769835.9,
+          "high": 3539671.8,
           "scope": "Hypothetical total distribution value in USD. Eligibility, issuance and individual allocations are unverified."
         }
       }
@@ -90289,41 +90619,56 @@
       },
       "farming": {
         "status": "conditional_checklist",
+        "guide": "https://docs.cian.app/yieldlayer/for-builders-developer-documentation/yield-layer-contracts",
+        "tiers": {
+          "P0": {
+            "label": "必做 · Essential",
+            "description": "Identify the exact product and verify one entry or unsigned preview."
+          },
+          "P1": {
+            "label": "加分 · Bonus",
+            "description": "Check the exposures, activity or rewards specific to the position."
+          },
+          "P2": {
+            "label": "进阶 · Advanced",
+            "description": "Test exit mechanics or an optional advanced route within the same risk budget."
+          }
+        },
         "steps": [
           {
             "tier": "P0",
-            "action": "Open the official CIAN Yield Layer vault and verify its network and deposit asset.",
-            "cost": "No gas or funds · 10 min",
-            "verification": "Compare the vault address to the official vault page and explorer.",
-            "risk": "A link for one chain may not work on another."
+            "action": "Open the Ethereum Yield Layer vault from the dossier. Match its address to CIAN’s deployment list and inspect the asset selector.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Confirm Ethereum and the full vault address against the CIAN docs.",
+            "risk": "Yield Layer deployments can accept different tokens across networks."
           },
           {
             "tier": "P0",
-            "action": "Preview a small deposit and confirm the minimum shares before entering.",
-            "cost": "Approval and deposit gas · test principal · 5 min",
-            "verification": "Check the minted shares and vault balance.",
-            "risk": "Yield sources can expose shares to multiple protocols."
+            "action": "In Deposit, choose an accepted asset you already hold and preview $10 worth. Confirm only if minimum shares and input contract are shown.",
+            "cost": "Gas 未公开/待核实 (approval if required + deposit; check wallet quote) · Capital $10 accepted-asset example · Time 未公开/待核实",
+            "verification": "Check the CIAN share balance and the mint from the listed vault contract.",
+            "risk": "Routing or strategy debt can affect the value of vault shares."
           },
           {
             "tier": "P1",
-            "action": "Review the disclosed yield sources for lending, staking or leverage exposure.",
-            "cost": "No gas or extra funds · 10 min",
-            "verification": "Check the strategy screen and underlying product disclosures.",
-            "risk": "Depegs, funding costs and liquidation can reduce returns."
+            "action": "Inspect the vault strategy for staking-token exposure and leveraged lending. Compare the payout asset with the original deposit token.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Use the strategy and position pages; unpublished leverage is 未公开/待核实.",
+            "risk": "A staking-token depeg can combine with liquidation or financing risk."
           },
           {
             "tier": "P1",
-            "action": "Read the withdrawal route and the asset it returns.",
-            "cost": "No gas or extra funds · 5 min",
-            "verification": "Check the vault withdrawal preview and any queue terms.",
-            "risk": "Withdrawal can return a different asset or require a wait."
+            "action": "Check whether the connected position has a Points view and whether this deployment is listed in its rules.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Use CIAN’s published points information; absent wallet credit or eligibility is 未公开/待核实.",
+            "risk": "Points can change and do not guarantee a token allocation."
           },
           {
             "tier": "P2",
-            "action": "Test a partial withdrawal or request and track it through any claim stage.",
-            "cost": "Withdrawal and possible claim gas · requested capital may wait · active time 10 min plus settlement",
-            "verification": "Reconcile the payout asset and burned shares on the explorer.",
-            "risk": "Delayed exits and strategy repricing."
+            "action": "Preview withdrawing 25% of shares, confirm the payout token and finish any request or claim shown in the vault app.",
+            "cost": "Gas 未公开/待核实 (withdrawal + possible claim; check wallet quote) · Capital 25% of example shares pending if queued · Time 未公开/待核实",
+            "verification": "Reconcile the share burn and final token transfer on Ethereum.",
+            "risk": "A leveraged strategy may have to unwind before releasing assets."
           }
         ],
         "airdropScenario": {
@@ -90445,41 +90790,56 @@
       },
       "farming": {
         "status": "conditional_checklist",
+        "guide": "https://www.metric.xyz/",
+        "tiers": {
+          "P0": {
+            "label": "必做 · Essential",
+            "description": "Identify the exact product and verify one entry or unsigned preview."
+          },
+          "P1": {
+            "label": "加分 · Bonus",
+            "description": "Check the exposures, activity or rewards specific to the position."
+          },
+          "P2": {
+            "label": "进阶 · Advanced",
+            "description": "Test exit mechanics or an optional advanced route within the same risk budget."
+          }
+        },
         "steps": [
           {
             "tier": "P0",
-            "action": "Open Metric’s official app and locate a V1 market with documented chain and token contracts.",
-            "cost": "No gas or funds · 10 min",
-            "verification": "Confirm the product version and token addresses in official material.",
-            "risk": "V1 and newer deployments may have different contracts or eligibility."
+            "action": "Open Metric from the dossier and inspect the Base market list. Use a verified USDC/USDT V1 route only if the app identifies both tokens and the deployment.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Match the router and token addresses in the UI and official deployment material; missing V1 attribution is 未公开/待核实.",
+            "risk": "A quote may route to another version or use a different stablecoin contract."
           },
           {
             "tier": "P0",
-            "action": "Preview a small trade and execute only if the quote identifies a V1 route and acceptable minimum output.",
-            "cost": "Approval and swap gas · swap notional used · 5 min",
-            "verification": "Verify the router and received asset in the explorer receipt.",
-            "risk": "Thin liquidity, price impact and route substitution."
+            "action": "In Swap, preview 10 USDC → USDT on that V1 route. Only submit when the venue and minimum received can both be verified.",
+            "cost": "Gas 未公开/待核实 (approval + swap if verified; check wallet quote) · Capital 10 USDC example swap · Time 未公开/待核实",
+            "verification": "On Base explorer, check the swap recipient, actual USDT amount and V1 router.",
+            "risk": "Thin liquidity, stablecoin depeg or extensions can worsen execution."
           },
           {
             "tier": "P1",
-            "action": "Compare the quoted V1 route’s price impact at two small order sizes without signing.",
-            "cost": "No gas or extra funds · 5 min",
-            "verification": "Compare route previews for the same pair and direction.",
-            "risk": "A quote can expire before execution."
+            "action": "Preview 5 and 10 USDC through the same V1 pool without signing. Compare the effective output per USDC and pool fees.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Compare the two quotes at the same time and confirm the pool address stays constant.",
+            "risk": "Changes in external pricing or route selection can make the quotes incomparable."
           },
           {
             "tier": "P1",
-            "action": "Record execution price, fees and venue from the completed swap.",
-            "cost": "No gas or extra funds · 5 min",
-            "verification": "Reconcile input and output transfers in the explorer.",
-            "risk": "Transfer fees can make actual execution worse than expected."
+            "action": "If Metric exposes V1 liquidity controls for that pool, preview Add Liquidity with $10 total at the quoted ratio. Check that an exit quote is also offered.",
+            "cost": "Gas $0 · Capital $0 additional · Time 未公开/待核实 (read-only)",
+            "verification": "Use the pool details and V1 LP receipt preview; absent public controls are 未公开/待核实.",
+            "risk": "Market-specific extensions or low reserves can limit exits."
           },
           {
             "tier": "P2",
-            "action": "If the V1 docs expose public LP entry and exit, preview both before considering a small position.",
-            "cost": "No gas or funds for preview · 10 min",
-            "verification": "Match the LP and redemption contracts with the V1 documentation.",
-            "risk": "A market may have limited exits or no public LP flow."
+            "action": "If trying another supported chain, preview the official bridge with $10 of the accepted input and verify the destination V1 pool first. Keep the bridge unsigned if V1 attribution is unresolved.",
+            "cost": "Gas 未公开/待核实 (source gas + bridge fee if submitted; check wallet quote) · Capital $10 in transit only if submitted · Time 未公开/待核实",
+            "verification": "Match the destination token and V1 pool, then verify both bridge receipts if submitted.",
+            "risk": "A bridged token can arrive where the intended V1 liquidity is absent."
           }
         ],
         "airdropScenario": {
@@ -90489,8 +90849,8 @@
             0.05,
             0.1
           ],
-          "low": 1031904.6000000001,
-          "high": 2063809.2000000002,
+          "low": 1031904.6,
+          "high": 2063809.2,
           "scope": "Hypothetical total distribution value in USD. Eligibility, issuance and individual allocations are unverified."
         }
       }

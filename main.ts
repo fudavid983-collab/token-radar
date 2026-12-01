@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { readSnapshot, source, writeAtomic } from './src/data.ts'
-import { farmingSteps } from './src/farming.ts'
+import { farmingPlan, farmingTiers } from './src/farming.ts'
 import { rank, weights } from './src/ranking.ts'
 
 type HistoryPoint = { date: string, tvl: number | null, missingReason?: string }
@@ -13,8 +13,12 @@ type DetailObservations = {
 }
 
 const { fetchedAt, protocols } = await readSnapshot()
-const { ranked, withoutTwin, exclusions, maxima } = rank(protocols, fetchedAt)
+const { ranked, withoutTwin: unmatched, exclusions, maxima } = rank(protocols, fetchedAt)
 const board = ranked.slice(0, 150)
+const withoutTwin = unmatched.map(row => ({
+  ...row,
+  airdropScenario: { low: null, high: null, reason: '暂无对标，无法估算' }
+}))
 const observations: DetailObservations = JSON.parse(
   await readFile(new URL('./data/detail-observations.json', import.meta.url), 'utf8')
 )
@@ -42,7 +46,11 @@ const details = board.slice(0, 20).map(row => {
   const marketCapToTvl = row.twinDetails.mcap / row.twinDetails.tvl
   const anchor = row.tvl * marketCapToTvl
   const history = observationsMatch ? observations.history[row.slug] : undefined
-  const steps = farmingSteps(row.slug)
+  const plan = farmingPlan(row.slug)
+  const fractions = [0.05, 0.10]
+  const [low, high] = fractions.map(fraction =>
+    peerFdv == null ? null : Math.round(peerFdv * fraction * 100) / 100
+  )
 
   return {
     ...row,
@@ -83,14 +91,14 @@ const details = board.slice(0, 20).map(row => {
       })
     },
     farming: {
-      status: steps ? 'conditional_checklist' : 'checklist_unavailable',
-      steps,
+      status: plan ? 'conditional_checklist' : 'checklist_unavailable',
+      guide: plan?.guide ?? null,
+      tiers: farmingTiers,
+      steps: plan?.steps ?? null,
       airdropScenario: {
         basis: 'peer_fdv',
         peerFdv,
-        fractions: [0.05, 0.10],
-        low: peerFdv == null ? null : peerFdv * 0.05,
-        high: peerFdv == null ? null : peerFdv * 0.10,
+        fractions, low, high,
         scope: 'Hypothetical total distribution value in USD. Eligibility, issuance and individual allocations are unverified.'
       }
     }
@@ -126,6 +134,7 @@ const dashboard = {
   snapshotCount: protocols.length,
   rankedCount: ranked.length,
   withoutTwin: withoutTwin.length,
+  unmatched: withoutTwin.map(({ name, airdropScenario }) => ({ name, reason: airdropScenario.reason })),
   boardCount: board.length,
   entries: board.map(row => {
     const { rank, slug, name, tvl, category, score, weightUsed, fdvLow, fdvHigh, twin, signals } = row

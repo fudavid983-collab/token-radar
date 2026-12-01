@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Token Radar · Scoring Methodology</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="methodology.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="masthead">
+        <div class="brand"><span aria-hidden="true" class="radar"></span>Token Radar</div>
+        <div class="trust" aria-label="Data provenance">
+          <span><i></i><a href="https://api.llama.fi/protocols">DefiLlama</a></span>
+          <time id="snapshot"></time>
+          <a href="index.html">← Leaderboard</a>
+        </div>
+      </div>
+      <div class="intro">
+        <h1>Scoring methodology</h1>
+        <p>How Token Radar screens protocols, ranks candidates and estimates potential FDV.</p>
+      </div>
+    </header>
+
+    <dl class="kpis" aria-label="Snapshot coverage">
+      <div><dt>Protocols scanned</dt><dd id="scanned">—</dd><small>DefiLlama snapshot</small></div>
+      <div><dt>Ranked candidates</dt><dd id="ranked">—</dd><small>Passed filters and matched a peer</small></div>
+      <div><dt>Board entries</dt><dd id="board">—</dd><small>Highest scores</small></div>
+      <div><dt>Without a twin</dt><dd id="unmatched">—</dd><small>Peer valuation unavailable</small></div>
+    </dl>
+
+    <div class="method-layout">
+      <section class="panel" aria-labelledby="weights-heading">
+        <div class="panel-heading">
+          <h2 id="weights-heading">Five scoring dimensions</h2>
+        </div>
+        <div class="table-wrap detail-table">
+          <table>
+            <thead><tr><th scope="col">Dimension</th><th scope="col">Observed input</th><th scope="col">Nominal weight</th></tr></thead>
+            <tbody id="weights"></tbody>
+          </table>
+        </div>
+        <div class="method-copy">
+          <p id="normalization"></p>
+          <p id="aggregation"></p>
+        </div>
+      </section>
+
+      <section class="panel method-copy" aria-label="Eligibility, valuation and data gaps">
+        <h2>Candidate eligibility</h2>
+        <p>At least $1M in reported TVL and no token signal in the protocol or its linked group. The filters exclude inactive protocols, centralized exchanges, staking or restaking, and known wrappers.</p>
+
+        <h2>Peer valuation</h2>
+        <p>The matcher selects the tokenized protocol with the closest log TVL in the same category. The candidate’s TVL is multiplied by the twin’s circulating market cap / TVL ratio. The potential FDV range is 1× to 3× that anchor.</p>
+
+        <h2>Data gaps</h2>
+        <p>Revenue amounts are unavailable. The fees adapter and chain count are proxies for monetization and reach. The dossier names candidates without a twin and identifies their matching gaps.</p>
+        <p><a href="../dossier.json">Open the protocol dossier ↗</a></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

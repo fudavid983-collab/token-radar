@@ -136,8 +136,18 @@ const dashboard = {
   scoring
 }
 
+// Expose the same frozen comparison used by the dashboard in the machine-readable board.
+const growthBySlug = new Map(details.map(detail => [
+  detail.slug, detail.timeline.changes.find(point => point.days === 30)
+]))
+const boardWithGrowth = board.map(row => {
+  const growth = growthBySlug.get(row.slug)
+  if (growth?.changeFraction == null) return row
+  return { ...row, tvlGrowth30d: { baselineDate: growth.date, baselineTvl: growth.tvl, changeFraction: growth.changeFraction } }
+})
+
 const outputs = {
-  'board.json': JSON.stringify(board, null, 2) + '\n',
+  'board.json': JSON.stringify(boardWithGrowth, null, 2) + '\n',
   'dossier.json': JSON.stringify(dossier, null, 2) + '\n',
   'dashboard/data.js': `globalThis.tokenRadar = ${JSON.stringify(dashboard)};\n`
 }

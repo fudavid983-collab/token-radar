@@ -49,7 +49,12 @@
       "mcap": 29380206.778976314
     },
     "fdvLow": 5166354006,
-    "fdvHigh": 15499062019
+    "fdvHigh": 15499062019,
+    "tvlGrowth30d": {
+      "baselineDate": "2026-11-01T00:00:00+00:00",
+      "baselineTvl": 1523017485,
+      "changeFraction": 0.054866793298169236
+    }
   },
   {
     "rank": 2,
@@ -101,7 +106,12 @@
       "mcap": 3384884.7140190164
     },
     "fdvLow": 6084008,
-    "fdvHigh": 18252023
+    "fdvHigh": 18252023,
+    "tvlGrowth30d": {
+      "baselineDate": "2026-11-01T00:00:00+00:00",
+      "baselineTvl": 32423905,
+      "changeFraction": -0.2847259482313427
+    }
   },
   {
     "rank": 3,
@@ -153,7 +163,12 @@
       "mcap": 25335291.647132445
     },
     "fdvLow": 35410311,
-    "fdvHigh": 106230933
+    "fdvHigh": 106230933,
+    "tvlGrowth30d": {
+      "baselineDate": "2026-11-01T00:00:00+00:00",
+      "baselineTvl": 1754190707,
+      "changeFraction": -0.16642792721426014
+    }
   },
   {
     "rank": 4,
@@ -205,7 +220,12 @@
       "mcap": 29380206.778976314
     },
     "fdvLow": 7976663130,
-    "fdvHigh": 23929989389
+    "fdvHigh": 23929989389,
+    "tvlGrowth30d": {
+      "baselineDate": "2026-11-01T00:00:00+00:00",
+      "baselineTvl": 2732617709,
+      "changeFraction": -0.0922615704705253
+    }
   },
   {
     "rank": 5,
@@ -257,7 +277,12 @@
       "mcap": 5280757.020464236
     },
     "fdvLow": 3465137,
-    "fdvHigh": 10395412
+    "fdvHigh": 10395412,
+    "tvlGrowth30d": {
+      "baselineDate": "2026-11-01T00:00:00+00:00",
+      "baselineTvl": 432369786,
+      "changeFraction": 0.22826486602970442
+    }
   },
   {
     "rank": 6,
@@ -309,7 +334,12 @@
       "mcap": 3480894.068029442
     },
     "fdvLow": 7160212,
-    "fdvHigh": 21480637
+    "fdvHigh": 21480637,
+    "tvlGrowth30d": {
+      "baselineDate": "2026-11-01T00:00:00+00:00",
+      "baselineTvl": 157576469,
+      "changeFraction": -0.04837588749424404
+    }
   },
   {
     "rank": 7,
@@ -361,7 +391,12 @@
       "mcap": 34437.977781152535
     },
     "fdvLow": 182834,
-    "fdvHigh": 548503
+    "fdvHigh": 548503,
+    "tvlGrowth30d": {
+      "baselineDate": "2026-11-01T00:00:00+00:00",
+      "baselineTvl": 15640148,
+      "changeFraction": -0.24358252721214113
+    }
   },
   {
     "rank": 8,
@@ -413,7 +448,12 @@
       "mcap": 29380206.778976314
     },
     "fdvLow": 411286245,
-    "fdvHigh": 1233858735
+    "fdvHigh": 1233858735,
+    "tvlGrowth30d": {
+      "baselineDate": "2026-11-01T00:00:00+00:00",
+      "baselineTvl": 185987487,
+      "changeFraction": -0.31233201166967084
+    }
   },
   {
     "rank": 9,
@@ -465,7 +505,12 @@
       "mcap": 29380206.778976314
     },
     "fdvLow": 130023489,
-    "fdvHigh": 390070468
+    "fdvHigh": 390070468,
+    "tvlGrowth30d": {
+      "baselineDate": "2026-11-01T00:00:00+00:00",
+      "baselineTvl": 54313776,
+      "changeFraction": -0.2555591969171622
+    }
   },
   {
     "rank": 10,
@@ -517,7 +562,12 @@
       "mcap": 3045991.3113370882
     },
     "fdvLow": 3543414,
-    "fdvHigh": 10630241
+    "fdvHigh": 10630241,
+    "tvlGrowth30d": {
+      "baselineDate": "2026-11-01T00:00:00+00:00",
+      "baselineTvl": 25798386,
+      "changeFraction": -0.2747054650632038
+    }
   },
   {
     "rank": 11,
@@ -569,7 +619,12 @@
       "mcap": 29380206.778976314
     },
     "fdvLow": 551568817,
-    "fdvHigh": 1654706450
+    "fdvHigh": 1654706450,
+    "tvlGrowth30d": {
+      "baselineDate": "2026-11-01T00:00:00+00:00",
+      "baselineTvl": 210401315,
+      "changeFraction": -0.18478980104941511
+    }
   },
   {
     "rank": 12,
@@ -621,7 +676,12 @@
       "mcap": 29380206.778976314
     },
     "fdvLow": 826088684,
-    "fdvHigh": 2478266051
+    "fdvHigh": 2478266051,
+    "tvlGrowth30d": {
+      "baselineDate": "2026-11-01T00:00:00+00:00",
+      "baselineTvl": 279329189,
+      "changeFraction": -0.0803370268648782
+    }
   },
   {
     "rank": 13,
@@ -673,7 +733,12 @@
       "mcap": 29380206.778976314
     },
     "fdvLow": 533501582,
-    "fdvHigh": 1600504747
+    "fdvHigh": 1600504747,
+    "tvlGrowth30d": {
+      "baselineDate": "2026-11-01T00:00:00+00:00",
+      "baselineTvl": 244207097,
+      "changeFraction": -0.32064655817978294
+    }
   },
   {
     "rank": 14,
@@ -725,7 +790,12 @@
       "mcap": 29380206.778976314
     },
     "fdvLow": 8885924708,
-    "fdvHigh": 26657774123
+    "fdvHigh": 26657774123,
+    "tvlGrowth30d": {
+      "baselineDate": "2026-11-01T00:00:00+00:00",
+      "baselineTvl": 2592794496,
+      "changeFraction": 0.06574396495176482
+    }
   },
   {
     "rank": 15,
@@ -777,7 +847,12 @@
       "mcap": 29380206.778976314
     },
     "fdvLow": 121164624,
-    "fdvHigh": 363493872
+    "fdvHigh": 363493872,
+    "tvlGrowth30d": {
+      "baselineDate": "2026-11-01T00:00:00+00:00",
+      "baselineTvl": 47436564,
+      "changeFraction": -0.20570658044958545
+    }
   },
   {
     "rank": 16,
@@ -829,7 +904,12 @@
       "mcap": 3480894.068029442
     },
     "fdvLow": 2806727,
-    "fdvHigh": 8420181
+    "fdvHigh": 8420181,
+    "tvlGrowth30d": {
+      "baselineDate": "2026-11-01T00:00:00+00:00",
+      "baselineTvl": 80617543,
+      "changeFraction": -0.2708757772036938
+    }
   },
   {
     "rank": 17,
@@ -881,7 +961,12 @@
       "mcap": 177962.96397756002
     },
     "fdvLow": 169734,
-    "fdvHigh": 509203
+    "fdvHigh": 509203,
+    "tvlGrowth30d": {
+      "baselineDate": "2026-11-01T00:00:00+00:00",
+      "baselineTvl": 8049318,
+      "changeFraction": -0.18874416522677473
+    }
   },
   {
     "rank": 18,
@@ -933,7 +1018,12 @@
       "mcap": 29380206.778976314
     },
     "fdvLow": 154334469,
-    "fdvHigh": 463003408
+    "fdvHigh": 463003408,
+    "tvlGrowth30d": {
+      "baselineDate": "2026-11-01T00:00:00+00:00",
+      "baselineTvl": 58436964,
+      "changeFraction": -0.17871547970903612
+    }
   },
   {
     "rank": 19,
@@ -985,7 +1075,12 @@
       "mcap": 3549711.703994231
     },
     "fdvLow": 12401138,
-    "fdvHigh": 37203415
+    "fdvHigh": 37203415,
+    "tvlGrowth30d": {
+      "baselineDate": "2026-11-01T00:00:00+00:00",
+      "baselineTvl": 292880919,
+      "changeFraction": -0.074878604740783
+    }
   },
   {
     "rank": 20,
@@ -1037,7 +1132,12 @@
       "mcap": 9229257.644064324
     },
     "fdvLow": 9411241,
-    "fdvHigh": 28233722
+    "fdvHigh": 28233722,
+    "tvlGrowth30d": {
+      "baselineDate": "2026-11-01T00:00:00+00:00",
+      "baselineTvl": 17336656,
+      "changeFraction": 1.0242386785039117
+    }
   },
   {
     "rank": 21,

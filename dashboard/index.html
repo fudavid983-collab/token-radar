@@ -34,6 +34,29 @@
       <div><dt>Top 10 share</dt><dd id="share">—</dd><small>Share of board TVL</small></div>
     </dl>
 
+    <section class="data-stories" id="board-stories" aria-labelledby="stories-heading">
+      <h2 id="stories-heading">Data stories</h2>
+      <div class="story-grid" id="story-cards"></div>
+
+      <section class="panel heatmap" aria-labelledby="heatmap-heading">
+        <div class="panel-heading">
+          <h2 id="heatmap-heading">Sector heatmap</h2>
+          <p>board.json · Brighter tiles mean higher total TVL. Unweighted mean score.</p>
+        </div>
+        <ul id="heatmap-sectors"></ul>
+        <template id="heatmap-tile">
+          <li>
+            <h3></h3>
+            <dl>
+              <div><dt>Protocols</dt><dd></dd></div>
+              <div><dt>Total TVL</dt><dd></dd></div>
+              <div><dt>Avg. score</dt><dd></dd></div>
+            </dl>
+          </li>
+        </template>
+      </section>
+    </section>
+
     <div class="dashboard" id="board-panels">
       <section class="panel leaderboard" aria-labelledby="leaderboard">
         <div class="panel-heading">

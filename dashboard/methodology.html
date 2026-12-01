@@ -51,20 +51,22 @@
 
       <section class="panel method-copy" aria-label="Eligibility, valuation and data gaps">
         <h2>Candidate eligibility</h2>
-        <p>At least $1M in reported TVL and no token signal in the protocol or its linked group. The filters exclude inactive protocols, centralized exchanges, staking or restaking, and known wrappers.</p>
+        <p>8,980 snapshot records were excluded from the board by the eligibility filters (8,776) or the 150-entry cutoff (204). Another 12 passed the filters but had no eligible twin.</p>
+
+        <p>Filters exclude missing TVL, TVL below $1M, inactive protocols, centralized exchanges, staking or restaking, wrappers and pegged assets, and token signals on the protocol or its linked group. Token signals include symbols, token addresses, asset tokens, CoinGecko or CoinMarketCap IDs, and positive circulating market caps. A record can meet several exclusion rules.</p>
 
         <h2>Peer valuation</h2>
-        <p>The matcher selects the tokenized protocol with the closest log TVL in the same category. The candidate’s TVL is multiplied by the twin’s circulating market cap / TVL ratio. The potential FDV range is 1× to 3× that anchor.</p>
+        <p>An eligible twin has the same DefiLlama category, passes the status and category filters, has at least $1M in TVL and has a positive circulating market cap. The matcher minimizes |ln(twin TVL ÷ candidate TVL)|, breaking ties by slug. The anchor is candidate TVL × twin circulating market cap ÷ twin TVL. The potential FDV endpoints are 1× and 3× the anchor, each rounded to the nearest USD.</p>
 
         <h2>Data gaps</h2>
-        <p>Revenue amounts are unavailable. The fees adapter and chain count are proxies for monetization and reach. The dossier names candidates without a twin and identifies their matching gaps.</p>
+        <p>Revenue amounts and actual user counts are unavailable in this snapshot. The table lists the snapshot proxies used for monetization and Users. Users is missing if there are no finite TVL observations for reported chains. Missing inputs stay unavailable and are never imputed.</p>
         <p><a href="../dossier.json">Open the protocol dossier ↗</a></p>
       </section>
     </div>
     <section class="panel" aria-labelledby="unmatched-heading">
       <div class="panel-heading">
         <h2 id="unmatched-heading">Protocols without a twin</h2>
-        <p>Airdrop scenario estimates require a matched peer FDV.</p>
+        <p>These candidates have indicative scores. Potential FDV and airdrop values are unavailable without an eligible twin, and the dossier records each matching gap.</p>
       </div>
       <ul id="unmatched-protocols" class="unmatched-protocols"></ul>
     </section>

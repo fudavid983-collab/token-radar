@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="style.css">
   <script defer src="data.js"></script>
   <script defer src="app.js"></script>
+  <script defer src="detail.js"></script>
 </head>
 <body>
   <main>
@@ -20,23 +21,23 @@
           <a href="../README.md#method">Methodology ↗</a>
         </div>
       </div>
-      <div class="intro">
+      <div class="intro" id="board-intro">
         <h1>Tokenless Protocols</h1>
         <p id="story"></p>
       </div>
     </header>
 
-    <dl class="kpis">
+    <dl class="kpis" id="board-kpis">
       <div><dt>Tokenless protocols</dt><dd id="board">—</dd><small>Ranked candidates on the board</small></div>
       <div><dt>Total TVL</dt><dd id="tvl">—</dd><small>Reported TVL across the board</small></div>
       <div><dt>Total potential FDV</dt><dd id="fdv">—</dd><small>Sum of the 1× to 3× scenario bounds</small></div>
       <div><dt>Top 10 share</dt><dd id="share">—</dd><small>Share of board TVL</small></div>
     </dl>
 
-    <div class="dashboard">
+    <div class="dashboard" id="board-panels">
       <section class="panel leaderboard" aria-labelledby="leaderboard">
         <div class="panel-heading">
-          <h2 id="leaderboard">Top 10 leaderboard</h2>
+          <h2 id="leaderboard">Top 20 leaderboard</h2>
           <p>Selected by Q2 score · USD</p>
         </div>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable leaderboard">
@@ -76,6 +77,77 @@
         </div>
       </section>
     </div>
+
+    <article id="detail" hidden>
+      <nav class="detail-nav" aria-label="Protocol details">
+        <a id="back-to-board" href="#">← Leaderboard</a>
+        <a id="jump-to-farming" href="#farming">Farming ↓</a>
+      </nav>
+      <header class="detail-hero panel">
+        <div>
+          <p id="detail-category"></p>
+          <h1 id="detail-title" tabindex="-1"></h1>
+          <p id="detail-positioning"></p>
+        </div>
+        <dl class="detail-stats">
+          <div><dt>Rank</dt><dd id="detail-rank"></dd></div>
+          <div><dt>Total score</dt><dd id="detail-score"></dd></div>
+          <div><dt>Potential FDV</dt><dd id="detail-fdv"></dd></div>
+        </dl>
+      </header>
+
+      <div class="detail-grid">
+        <section class="panel" aria-labelledby="radar-heading">
+          <div class="panel-heading">
+            <h2 id="radar-heading">Five-dimensional score</h2>
+            <p id="detail-weight"></p>
+          </div>
+          <div class="score-layout">
+            <canvas id="detail-radar" width="540" height="510" role="img" aria-label="Radar of five scores on a 0–100 scale. Values are listed in the scoring table."></canvas>
+            <div class="table-wrap detail-table" tabindex="0" role="region" aria-label="Scoring inputs">
+              <table>
+                <thead><tr><th scope="col">Dimension and method</th><th scope="col">Raw input</th><th scope="col">Weight</th><th scope="col">Score</th></tr></thead>
+                <tbody id="detail-components"></tbody>
+              </table>
+            </div>
+          </div>
+          <p class="table-note" id="score-method"></p>
+        </section>
+
+        <div class="detail-side">
+          <section class="panel" aria-labelledby="peer-heading">
+            <div class="panel-heading"><h2 id="peer-heading">Tokenized peer</h2><p id="peer-selection"></p></div>
+            <div class="table-wrap detail-table" tabindex="0" role="region" aria-label="Peer valuation">
+              <table>
+                <thead><tr><th scope="col">Protocol</th><th scope="col">FDV</th><th scope="col">TVL</th><th scope="col">FDV / TVL</th></tr></thead>
+                <tbody id="detail-peer"></tbody>
+              </table>
+            </div>
+            <p class="table-note" id="peer-method"></p>
+            <p class="table-note detail-source" id="peer-source"></p>
+          </section>
+          <section class="panel" aria-labelledby="timeline-heading">
+            <div class="panel-heading"><h2 id="timeline-heading">TVL timeline</h2><p id="timeline-method"></p></div>
+            <div class="table-wrap detail-table" tabindex="0" role="region" aria-label="Historical TVL">
+              <table>
+                <thead><tr><th scope="col">Period</th><th scope="col">Observation (UTC)</th><th scope="col">TVL</th><th scope="col">Change to snapshot</th></tr></thead>
+                <tbody id="detail-timeline"></tbody>
+              </table>
+            </div>
+            <p class="table-note detail-source" id="timeline-source"></p>
+          </section>
+        </div>
+      </div>
+
+      <section class="panel farming-panel" id="farming" aria-labelledby="farming-heading">
+        <div class="panel-heading">
+          <h2 id="farming-heading" tabindex="-1">Farming checklist</h2>
+          <p id="airdrop-scenario"></p>
+          <p id="airdrop-scope"></p>
+        </div>
+        <div id="farming-tiers"></div>
+      </section>
+    </article>
   </main>
 </body>
 </html>

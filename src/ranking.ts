@@ -9,7 +9,7 @@ const filters = {
   ignoredTokenValues: new Set(['', '-', 'n/a', 'none', 'null', '0']),
   inactiveFields: ['deprecated', 'rugged', 'deadFrom'] as const
 }
-const weights = { scale: 25, monetization: 25, users: 20, category: 15, readiness: 15 } as const
+export const weights = { scale: 25, monetization: 25, users: 20, category: 15, readiness: 15 } as const
 const dimensions = Object.keys(weights) as (keyof typeof weights)[]
 
 function present(value: unknown) {
@@ -74,11 +74,21 @@ function peerFor(candidate: Protocol, peers: Protocol[]) {
 
 export function rank(protocols: Protocol[], fetchedAt: string) {
   const knownTokenGroups = tokenLinkedKeys(protocols)
-  const live = protocols.filter(p => (p.tvl ?? 0) >= filters.minimumTVL &&
-    !filters.inactiveFields.some(field => p[field]) &&
-    !filters.excludedCategories.test(p.category) &&
-    !filters.excludedNames.test(p.name) &&
-    !filters.wrappedAsset.test(`${p.name} ${p.description ?? ''}`))
+  const exclusions: { slug: string, name: string, category: string, tvl: number | null, reasons: string[] }[] = []
+  const candidates: Protocol[] = []
+  const live = protocols.filter(p => {
+    const reasons: string[] = []
+    if (p.tvl == null) reasons.push('tvl_missing')
+    else if (p.tvl < filters.minimumTVL) reasons.push('tvl_below_minimum')
+    if (filters.inactiveFields.some(field => p[field])) reasons.push('inactive')
+    if (filters.excludedCategories.test(p.category) || filters.excludedNames.test(p.name) ||
+        filters.wrappedAsset.test(`${p.name} ${p.description ?? ''}`)) reasons.push('excluded_category_or_wrapper')
+    const otherwiseEligible = reasons.length === 0
+    if (protocolKeys(p).some(key => knownTokenGroups.has(key))) reasons.push('token_signal')
+    if (reasons.length) exclusions.push({ slug: p.slug, name: p.name, category: p.category, tvl: p.tvl ?? null, reasons })
+    else candidates.push(p)
+    return otherwiseEligible
+  })
   const categoryCounts = new Map<string, number>()
   const peers = new Map<string, Protocol[]>()
   for (const p of live) {
@@ -91,10 +101,8 @@ export function rank(protocols: Protocol[], fetchedAt: string) {
   }
   for (const group of peers.values()) group.sort((a, b) => a.slug.localeCompare(b.slug, 'en'))
 
-  const candidates = live.filter(p => !protocolKeys(p).some(key => knownTokenGroups.has(key)))
-  const observations = candidates.flatMap(protocol => {
+  const observations = candidates.map(protocol => {
     const twin = peerFor(protocol, peers.get(protocol.category) ?? [])
-    if (!twin) return []
     const ageDays = protocol.listedAt && protocol.listedAt > 0
       ? (Date.parse(fetchedAt) / 1000 - protocol.listedAt) / 86400 : NaN
     const adapter = feesAdapter(protocol)
@@ -105,13 +113,14 @@ export function rank(protocols: Protocol[], fetchedAt: string) {
       category: categoryCounts.get(protocol.category)!,
       readiness: Number.isFinite(ageDays) && ageDays >= 0 ? Math.floor(ageDays) : null
     }
-    return [{ protocol, twin, raw, adapter }]
+    return { protocol, twin, raw, adapter }
   })
+  const withTwin = observations.flatMap(({ twin, ...row }) => twin ? [{ ...row, twin }] : [])
   const maxima = Object.fromEntries(dimensions.map(key => [
-    key, Math.max(0, ...observations.map(row => row.raw[key] ?? 0))
+    key, Math.max(0, ...withTwin.map(row => row.raw[key] ?? 0))
   ])) as Record<keyof typeof weights, number>
 
-  const rows = observations.map(({ protocol, twin, raw, adapter }) => {
+  function scoreFor(raw: typeof observations[number]['raw']) {
     let weightedScore = 0
     let weightUsed = 0
     const components = Object.fromEntries(dimensions.map(key => {
@@ -124,6 +133,10 @@ export function rank(protocols: Protocol[], fetchedAt: string) {
       }
       return [key, { raw: value, normalized, weight: weights[key] }]
     }))
+    return { score: Math.round(10000 * weightedScore / weightUsed) / 100, weightUsed, components }
+  }
+
+  const rows = withTwin.map(({ protocol, twin, raw, adapter }) => {
     const anchoredMarketCap = protocol.tvl! * twin.mcap! / twin.tvl!
     return {
       slug: protocol.slug,
@@ -132,9 +145,7 @@ export function rank(protocols: Protocol[], fetchedAt: string) {
       category: protocol.category,
       url: protocol.url ?? null,
       tvl: protocol.tvl!,
-      score: Math.round(10000 * weightedScore / weightUsed) / 100,
-      weightUsed,
-      components,
+      ...scoreFor(raw),
       signals: {
         tokenEvidence: 'none_in_snapshot',
         feesAdapter: adapter,
@@ -148,7 +159,19 @@ export function rank(protocols: Protocol[], fetchedAt: string) {
   })
   rows.sort((a, b) => b.score - a.score || b.tvl - a.tvl || a.slug.localeCompare(b.slug, 'en'))
   return {
-    withoutTwin: candidates.length - observations.length,
+    exclusions,
+    maxima,
+    withoutTwin: observations.filter(row => !row.twin).map(({ protocol, raw, adapter }) => ({
+      slug: protocol.slug,
+      name: protocol.name,
+      category: protocol.category,
+      tvl: protocol.tvl,
+      ...scoreFor(raw),
+      feesAdapter: adapter,
+      missingDimensions: dimensions.filter(key => raw[key] === null),
+      valuation: null,
+      missingReason: `No ${protocol.category} peer in the snapshot with TVL ≥ $1M passing the status/category filters and a positive circulating market cap. No supported alternative multiple in the saved data.`
+    })),
     ranked: rows.map((row, index) => ({ rank: index + 1, ...row }))
   }
 }

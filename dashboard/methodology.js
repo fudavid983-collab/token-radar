@@ -4,7 +4,7 @@
   const integer = new Intl.NumberFormat('en-US')
   const snapshot = byId('snapshot')
   snapshot.dateTime = fetchedAt
-  snapshot.textContent = `${fetchedAt.slice(0, 16).replace('T', ' ')} UTC`
+  snapshot.textContent = `${fetchedAt.replace('T', ' ').replace(/Z$/, '')} UTC`
 
   for (const [id, count] of Object.entries({
     scanned: snapshotCount, ranked: rankedCount, board: boardCount, unmatched: withoutTwin

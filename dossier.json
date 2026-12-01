@@ -1,0 +1,1712 @@
+[
+  {
+    "rank": 1,
+    "slug": "gauntlet",
+    "name": "Gauntlet",
+    "category": "Risk Curators",
+    "url": "https://www.gauntlet.xyz",
+    "tvl": 1607254282.655787,
+    "score": 88.32,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 1607254282.655787,
+        "normalized": 0.9645058303558632,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 15,
+        "normalized": 0.7737056144690831,
+        "weight": 20
+      },
+      "category": {
+        "raw": 51,
+        "normalized": 0.7416170333927063,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 560,
+        "normalized": 0.8406067076460625,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "api3",
+      "name": "Api3",
+      "category": "Risk Curators",
+      "tvl": 9103758.690630132,
+      "mcap": 29356538.76212644
+    },
+    "potentialFdv": {
+      "low": 5182850760,
+      "high": 15548552280
+    },
+    "farming": {
+      "status": "unverified_template",
+      "steps": [
+        "Verify the official app, supported chain, eligibility rules, and any published incentives.",
+        "Check contract addresses, transaction costs, deposit limits, and withdrawal terms.",
+        "If proceeding, test a small supported action and record its transaction hash and fees.",
+        "Track eligibility updates and verify the withdrawal path before increasing exposure."
+      ]
+    }
+  },
+  {
+    "rank": 2,
+    "slug": "vfat.io",
+    "name": "vfat.io",
+    "category": "Yield Aggregator",
+    "url": "https://vfat.io/yield",
+    "tvl": 23191977.903512027,
+    "score": 87.76,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 23191977.903512027,
+        "normalized": 0.7716539193993123,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 35,
+        "normalized": 1,
+        "weight": 20
+      },
+      "category": {
+        "raw": 32,
+        "normalized": 0.6562666718774055,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 931,
+        "normalized": 0.9080191547495445,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "harvest-finance",
+      "name": "Harvest Finance",
+      "category": "Yield Aggregator",
+      "tvl": 12903036.372332564,
+      "mcap": 3365783.564244107
+    },
+    "potentialFdv": {
+      "low": 6049675,
+      "high": 18149025
+    },
+    "farming": {
+      "status": "unverified_template",
+      "steps": [
+        "Verify the official app, supported chain, eligibility rules, and any published incentives.",
+        "Check contract addresses, transaction costs, deposit limits, and withdrawal terms.",
+        "If proceeding, test a small supported action and record its transaction hash and fees.",
+        "Track eligibility updates and verify the withdrawal path before increasing exposure."
+      ]
+    }
+  },
+  {
+    "rank": 3,
+    "slug": "veda",
+    "name": "Veda",
+    "category": "Onchain Capital Allocator",
+    "url": "https://veda.tech",
+    "tvl": 1457538821.906999,
+    "score": 86.8,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 1457538821.906999,
+        "normalized": 0.9600569010287812,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 13,
+        "normalized": 0.7364429698681167,
+        "weight": 20
+      },
+      "category": {
+        "raw": 36,
+        "normalized": 0.6777405852254584,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 648,
+        "normalized": 0.8599576913135204,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "concrete",
+      "name": "Concrete",
+      "category": "Onchain Capital Allocator",
+      "tvl": 1039670950.695497,
+      "mcap": 25223043.99166549
+    },
+    "potentialFdv": {
+      "low": 35360770,
+      "high": 106082311
+    },
+    "farming": {
+      "status": "unverified_template",
+      "steps": [
+        "Verify the official app, supported chain, eligibility rules, and any published incentives.",
+        "Check contract addresses, transaction costs, deposit limits, and withdrawal terms.",
+        "If proceeding, test a small supported action and record its transaction hash and fees.",
+        "Track eligibility updates and verify the withdrawal path before increasing exposure."
+      ]
+    }
+  },
+  {
+    "rank": 4,
+    "slug": "steakhouse-financial",
+    "name": "Steakhouse Financial",
+    "category": "Risk Curators",
+    "url": "https://www.steakhouse.financial/",
+    "tvl": 2480502107.672091,
+    "score": 86.72,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 2480502107.672091,
+        "normalized": 0.9842499411975967,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 10,
+        "normalized": 0.6691454165528863,
+        "weight": 20
+      },
+      "category": {
+        "raw": 51,
+        "normalized": 0.7416170333927063,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 560,
+        "normalized": 0.8406067076460625,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "api3",
+      "name": "Api3",
+      "category": "Risk Curators",
+      "tvl": 9103758.690630132,
+      "mcap": 29356538.76212644
+    },
+    "potentialFdv": {
+      "low": 7998779268,
+      "high": 23996337803
+    },
+    "farming": {
+      "status": "unverified_template",
+      "steps": [
+        "Verify the official app, supported chain, eligibility rules, and any published incentives.",
+        "Check contract addresses, transaction costs, deposit limits, and withdrawal terms.",
+        "If proceeding, test a small supported action and record its transaction hash and fees.",
+        "Track eligibility updates and verify the withdrawal path before increasing exposure."
+      ]
+    }
+  },
+  {
+    "rank": 5,
+    "slug": "upshift",
+    "name": "Upshift",
+    "category": "Onchain Capital Allocator",
+    "url": "https://app.upshift.finance",
+    "tvl": 531064617.276582,
+    "score": 85.88,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 531064617.276582,
+        "normalized": 0.9141188550917126,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 13,
+        "normalized": 0.7364429698681167,
+        "weight": 20
+      },
+      "category": {
+        "raw": 36,
+        "normalized": 0.6777405852254584,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 727,
+        "normalized": 0.8752125645362148,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "grove-finance",
+      "name": "Grove Finance",
+      "category": "Onchain Capital Allocator",
+      "tvl": 809293160.8932706,
+      "mcap": 5280298.39669353
+    },
+    "potentialFdv": {
+      "low": 3464974,
+      "high": 10394922
+    },
+    "farming": {
+      "status": "unverified_template",
+      "steps": [
+        "Verify the official app, supported chain, eligibility rules, and any published incentives.",
+        "Check contract addresses, transaction costs, deposit limits, and withdrawal terms.",
+        "If proceeding, test a small supported action and record its transaction hash and fees.",
+        "Track eligibility updates and verify the withdrawal path before increasing exposure."
+      ]
+    }
+  },
+  {
+    "rank": 6,
+    "slug": "lagoon",
+    "name": "Lagoon",
+    "category": "Onchain Capital Allocator",
+    "url": "https://lagoon.finance",
+    "tvl": 149953567.46391577,
+    "score": 85.79,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 149953567.46391577,
+        "normalized": 0.8565810935798189,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 17,
+        "normalized": 0.8065735963827292,
+        "weight": 20
+      },
+      "category": {
+        "raw": 36,
+        "normalized": 0.6777405852254584,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 708,
+        "normalized": 0.8717005166544463,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "enzyme-finance",
+      "name": "Enzyme Finance",
+      "category": "Onchain Capital Allocator",
+      "tvl": 72863458.87271181,
+      "mcap": 3472096.384666081
+    },
+    "potentialFdv": {
+      "low": 7145601,
+      "high": 21436804
+    },
+    "farming": {
+      "status": "unverified_template",
+      "steps": [
+        "Verify the official app, supported chain, eligibility rules, and any published incentives.",
+        "Check contract addresses, transaction costs, deposit limits, and withdrawal terms.",
+        "If proceeding, test a small supported action and record its transaction hash and fees.",
+        "Track eligibility updates and verify the withdrawal path before increasing exposure."
+      ]
+    }
+  },
+  {
+    "rank": 7,
+    "slug": "steer-protocol",
+    "name": "Steer Protocol",
+    "category": "Liquidity Manager",
+    "url": "https://app.steer.finance",
+    "tvl": 11830481.224188086,
+    "score": 84.68,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 11830481.224188086,
+        "normalized": 0.7410264407700944,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 33,
+        "normalized": 0.9840496409195555,
+        "weight": 20
+      },
+      "category": {
+        "raw": 12,
+        "normalized": 0.48142060291995437,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 1281,
+        "normalized": 0.950362610351064,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "gamma",
+      "name": "Gamma",
+      "category": "Liquidity Manager",
+      "tvl": 2223781.123657312,
+      "mcap": 34437.977781152535
+    },
+    "potentialFdv": {
+      "low": 183210,
+      "high": 549629
+    },
+    "farming": {
+      "status": "unverified_template",
+      "steps": [
+        "Verify the official app, supported chain, eligibility rules, and any published incentives.",
+        "Check contract addresses, transaction costs, deposit limits, and withdrawal terms.",
+        "If proceeding, test a small supported action and record its transaction hash and fees.",
+        "Track eligibility updates and verify the withdrawal path before increasing exposure."
+      ]
+    }
+  },
+  {
+    "rank": 8,
+    "slug": "clearstar",
+    "name": "Clearstar",
+    "category": "Risk Curators",
+    "url": "https://clearstar.xyz",
+    "tvl": 127897641.03990325,
+    "score": 84.28,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 127897641.03990325,
+        "normalized": 0.8493422046582428,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 12,
+        "normalized": 0.7157627464825387,
+        "weight": 20
+      },
+      "category": {
+        "raw": 51,
+        "normalized": 0.7416170333927063,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 560,
+        "normalized": 0.8406067076460625,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "api3",
+      "name": "Api3",
+      "category": "Risk Curators",
+      "tvl": 9103758.690630132,
+      "mcap": 29356538.76212644
+    },
+    "potentialFdv": {
+      "low": 412426579,
+      "high": 1237279738
+    },
+    "farming": {
+      "status": "unverified_template",
+      "steps": [
+        "Verify the official app, supported chain, eligibility rules, and any published incentives.",
+        "Check contract addresses, transaction costs, deposit limits, and withdrawal terms.",
+        "If proceeding, test a small supported action and record its transaction hash and fees.",
+        "Track eligibility updates and verify the withdrawal path before increasing exposure."
+      ]
+    }
+  },
+  {
+    "rank": 9,
+    "slug": "re7-labs",
+    "name": "Re7 Labs",
+    "category": "Risk Curators",
+    "url": "https://www.re7labs.xyz",
+    "tvl": 40433391.02390136,
+    "score": 84.13,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 40433391.02390136,
+        "normalized": 0.7969452351891739,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 15,
+        "normalized": 0.7737056144690831,
+        "weight": 20
+      },
+      "category": {
+        "raw": 51,
+        "normalized": 0.7416170333927063,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 560,
+        "normalized": 0.8406067076460625,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "api3",
+      "name": "Api3",
+      "category": "Risk Curators",
+      "tvl": 9103758.690630132,
+      "mcap": 29356538.76212644
+    },
+    "potentialFdv": {
+      "low": 130383993,
+      "high": 391151979
+    },
+    "farming": {
+      "status": "unverified_template",
+      "steps": [
+        "Verify the official app, supported chain, eligibility rules, and any published incentives.",
+        "Check contract addresses, transaction costs, deposit limits, and withdrawal terms.",
+        "If proceeding, test a small supported action and record its transaction hash and fees.",
+        "Track eligibility updates and verify the withdrawal path before increasing exposure."
+      ]
+    }
+  },
+  {
+    "rank": 10,
+    "slug": "native-credit-pool",
+    "name": "Native Credit Pool",
+    "category": "Lending",
+    "url": "https://native.org",
+    "tvl": 18727739.01530187,
+    "score": 82.64,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 18727739.01530187,
+        "normalized": 0.7619259275925949,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 7,
+        "normalized": 0.5802792108518123,
+        "weight": 20
+      },
+      "category": {
+        "raw": 115,
+        "normalized": 0.8922110875910829,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 922,
+        "normalized": 0.9067304889913631,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "gearbox",
+      "name": "Gearbox",
+      "category": "Lending",
+      "tvl": 16084728.893097263,
+      "mcap": 3045137.3194589606
+    },
+    "potentialFdv": {
+      "low": 3545508,
+      "high": 10636524
+    },
+    "farming": {
+      "status": "unverified_template",
+      "steps": [
+        "Verify the official app, supported chain, eligibility rules, and any published incentives.",
+        "Check contract addresses, transaction costs, deposit limits, and withdrawal terms.",
+        "If proceeding, test a small supported action and record its transaction hash and fees.",
+        "Track eligibility updates and verify the withdrawal path before increasing exposure."
+      ]
+    }
+  },
+  {
+    "rank": 11,
+    "slug": "k3-capital",
+    "name": "K3 Capital",
+    "category": "Risk Curators",
+    "url": "https://k3.capital",
+    "tvl": 172825568.92787322,
+    "score": 82.57,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 172825568.92787322,
+        "normalized": 0.8630401842032424,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 8,
+        "normalized": 0.6131471927654585,
+        "weight": 20
+      },
+      "category": {
+        "raw": 51,
+        "normalized": 0.7416170333927063,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 560,
+        "normalized": 0.8406067076460625,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "api3",
+      "name": "Api3",
+      "category": "Risk Curators",
+      "tvl": 9103758.690630132,
+      "mcap": 29356538.76212644
+    },
+    "potentialFdv": {
+      "low": 557303932,
+      "high": 1671911796
+    },
+    "farming": {
+      "status": "unverified_template",
+      "steps": [
+        "Verify the official app, supported chain, eligibility rules, and any published incentives.",
+        "Check contract addresses, transaction costs, deposit limits, and withdrawal terms.",
+        "If proceeding, test a small supported action and record its transaction hash and fees.",
+        "Track eligibility updates and verify the withdrawal path before increasing exposure."
+      ]
+    }
+  },
+  {
+    "rank": 12,
+    "slug": "rockawayx",
+    "name": "RockawayX",
+    "category": "Risk Curators",
+    "url": "https://rockawayx.com/",
+    "tvl": 258322219.10774902,
+    "score": 82.54,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 258322219.10774902,
+        "normalized": 0.8813278855679993,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 10,
+        "normalized": 0.6691454165528863,
+        "weight": 20
+      },
+      "category": {
+        "raw": 51,
+        "normalized": 0.7416170333927063,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 249,
+        "normalized": 0.7332672566196365,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "api3",
+      "name": "Api3",
+      "category": "Risk Curators",
+      "tvl": 9103758.690630132,
+      "mcap": 29356538.76212644
+    },
+    "potentialFdv": {
+      "low": 833001675,
+      "high": 2499005025
+    },
+    "farming": {
+      "status": "unverified_template",
+      "steps": [
+        "Verify the official app, supported chain, eligibility rules, and any published incentives.",
+        "Check contract addresses, transaction costs, deposit limits, and withdrawal terms.",
+        "If proceeding, test a small supported action and record its transaction hash and fees.",
+        "Track eligibility updates and verify the withdrawal path before increasing exposure."
+      ]
+    }
+  },
+  {
+    "rank": 13,
+    "slug": "hyperithm",
+    "name": "Hyperithm",
+    "category": "Risk Curators",
+    "url": "https://www.hyperithm.com",
+    "tvl": 165902931.8638736,
+    "score": 82.53,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 165902931.8638736,
+        "normalized": 0.8611801347132424,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 8,
+        "normalized": 0.6131471927654585,
+        "weight": 20
+      },
+      "category": {
+        "raw": 51,
+        "normalized": 0.7416170333927063,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 560,
+        "normalized": 0.8406067076460625,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "api3",
+      "name": "Api3",
+      "category": "Risk Curators",
+      "tvl": 9103758.690630132,
+      "mcap": 29356538.76212644
+    },
+    "potentialFdv": {
+      "low": 534980772,
+      "high": 1604942315
+    },
+    "farming": {
+      "status": "unverified_template",
+      "steps": [
+        "Verify the official app, supported chain, eligibility rules, and any published incentives.",
+        "Check contract addresses, transaction costs, deposit limits, and withdrawal terms.",
+        "If proceeding, test a small supported action and record its transaction hash and fees.",
+        "Track eligibility updates and verify the withdrawal path before increasing exposure."
+      ]
+    }
+  },
+  {
+    "rank": 14,
+    "slug": "sentora-curator",
+    "name": "Sentora Curator",
+    "category": "Risk Curators",
+    "url": "https://sentora.com/",
+    "tvl": 2751428273.915369,
+    "score": 81.89,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 2751428273.915369,
+        "normalized": 0.9889664628969156,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 4,
+        "normalized": 0.4491222008519636,
+        "weight": 20
+      },
+      "category": {
+        "raw": 51,
+        "normalized": 0.7416170333927063,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 424,
+        "normalized": 0.8037363458207387,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "api3",
+      "name": "Api3",
+      "category": "Risk Curators",
+      "tvl": 9103758.690630132,
+      "mcap": 29356538.76212644
+    },
+    "potentialFdv": {
+      "low": 8872424404,
+      "high": 26617273212
+    },
+    "farming": {
+      "status": "unverified_template",
+      "steps": [
+        "Verify the official app, supported chain, eligibility rules, and any published incentives.",
+        "Check contract addresses, transaction costs, deposit limits, and withdrawal terms.",
+        "If proceeding, test a small supported action and record its transaction hash and fees.",
+        "Track eligibility updates and verify the withdrawal path before increasing exposure."
+      ]
+    }
+  },
+  {
+    "rank": 15,
+    "slug": "ultrayield-curator",
+    "name": "UltraYield Curator",
+    "category": "Risk Curators",
+    "url": "https://ultrayield.app/",
+    "tvl": 37783615.98280115,
+    "score": 81.79,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 37783615.98280115,
+        "normalized": 0.7938612077895136,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 11,
+        "normalized": 0.6934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 51,
+        "normalized": 0.7416170333927063,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 402,
+        "normalized": 0.79667751358765,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "api3",
+      "name": "Api3",
+      "category": "Risk Curators",
+      "tvl": 9103758.690630132,
+      "mcap": 29356538.76212644
+    },
+    "potentialFdv": {
+      "low": 121839366,
+      "high": 365518098
+    },
+    "farming": {
+      "status": "unverified_template",
+      "steps": [
+        "Verify the official app, supported chain, eligibility rules, and any published incentives.",
+        "Check contract addresses, transaction costs, deposit limits, and withdrawal terms.",
+        "If proceeding, test a small supported action and record its transaction hash and fees.",
+        "Track eligibility updates and verify the withdrawal path before increasing exposure."
+      ]
+    }
+  },
+  {
+    "rank": 16,
+    "slug": "ipor-fusion",
+    "name": "IPOR Fusion",
+    "category": "Onchain Capital Allocator",
+    "url": "https://app.ipor.io/fusion",
+    "tvl": 58772186.30147286,
+    "score": 81.71,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 58772186.30147286,
+        "normalized": 0.8139629258655939,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 9,
+        "normalized": 0.6425486044692345,
+        "weight": 20
+      },
+      "category": {
+        "raw": 36,
+        "normalized": 0.6777405852254584,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 809,
+        "normalized": 0.8893870668155421,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "enzyme-finance",
+      "name": "Enzyme Finance",
+      "category": "Onchain Capital Allocator",
+      "tvl": 72863458.87271181,
+      "mcap": 3472096.384666081
+    },
+    "potentialFdv": {
+      "low": 2800618,
+      "high": 8401853
+    },
+    "farming": {
+      "status": "unverified_template",
+      "steps": [
+        "Verify the official app, supported chain, eligibility rules, and any published incentives.",
+        "Check contract addresses, transaction costs, deposit limits, and withdrawal terms.",
+        "If proceeding, test a small supported action and record its transaction hash and fees.",
+        "Track eligibility updates and verify the withdrawal path before increasing exposure."
+      ]
+    }
+  },
+  {
+    "rank": 17,
+    "slug": "syncswap",
+    "name": "SyncSwap",
+    "category": "Dexs",
+    "url": "https://syncswap.xyz/",
+    "tvl": 6530024.891960938,
+    "score": 81.18,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 6530024.891960938,
+        "normalized": 0.713987047584464,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 4,
+        "normalized": 0.4491222008519636,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 1345,
+        "normalized": 0.9568322304167679,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "merlinswap",
+      "name": "MerlinSwap",
+      "category": "Dexs",
+      "tvl": 6795574.428757679,
+      "mcap": 177962.96397756002
+    },
+    "potentialFdv": {
+      "low": 171009,
+      "high": 513026
+    },
+    "farming": {
+      "status": "unverified_template",
+      "steps": [
+        "Verify the official app, supported chain, eligibility rules, and any published incentives.",
+        "Check contract addresses, transaction costs, deposit limits, and withdrawal terms.",
+        "If proceeding, test a small supported action and record its transaction hash and fees.",
+        "Track eligibility updates and verify the withdrawal path before increasing exposure."
+      ]
+    }
+  },
+  {
+    "rank": 18,
+    "slug": "tulipa-capital",
+    "name": "Tulipa Capital",
+    "category": "Risk Curators",
+    "url": "https://www.tulipa.capital",
+    "tvl": 47993373.94600032,
+    "score": 81.11,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 47993373.94600032,
+        "normalized": 0.8047443041915865,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 8,
+        "normalized": 0.6131471927654585,
+        "weight": 20
+      },
+      "category": {
+        "raw": 51,
+        "normalized": 0.7416170333927063,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 560,
+        "normalized": 0.8406067076460625,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "api3",
+      "name": "Api3",
+      "category": "Risk Curators",
+      "tvl": 9103758.690630132,
+      "mcap": 29356538.76212644
+    },
+    "potentialFdv": {
+      "low": 154762378,
+      "high": 464287134
+    },
+    "farming": {
+      "status": "unverified_template",
+      "steps": [
+        "Verify the official app, supported chain, eligibility rules, and any published incentives.",
+        "Check contract addresses, transaction costs, deposit limits, and withdrawal terms.",
+        "If proceeding, test a small supported action and record its transaction hash and fees.",
+        "Track eligibility updates and verify the withdrawal path before increasing exposure."
+      ]
+    }
+  },
+  {
+    "rank": 19,
+    "slug": "cian-yield-layer",
+    "name": "CIAN Yield Layer",
+    "category": "Yield Aggregator",
+    "url": "https://yieldlayer.cian.app/vaults/0xB13aa2d0345b0439b064f26B82D8dCf3f508775d?chainId=1&utm_source=TPFDZE",
+    "tvl": 270540888.73288095,
+    "score": 80.96,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 270540888.73288095,
+        "normalized": 0.8834307057723989,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 6,
+        "normalized": 0.5430165662508459,
+        "weight": 20
+      },
+      "category": {
+        "raw": 32,
+        "normalized": 0.6562666718774055,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 743,
+        "normalized": 0.8780997026681273,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "beefy",
+      "name": "Beefy",
+      "category": "Yield Aggregator",
+      "tvl": 77651815.03355785,
+      "mcap": 3605446.0599751035
+    },
+    "potentialFdv": {
+      "low": 12561465,
+      "high": 37684396
+    },
+    "farming": {
+      "status": "unverified_template",
+      "steps": [
+        "Verify the official app, supported chain, eligibility rules, and any published incentives.",
+        "Check contract addresses, transaction costs, deposit limits, and withdrawal terms.",
+        "If proceeding, test a small supported action and record its transaction hash and fees.",
+        "Track eligibility updates and verify the withdrawal path before increasing exposure."
+      ]
+    }
+  },
+  {
+    "rank": 20,
+    "slug": "metric-v1",
+    "name": "Metric V1",
+    "category": "Dexs",
+    "url": "https://www.metric.xyz/",
+    "tvl": 34795733.564272776,
+    "score": 80.93,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 34795733.564272776,
+        "normalized": 0.7901128577563209,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 10,
+        "normalized": 0.6691454165528863,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 49,
+        "normalized": 0.519528874639545,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "aquarius-stellar",
+      "name": "Aquarius Stellar",
+      "category": "Dexs",
+      "tvl": 33279245.263845697,
+      "mcap": 9202778.571554108
+    },
+    "potentialFdv": {
+      "low": 9622136,
+      "high": 28866409
+    },
+    "farming": {
+      "status": "unverified_template",
+      "steps": [
+        "Verify the official app, supported chain, eligibility rules, and any published incentives.",
+        "Check contract addresses, transaction costs, deposit limits, and withdrawal terms.",
+        "If proceeding, test a small supported action and record its transaction hash and fees.",
+        "Track eligibility updates and verify the withdrawal path before increasing exposure."
+      ]
+    }
+  },
+  {
+    "rank": 21,
+    "slug": "wan-bridge",
+    "name": "Wan Bridge",
+    "category": "Bridge",
+    "url": "https://bridge.wanchain.org",
+    "tvl": 4005335.965408307,
+    "score": 80.93,
+    "weightUsed": 75,
+    "components": {
+      "scale": {
+        "raw": 4005335.965408307,
+        "normalized": 0.6917472682689915,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": null,
+        "normalized": null,
+        "weight": 25
+      },
+      "users": {
+        "raw": 22,
+        "normalized": 0.8749763207000147,
+        "weight": 20
+      },
+      "category": {
+        "raw": 54,
+        "normalized": 0.7521445803690443,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 1541,
+        "normalized": 0.9748858912781961,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "gravity-bridge",
+      "name": "Gravity Bridge",
+      "category": "Bridge",
+      "tvl": 5251949.352418771,
+      "mcap": 38018.32655781351
+    },
+    "potentialFdv": {
+      "low": 28994,
+      "high": 86983
+    },
+    "farming": {
+      "status": "unverified_template",
+      "steps": [
+        "Verify the official app, supported chain, eligibility rules, and any published incentives.",
+        "Check contract addresses, transaction costs, deposit limits, and withdrawal terms.",
+        "If proceeding, test a small supported action and record its transaction hash and fees.",
+        "Track eligibility updates and verify the withdrawal path before increasing exposure."
+      ]
+    }
+  },
+  {
+    "rank": 22,
+    "slug": "bitfi-basis",
+    "name": "BitFi Basis",
+    "category": "Basis Trading",
+    "url": "https://www.bitfi.one",
+    "tvl": 216735030.27617252,
+    "score": 80.74,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 216735030.27617252,
+        "normalized": 0.8733411202614861,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 7,
+        "normalized": 0.5802792108518123,
+        "weight": 20
+      },
+      "category": {
+        "raw": 27,
+        "normalized": 0.6254282953675018,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 655,
+        "normalized": 0.8613824128169891,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "solstice",
+      "name": "Solstice",
+      "category": "Basis Trading",
+      "tvl": 187727379.69746095,
+      "mcap": 16106902.54717625
+    },
+    "potentialFdv": {
+      "low": 18595742,
+      "high": 55787227
+    },
+    "farming": {
+      "status": "unverified_template",
+      "steps": [
+        "Verify the official app, supported chain, eligibility rules, and any published incentives.",
+        "Check contract addresses, transaction costs, deposit limits, and withdrawal terms.",
+        "If proceeding, test a small supported action and record its transaction hash and fees.",
+        "Track eligibility updates and verify the withdrawal path before increasing exposure."
+      ]
+    }
+  },
+  {
+    "rank": 23,
+    "slug": "yieldfi",
+    "name": "YieldFi",
+    "category": "Yield Aggregator",
+    "url": "https://yield.fi/",
+    "tvl": 10454863.732725266,
+    "score": 79.64,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 10454863.732725266,
+        "normalized": 0.7354020563115062,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 10,
+        "normalized": 0.6691454165528863,
+        "weight": 20
+      },
+      "category": {
+        "raw": 32,
+        "normalized": 0.6562666718774055,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 693,
+        "normalized": 0.868860712292994,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "yield-yak-aggregator",
+      "name": "Yield Yak Aggregator",
+      "category": "Yield Aggregator",
+      "tvl": 10131253.19627607,
+      "mcap": 345130.21416936145
+    },
+    "potentialFdv": {
+      "low": 356154,
+      "high": 1068463
+    },
+    "farming": {
+      "status": "unverified_template",
+      "steps": [
+        "Verify the official app, supported chain, eligibility rules, and any published incentives.",
+        "Check contract addresses, transaction costs, deposit limits, and withdrawal terms.",
+        "If proceeding, test a small supported action and record its transaction hash and fees.",
+        "Track eligibility updates and verify the withdrawal path before increasing exposure."
+      ]
+    }
+  },
+  {
+    "rank": 24,
+    "slug": "ember",
+    "name": "Ember",
+    "category": "RWA",
+    "url": "https://ember.so/",
+    "tvl": 97388330.00931787,
+    "score": 79.63,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 97388330.00931787,
+        "normalized": 0.8369422881486414,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 6,
+        "normalized": 0.5430165662508459,
+        "weight": 20
+      },
+      "category": {
+        "raw": 44,
+        "normalized": 0.714480286172856,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 439,
+        "normalized": 0.8083426962646622,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "usual-usd0",
+      "name": "Usual USD0",
+      "category": "RWA",
+      "tvl": 78666350.53587225,
+      "mcap": 22333343.93867752
+    },
+    "potentialFdv": {
+      "low": 27648506,
+      "high": 82945518
+    },
+    "farming": {
+      "status": "unverified_template",
+      "steps": [
+        "Verify the official app, supported chain, eligibility rules, and any published incentives.",
+        "Check contract addresses, transaction costs, deposit limits, and withdrawal terms.",
+        "If proceeding, test a small supported action and record its transaction hash and fees.",
+        "Track eligibility updates and verify the withdrawal path before increasing exposure."
+      ]
+    }
+  },
+  {
+    "rank": 25,
+    "slug": "mev-capital",
+    "name": "MEV Capital",
+    "category": "Risk Curators",
+    "url": "",
+    "tvl": 7617137.206901629,
+    "score": 79.61,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 7617137.206901629,
+        "normalized": 0.7209936300771798,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 9,
+        "normalized": 0.6425486044692345,
+        "weight": 20
+      },
+      "category": {
+        "raw": 51,
+        "normalized": 0.7416170333927063,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 560,
+        "normalized": 0.8406067076460625,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "api3",
+      "name": "Api3",
+      "category": "Risk Curators",
+      "tvl": 9103758.690630132,
+      "mcap": 29356538.76212644
+    },
+    "potentialFdv": {
+      "low": 24562688,
+      "high": 73688064
+    },
+    "farming": {
+      "status": "unverified_template",
+      "steps": [
+        "Verify the official app, supported chain, eligibility rules, and any published incentives.",
+        "Check contract addresses, transaction costs, deposit limits, and withdrawal terms.",
+        "If proceeding, test a small supported action and record its transaction hash and fees.",
+        "Track eligibility updates and verify the withdrawal path before increasing exposure."
+      ]
+    }
+  },
+  {
+    "rank": 26,
+    "slug": "d2-finance",
+    "name": "D2 Finance",
+    "category": "Onchain Capital Allocator",
+    "url": "https://d2.finance/strategies",
+    "tvl": 22272205.607819706,
+    "score": 79.52,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 22272205.607819706,
+        "normalized": 0.7698126625640352,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 7,
+        "normalized": 0.5802792108518123,
+        "weight": 20
+      },
+      "category": {
+        "raw": 36,
+        "normalized": 0.6777405852254584,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 879,
+        "normalized": 0.9003948069440241,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "enzyme-finance",
+      "name": "Enzyme Finance",
+      "category": "Onchain Capital Allocator",
+      "tvl": 72863458.87271181,
+      "mcap": 3472096.384666081
+    },
+    "potentialFdv": {
+      "low": 1061317,
+      "high": 3183952
+    },
+    "farming": {
+      "status": "unverified_template",
+      "steps": [
+        "Verify the official app, supported chain, eligibility rules, and any published incentives.",
+        "Check contract addresses, transaction costs, deposit limits, and withdrawal terms.",
+        "If proceeding, test a small supported action and record its transaction hash and fees.",
+        "Track eligibility updates and verify the withdrawal path before increasing exposure."
+      ]
+    }
+  },
+  {
+    "rank": 27,
+    "slug": "noon",
+    "name": "Noon",
+    "category": "Yield",
+    "url": "https://app.noon.capital",
+    "tvl": 38504274.80227982,
+    "score": 79.17,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 38504274.80227982,
+        "normalized": 0.7947208766761503,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 4,
+        "normalized": 0.4491222008519636,
+        "weight": 20
+      },
+      "category": {
+        "raw": 80,
+        "normalized": 0.824803170241623,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 665,
+        "normalized": 0.863391575549257,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "wise-token",
+      "name": "Wise Token",
+      "category": "Yield",
+      "tvl": 48100831.825758226,
+      "mcap": 8110945.427382134
+    },
+    "potentialFdv": {
+      "low": 6492737,
+      "high": 19478212
+    },
+    "farming": {
+      "status": "unverified_template",
+      "steps": [
+        "Verify the official app, supported chain, eligibility rules, and any published incentives.",
+        "Check contract addresses, transaction costs, deposit limits, and withdrawal terms.",
+        "If proceeding, test a small supported action and record its transaction hash and fees.",
+        "Track eligibility updates and verify the withdrawal path before increasing exposure."
+      ]
+    }
+  },
+  {
+    "rank": 28,
+    "slug": "aera-v3",
+    "name": "Aera V3",
+    "category": "Onchain Capital Allocator",
+    "url": "https://www.aera.finance",
+    "tvl": 150108001.65070078,
+    "score": 79.03,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 150108001.65070078,
+        "normalized": 0.8566279293113652,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 5,
+        "normalized": 0.5,
+        "weight": 20
+      },
+      "category": {
+        "raw": 36,
+        "normalized": 0.6777405852254584,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 516,
+        "normalized": 0.8297596099994647,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "enzyme-finance",
+      "name": "Enzyme Finance",
+      "category": "Onchain Capital Allocator",
+      "tvl": 72863458.87271181,
+      "mcap": 3472096.384666081
+    },
+    "potentialFdv": {
+      "low": 7152961,
+      "high": 21458882
+    },
+    "farming": {
+      "status": "unverified_template",
+      "steps": [
+        "Verify the official app, supported chain, eligibility rules, and any published incentives.",
+        "Check contract addresses, transaction costs, deposit limits, and withdrawal terms.",
+        "If proceeding, test a small supported action and record its transaction hash and fees.",
+        "Track eligibility updates and verify the withdrawal path before increasing exposure."
+      ]
+    }
+  },
+  {
+    "rank": 29,
+    "slug": "usdd",
+    "name": "USDD",
+    "category": "CDP",
+    "url": "https://usdd.io/",
+    "tvl": 910186215.696298,
+    "score": 78.97,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 910186215.696298,
+        "normalized": 0.9386328443037122,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 3,
+        "normalized": 0.3868528072345416,
+        "weight": 20
+      },
+      "category": {
+        "raw": 33,
+        "normalized": 0.6618698357280517,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 628,
+        "normalized": 0.8558007596524063,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "reservoir-protocol",
+      "name": "Reservoir Protocol",
+      "category": "CDP",
+      "tvl": 93586915.83901298,
+      "mcap": 557494.1298300608
+    },
+    "potentialFdv": {
+      "low": 5421949,
+      "high": 16265847
+    },
+    "farming": {
+      "status": "unverified_template",
+      "steps": [
+        "Verify the official app, supported chain, eligibility rules, and any published incentives.",
+        "Check contract addresses, transaction costs, deposit limits, and withdrawal terms.",
+        "If proceeding, test a small supported action and record its transaction hash and fees.",
+        "Track eligibility updates and verify the withdrawal path before increasing exposure."
+      ]
+    }
+  },
+  {
+    "rank": 30,
+    "slug": "mystic-finance-lending",
+    "name": "Mystic Finance Lending",
+    "category": "Lending",
+    "url": "https://www.mysticfinance.xyz/",
+    "tvl": 24193789.661935836,
+    "score": 78.21,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 24193789.661935836,
+        "normalized": 0.7735781056516684,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 3,
+        "normalized": 0.3868528072345416,
+        "weight": 20
+      },
+      "category": {
+        "raw": 115,
+        "normalized": 0.8922110875910829,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 601,
+        "normalized": 0.8499741804562184,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "metalx-lending",
+      "name": "MetalX Lending",
+      "category": "Lending",
+      "tvl": 24473632.1736494,
+      "mcap": 10391538.372964181
+    },
+    "potentialFdv": {
+      "low": 10272717,
+      "high": 30818151
+    },
+    "farming": {
+      "status": "unverified_template",
+      "steps": [
+        "Verify the official app, supported chain, eligibility rules, and any published incentives.",
+        "Check contract addresses, transaction costs, deposit limits, and withdrawal terms.",
+        "If proceeding, test a small supported action and record its transaction hash and fees.",
+        "Track eligibility updates and verify the withdrawal path before increasing exposure."
+      ]
+    }
+  }
+]

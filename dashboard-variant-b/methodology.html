@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Token Radar · Scoring Methodology</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="methodology.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="masthead">
+        <div class="brand"><span aria-hidden="true" class="radar"></span>Token Radar</div>
+        <div class="trust" aria-label="Data provenance">
+          <span><i></i><a href="https://api.llama.fi/protocols">DefiLlama</a></span>
+          <time id="snapshot"></time>
+          <a href="index.html">← Leaderboard</a>
+        </div>
+      </div>
+      <div class="intro">
+        <h1>Scoring methodology</h1>
+        <p>How Token Radar screens protocols, ranks candidates and estimates potential FDV.</p>
+      </div>
+    </header>
+
+    <dl class="kpis" aria-label="Snapshot coverage">
+      <div><dt>Protocols scanned</dt><dd id="scanned">—</dd><small>DefiLlama snapshot</small></div>
+      <div><dt>Ranked candidates</dt><dd id="ranked">—</dd><small>Passed filters and matched a peer</small></div>
+      <div><dt>Board entries</dt><dd id="board">—</dd><small>Highest scores</small></div>
+      <div><dt>Without a twin</dt><dd id="unmatched">—</dd><small>Peer valuation unavailable</small></div>
+    </dl>
+
+    <div class="method-layout">
+      <section class="panel" aria-labelledby="weights-heading">
+        <div class="panel-heading">
+          <h2 id="weights-heading">Five scoring dimensions</h2>
+        </div>
+        <div class="table-wrap detail-table">
+          <table>
+            <thead><tr><th scope="col">Dimension</th><th scope="col">Observed input</th><th scope="col">Nominal weight</th></tr></thead>
+            <tbody id="weights"></tbody>
+          </table>
+        </div>
+        <div class="method-copy">
+          <p id="normalization"></p>
+          <p id="aggregation"></p>
+        </div>
+      </section>
+
+      <section class="panel method-copy" aria-label="Eligibility, valuation and data gaps">
+        <h2>Candidate eligibility</h2>
+        <p>8,980 snapshot records were excluded from the board by the eligibility filters (8,776) or the 150-entry cutoff (204). Another 12 passed the filters but had no eligible twin.</p>
+
+        <p>Filters exclude missing TVL, TVL below $1M, inactive protocols, centralized exchanges, staking or restaking, wrappers and pegged assets, and token signals on the protocol or its linked group. Token signals include symbols, token addresses, asset tokens, CoinGecko or CoinMarketCap IDs, and positive circulating market caps. A record can meet several exclusion rules.</p>
+
+        <h2>Peer valuation</h2>
+        <p>An eligible twin has the same DefiLlama category, passes the status and category filters, has at least $1M in TVL and has a positive circulating market cap. The matcher minimizes |ln(twin TVL ÷ candidate TVL)|, breaking ties by slug. The anchor is candidate TVL × twin circulating market cap ÷ twin TVL. The potential FDV endpoints are 1× and 3× the anchor, each rounded to the nearest USD.</p>
+
+        <h2>Data gaps</h2>
+        <p>Revenue amounts and actual user counts are unavailable in this snapshot. The table lists the snapshot proxies used for monetization and Users. Users is missing if there are no finite TVL observations for reported chains. Missing inputs stay unavailable and are never imputed.</p>
+        <p><a href="../dossier.json">Open the protocol dossier ↗</a></p>
+      </section>
+    </div>
+    <section class="panel" aria-labelledby="unmatched-heading">
+      <div class="panel-heading">
+        <h2 id="unmatched-heading">Protocols without a twin</h2>
+        <p>These candidates have indicative scores. Potential FDV and airdrop values are unavailable without an eligible twin, and the dossier records each matching gap.</p>
+      </div>
+      <ul id="unmatched-protocols" class="unmatched-protocols"></ul>
+    </section>
+  </main>
+</body>
+</html>

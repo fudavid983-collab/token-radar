@@ -30,31 +30,21 @@
     <dl class="kpis" id="board-kpis">
       <div><dt>Tokenless protocols</dt><dd id="board">—</dd><small>Ranked candidates on the board</small></div>
       <div><dt>Total TVL</dt><dd id="tvl">—</dd><small>Reported TVL across the board</small></div>
-      <div><dt>Total potential FDV</dt><dd id="fdv">—</dd><small>Sum of the 1× to 3× scenario bounds</small></div>
-      <div><dt>Top 10 share</dt><dd id="share">—</dd><small>Share of board TVL</small></div>
+      <div><dt>Total potential FDV</dt><dd id="fdv">—</dd><small>Sum of board FDV lower bounds (1×) and upper bounds (3×)</small></div>
+      <div><dt>Top 10 share</dt><dd id="share">—</dd><small>TVL of the 10 largest protocols ÷ total board TVL</small></div>
     </dl>
+
+    <section class="panel tvl-trends" id="board-trends" aria-labelledby="trend-heading">
+      <div class="panel-heading">
+        <h2 id="trend-heading">30-day TVL trends</h2>
+        <p>Top 5 by board TVL · 30 days earlier (UTC) to board snapshot · Two observed endpoints per line</p>
+      </div>
+      <ul id="trend-cards"></ul>
+    </section>
 
     <section class="data-stories" id="board-stories" aria-labelledby="stories-heading">
       <h2 id="stories-heading">Data stories</h2>
       <div class="story-grid" id="story-cards"></div>
-
-      <section class="panel heatmap" aria-labelledby="heatmap-heading">
-        <div class="panel-heading">
-          <h2 id="heatmap-heading">Sector heatmap</h2>
-          <p>board.json · Brighter tiles mean higher total TVL. Unweighted mean score.</p>
-        </div>
-        <ul id="heatmap-sectors"></ul>
-        <template id="heatmap-tile">
-          <li>
-            <h3></h3>
-            <dl>
-              <div><dt>Protocols</dt><dd></dd></div>
-              <div><dt>Total TVL</dt><dd></dd></div>
-              <div><dt>Avg. score</dt><dd></dd></div>
-            </dl>
-          </li>
-        </template>
-      </section>
     </section>
 
     <div class="dashboard" id="board-panels">
@@ -70,6 +60,7 @@
                 <th scope="col" aria-sort="ascending"><button data-key="rank">Rank</button></th>
                 <th scope="col"><button data-key="name">Protocol</button></th>
                 <th scope="col" class="numeric"><button data-key="tvl">TVL</button></th>
+                <th scope="col" class="numeric">30-day TVL change</th>
                 <th scope="col" class="numeric">Revenue</th>
                 <th scope="col" class="numeric"><button data-key="score">Score</button></th>
                 <th scope="col" class="numeric"><button data-key="fdvLow">Potential FDV</button></th>
@@ -79,6 +70,29 @@
           </table>
         </div>
         <p class="table-note">Revenue is unavailable in this snapshot. FDV reflects twin-based valuation scenarios.</p>
+      </section>
+
+      <section class="panel heatmap" aria-labelledby="heatmap-heading">
+        <div class="panel-heading">
+          <h2 id="heatmap-heading">Sector heatmap</h2>
+          <p>board.json · Brighter tiles mean higher total TVL. Unweighted mean score. Hover or select a sector for its top protocols by TVL.</p>
+        </div>
+        <ul id="heatmap-sectors"></ul>
+        <template id="heatmap-tile">
+          <li>
+            <button type="button" aria-controls="sector-leaders" aria-pressed="false"></button>
+            <h3></h3>
+            <dl>
+              <div><dt>Protocols</dt><dd></dd></div>
+              <div><dt>Total TVL</dt><dd></dd></div>
+              <div><dt>Avg. score</dt><dd></dd></div>
+            </dl>
+          </li>
+        </template>
+        <section id="sector-leaders" aria-live="polite" aria-labelledby="sector-leaders-heading" hidden>
+          <h3 id="sector-leaders-heading"></h3>
+          <ol id="sector-leaders-list"></ol>
+        </section>
       </section>
 
       <section class="panel tvl-chart" aria-labelledby="tvl-heading">
@@ -129,7 +143,7 @@
             <canvas id="detail-radar" width="540" height="510" role="img" aria-label="Radar of five scores on a 0–100 scale. Values are listed in the scoring table."></canvas>
             <div class="table-wrap detail-table" tabindex="0" role="region" aria-label="Scoring inputs">
               <table>
-                <thead><tr><th scope="col">Dimension and method</th><th scope="col">Raw input</th><th scope="col">Weight</th><th scope="col">Score</th></tr></thead>
+                <thead><tr><th scope="col">Dimension and method</th><th scope="col">Raw input</th><th scope="col">Nominal weight</th><th scope="col">Score / 100</th></tr></thead>
                 <tbody id="detail-components"></tbody>
               </table>
             </div>

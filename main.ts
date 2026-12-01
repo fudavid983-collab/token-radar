@@ -24,9 +24,11 @@ const dashboard = {
   rankedCount: ranked.length,
   withoutTwin,
   boardCount: board.length,
-  top50: board.slice(0, 50).map(({ rank, slug, name, tvl, category, score, weightUsed, potentialFdv, twin }) => ({
-    rank, slug, name, tvl, category, score, weightUsed, potentialFdv, twin: twin.name
-  }))
+  top50: board.slice(0, 50).map(row => {
+    const { rank, slug, name, tvl, category, score, weightUsed, fdvLow, fdvHigh, twin, signals } = row
+    return { rank, slug, name, tvl, category, score, weightUsed, fdvLow, fdvHigh, twin,
+      missingDimensions: signals.missingDimensions }
+  })
 }
 
 const outputs = {

@@ -3,15 +3,16 @@
     "rank": 1,
     "slug": "gauntlet",
     "name": "Gauntlet",
+    "chain": "Multi-Chain",
     "category": "Risk Curators",
     "url": "https://www.gauntlet.xyz",
-    "tvl": 1607254282.655787,
+    "tvl": 1606580570.5389926,
     "score": 88.32,
     "weightUsed": 100,
     "components": {
       "scale": {
-        "raw": 1607254282.655787,
-        "normalized": 0.9645058303558632,
+        "raw": 1606580570.5389926,
+        "normalized": 0.9644867540177592,
         "weight": 25
       },
       "monetization": {
@@ -35,17 +36,20 @@
         "weight": 15
       }
     },
-    "twin": {
+    "signals": {
+      "tokenEvidence": "none_in_snapshot",
+      "feesAdapter": "gauntlet",
+      "missingDimensions": []
+    },
+    "twin": "Api3",
+    "twinDetails": {
       "slug": "api3",
-      "name": "Api3",
       "category": "Risk Curators",
-      "tvl": 9103758.690630132,
-      "mcap": 29356538.76212644
+      "tvl": 9136359.86055561,
+      "mcap": 29380206.778976314
     },
-    "potentialFdv": {
-      "low": 5182850760,
-      "high": 15548552280
-    },
+    "fdvLow": 5166354006,
+    "fdvHigh": 15499062019,
     "farming": {
       "status": "unverified_template",
       "steps": [
@@ -60,6 +64,7 @@
     "rank": 2,
     "slug": "vfat.io",
     "name": "vfat.io",
+    "chain": "Multi-Chain",
     "category": "Yield Aggregator",
     "url": "https://vfat.io/yield",
     "tvl": 23191977.903512027,
@@ -92,17 +97,20 @@
         "weight": 15
       }
     },
-    "twin": {
+    "signals": {
+      "tokenEvidence": "none_in_snapshot",
+      "feesAdapter": "vfat",
+      "missingDimensions": []
+    },
+    "twin": "Harvest Finance",
+    "twinDetails": {
       "slug": "harvest-finance",
-      "name": "Harvest Finance",
       "category": "Yield Aggregator",
       "tvl": 12903036.372332564,
-      "mcap": 3365783.564244107
+      "mcap": 3384884.7140190164
     },
-    "potentialFdv": {
-      "low": 6049675,
-      "high": 18149025
-    },
+    "fdvLow": 6084008,
+    "fdvHigh": 18252023,
     "farming": {
       "status": "unverified_template",
       "steps": [
@@ -117,15 +125,16 @@
     "rank": 3,
     "slug": "veda",
     "name": "Veda",
+    "chain": "Multi-Chain",
     "category": "Onchain Capital Allocator",
     "url": "https://veda.tech",
-    "tvl": 1457538821.906999,
+    "tvl": 1462244383.6954725,
     "score": 86.8,
     "weightUsed": 100,
     "components": {
       "scale": {
-        "raw": 1457538821.906999,
-        "normalized": 0.9600569010287812,
+        "raw": 1462244383.6954725,
+        "normalized": 0.9602035589257438,
         "weight": 25
       },
       "monetization": {
@@ -149,17 +158,20 @@
         "weight": 15
       }
     },
-    "twin": {
+    "signals": {
+      "tokenEvidence": "none_in_snapshot",
+      "feesAdapter": "veda",
+      "missingDimensions": []
+    },
+    "twin": "Concrete",
+    "twinDetails": {
       "slug": "concrete",
-      "name": "Concrete",
       "category": "Onchain Capital Allocator",
-      "tvl": 1039670950.695497,
-      "mcap": 25223043.99166549
+      "tvl": 1046203404.6329627,
+      "mcap": 25335291.647132445
     },
-    "potentialFdv": {
-      "low": 35360770,
-      "high": 106082311
-    },
+    "fdvLow": 35410311,
+    "fdvHigh": 106230933,
     "farming": {
       "status": "unverified_template",
       "steps": [
@@ -174,6 +186,7 @@
     "rank": 4,
     "slug": "steakhouse-financial",
     "name": "Steakhouse Financial",
+    "chain": "Multi-Chain",
     "category": "Risk Curators",
     "url": "https://www.steakhouse.financial/",
     "tvl": 2480502107.672091,
@@ -206,17 +219,20 @@
         "weight": 15
       }
     },
-    "twin": {
+    "signals": {
+      "tokenEvidence": "none_in_snapshot",
+      "feesAdapter": "steakhouse",
+      "missingDimensions": []
+    },
+    "twin": "Api3",
+    "twinDetails": {
       "slug": "api3",
-      "name": "Api3",
       "category": "Risk Curators",
-      "tvl": 9103758.690630132,
-      "mcap": 29356538.76212644
+      "tvl": 9136359.86055561,
+      "mcap": 29380206.778976314
     },
-    "potentialFdv": {
-      "low": 7998779268,
-      "high": 23996337803
-    },
+    "fdvLow": 7976663130,
+    "fdvHigh": 23929989389,
     "farming": {
       "status": "unverified_template",
       "steps": [
@@ -231,6 +247,7 @@
     "rank": 5,
     "slug": "upshift",
     "name": "Upshift",
+    "chain": "Multi-Chain",
     "category": "Onchain Capital Allocator",
     "url": "https://app.upshift.finance",
     "tvl": 531064617.276582,
@@ -263,17 +280,20 @@
         "weight": 15
       }
     },
-    "twin": {
+    "signals": {
+      "tokenEvidence": "none_in_snapshot",
+      "feesAdapter": "upshift",
+      "missingDimensions": []
+    },
+    "twin": "Grove Finance",
+    "twinDetails": {
       "slug": "grove-finance",
-      "name": "Grove Finance",
       "category": "Onchain Capital Allocator",
-      "tvl": 809293160.8932706,
-      "mcap": 5280298.39669353
+      "tvl": 809325281.7369609,
+      "mcap": 5280757.020464236
     },
-    "potentialFdv": {
-      "low": 3464974,
-      "high": 10394922
-    },
+    "fdvLow": 3465137,
+    "fdvHigh": 10395412,
     "farming": {
       "status": "unverified_template",
       "steps": [
@@ -288,6 +308,7 @@
     "rank": 6,
     "slug": "lagoon",
     "name": "Lagoon",
+    "chain": "Multi-Chain",
     "category": "Onchain Capital Allocator",
     "url": "https://lagoon.finance",
     "tvl": 149953567.46391577,
@@ -320,17 +341,20 @@
         "weight": 15
       }
     },
-    "twin": {
+    "signals": {
+      "tokenEvidence": "none_in_snapshot",
+      "feesAdapter": "lagoon",
+      "missingDimensions": []
+    },
+    "twin": "Enzyme Finance",
+    "twinDetails": {
       "slug": "enzyme-finance",
-      "name": "Enzyme Finance",
       "category": "Onchain Capital Allocator",
-      "tvl": 72863458.87271181,
-      "mcap": 3472096.384666081
+      "tvl": 72899021.44394965,
+      "mcap": 3480894.068029442
     },
-    "potentialFdv": {
-      "low": 7145601,
-      "high": 21436804
-    },
+    "fdvLow": 7160212,
+    "fdvHigh": 21480637,
     "farming": {
       "status": "unverified_template",
       "steps": [
@@ -345,6 +369,7 @@
     "rank": 7,
     "slug": "steer-protocol",
     "name": "Steer Protocol",
+    "chain": "Multi-Chain",
     "category": "Liquidity Manager",
     "url": "https://app.steer.finance",
     "tvl": 11830481.224188086,
@@ -377,17 +402,20 @@
         "weight": 15
       }
     },
-    "twin": {
+    "signals": {
+      "tokenEvidence": "none_in_snapshot",
+      "feesAdapter": "steer",
+      "missingDimensions": []
+    },
+    "twin": "Gamma",
+    "twinDetails": {
       "slug": "gamma",
-      "name": "Gamma",
       "category": "Liquidity Manager",
-      "tvl": 2223781.123657312,
+      "tvl": 2228344.324492597,
       "mcap": 34437.977781152535
     },
-    "potentialFdv": {
-      "low": 183210,
-      "high": 549629
-    },
+    "fdvLow": 182834,
+    "fdvHigh": 548503,
     "farming": {
       "status": "unverified_template",
       "steps": [
@@ -402,6 +430,7 @@
     "rank": 8,
     "slug": "clearstar",
     "name": "Clearstar",
+    "chain": "Multi-Chain",
     "category": "Risk Curators",
     "url": "https://clearstar.xyz",
     "tvl": 127897641.03990325,
@@ -434,17 +463,20 @@
         "weight": 15
       }
     },
-    "twin": {
+    "signals": {
+      "tokenEvidence": "none_in_snapshot",
+      "feesAdapter": "clearstar",
+      "missingDimensions": []
+    },
+    "twin": "Api3",
+    "twinDetails": {
       "slug": "api3",
-      "name": "Api3",
       "category": "Risk Curators",
-      "tvl": 9103758.690630132,
-      "mcap": 29356538.76212644
+      "tvl": 9136359.86055561,
+      "mcap": 29380206.778976314
     },
-    "potentialFdv": {
-      "low": 412426579,
-      "high": 1237279738
-    },
+    "fdvLow": 411286245,
+    "fdvHigh": 1233858735,
     "farming": {
       "status": "unverified_template",
       "steps": [
@@ -459,6 +491,7 @@
     "rank": 9,
     "slug": "re7-labs",
     "name": "Re7 Labs",
+    "chain": "Multi-Chain",
     "category": "Risk Curators",
     "url": "https://www.re7labs.xyz",
     "tvl": 40433391.02390136,
@@ -491,17 +524,20 @@
         "weight": 15
       }
     },
-    "twin": {
+    "signals": {
+      "tokenEvidence": "none_in_snapshot",
+      "feesAdapter": "re7",
+      "missingDimensions": []
+    },
+    "twin": "Api3",
+    "twinDetails": {
       "slug": "api3",
-      "name": "Api3",
       "category": "Risk Curators",
-      "tvl": 9103758.690630132,
-      "mcap": 29356538.76212644
+      "tvl": 9136359.86055561,
+      "mcap": 29380206.778976314
     },
-    "potentialFdv": {
-      "low": 130383993,
-      "high": 391151979
-    },
+    "fdvLow": 130023489,
+    "fdvHigh": 390070468,
     "farming": {
       "status": "unverified_template",
       "steps": [
@@ -516,15 +552,16 @@
     "rank": 10,
     "slug": "native-credit-pool",
     "name": "Native Credit Pool",
+    "chain": "Multi-Chain",
     "category": "Lending",
     "url": "https://native.org",
-    "tvl": 18727739.01530187,
+    "tvl": 18711428.375989955,
     "score": 82.64,
     "weightUsed": 100,
     "components": {
       "scale": {
-        "raw": 18727739.01530187,
-        "normalized": 0.7619259275925949,
+        "raw": 18711428.375989955,
+        "normalized": 0.7618862825389906,
         "weight": 25
       },
       "monetization": {
@@ -548,17 +585,20 @@
         "weight": 15
       }
     },
-    "twin": {
+    "signals": {
+      "tokenEvidence": "none_in_snapshot",
+      "feesAdapter": "native",
+      "missingDimensions": []
+    },
+    "twin": "Gearbox",
+    "twinDetails": {
       "slug": "gearbox",
-      "name": "Gearbox",
       "category": "Lending",
       "tvl": 16084728.893097263,
-      "mcap": 3045137.3194589606
+      "mcap": 3045991.3113370882
     },
-    "potentialFdv": {
-      "low": 3545508,
-      "high": 10636524
-    },
+    "fdvLow": 3543414,
+    "fdvHigh": 10630241,
     "farming": {
       "status": "unverified_template",
       "steps": [
@@ -573,15 +613,16 @@
     "rank": 11,
     "slug": "k3-capital",
     "name": "K3 Capital",
+    "chain": "Multi-Chain",
     "category": "Risk Curators",
     "url": "https://k3.capital",
-    "tvl": 172825568.92787322,
-    "score": 82.57,
+    "tvl": 171521297.8606147,
+    "score": 82.56,
     "weightUsed": 100,
     "components": {
       "scale": {
-        "raw": 172825568.92787322,
-        "normalized": 0.8630401842032424,
+        "raw": 171521297.8606147,
+        "normalized": 0.8626955026811457,
         "weight": 25
       },
       "monetization": {
@@ -605,17 +646,20 @@
         "weight": 15
       }
     },
-    "twin": {
+    "signals": {
+      "tokenEvidence": "none_in_snapshot",
+      "feesAdapter": "k3",
+      "missingDimensions": []
+    },
+    "twin": "Api3",
+    "twinDetails": {
       "slug": "api3",
-      "name": "Api3",
       "category": "Risk Curators",
-      "tvl": 9103758.690630132,
-      "mcap": 29356538.76212644
+      "tvl": 9136359.86055561,
+      "mcap": 29380206.778976314
     },
-    "potentialFdv": {
-      "low": 557303932,
-      "high": 1671911796
-    },
+    "fdvLow": 551568817,
+    "fdvHigh": 1654706450,
     "farming": {
       "status": "unverified_template",
       "steps": [
@@ -630,15 +674,16 @@
     "rank": 12,
     "slug": "rockawayx",
     "name": "RockawayX",
+    "chain": "Multi-Chain",
     "category": "Risk Curators",
     "url": "https://rockawayx.com/",
-    "tvl": 258322219.10774902,
-    "score": 82.54,
+    "tvl": 256888712.43916237,
+    "score": 82.53,
     "weightUsed": 100,
     "components": {
       "scale": {
-        "raw": 258322219.10774902,
-        "normalized": 0.8813278855679993,
+        "raw": 256888712.43916237,
+        "normalized": 0.8810746877431088,
         "weight": 25
       },
       "monetization": {
@@ -662,17 +707,20 @@
         "weight": 15
       }
     },
-    "twin": {
+    "signals": {
+      "tokenEvidence": "none_in_snapshot",
+      "feesAdapter": "rockawayx",
+      "missingDimensions": []
+    },
+    "twin": "Api3",
+    "twinDetails": {
       "slug": "api3",
-      "name": "Api3",
       "category": "Risk Curators",
-      "tvl": 9103758.690630132,
-      "mcap": 29356538.76212644
+      "tvl": 9136359.86055561,
+      "mcap": 29380206.778976314
     },
-    "potentialFdv": {
-      "low": 833001675,
-      "high": 2499005025
-    },
+    "fdvLow": 826088684,
+    "fdvHigh": 2478266051,
     "farming": {
       "status": "unverified_template",
       "steps": [
@@ -687,6 +735,7 @@
     "rank": 13,
     "slug": "hyperithm",
     "name": "Hyperithm",
+    "chain": "Multi-Chain",
     "category": "Risk Curators",
     "url": "https://www.hyperithm.com",
     "tvl": 165902931.8638736,
@@ -719,17 +768,20 @@
         "weight": 15
       }
     },
-    "twin": {
+    "signals": {
+      "tokenEvidence": "none_in_snapshot",
+      "feesAdapter": "hyperithm",
+      "missingDimensions": []
+    },
+    "twin": "Api3",
+    "twinDetails": {
       "slug": "api3",
-      "name": "Api3",
       "category": "Risk Curators",
-      "tvl": 9103758.690630132,
-      "mcap": 29356538.76212644
+      "tvl": 9136359.86055561,
+      "mcap": 29380206.778976314
     },
-    "potentialFdv": {
-      "low": 534980772,
-      "high": 1604942315
-    },
+    "fdvLow": 533501582,
+    "fdvHigh": 1600504747,
     "farming": {
       "status": "unverified_template",
       "steps": [
@@ -744,15 +796,16 @@
     "rank": 14,
     "slug": "sentora-curator",
     "name": "Sentora Curator",
+    "chain": "Multi-Chain",
     "category": "Risk Curators",
     "url": "https://sentora.com/",
-    "tvl": 2751428273.915369,
+    "tvl": 2763255086.4721527,
     "score": 81.89,
     "weightUsed": 100,
     "components": {
       "scale": {
-        "raw": 2751428273.915369,
-        "normalized": 0.9889664628969156,
+        "raw": 2763255086.4721527,
+        "normalized": 0.9891616234324052,
         "weight": 25
       },
       "monetization": {
@@ -776,17 +829,20 @@
         "weight": 15
       }
     },
-    "twin": {
+    "signals": {
+      "tokenEvidence": "none_in_snapshot",
+      "feesAdapter": "sentora",
+      "missingDimensions": []
+    },
+    "twin": "Api3",
+    "twinDetails": {
       "slug": "api3",
-      "name": "Api3",
       "category": "Risk Curators",
-      "tvl": 9103758.690630132,
-      "mcap": 29356538.76212644
+      "tvl": 9136359.86055561,
+      "mcap": 29380206.778976314
     },
-    "potentialFdv": {
-      "low": 8872424404,
-      "high": 26617273212
-    },
+    "fdvLow": 8885924708,
+    "fdvHigh": 26657774123,
     "farming": {
       "status": "unverified_template",
       "steps": [
@@ -801,15 +857,16 @@
     "rank": 15,
     "slug": "ultrayield-curator",
     "name": "UltraYield Curator",
+    "chain": "Multi-Chain",
     "category": "Risk Curators",
     "url": "https://ultrayield.app/",
-    "tvl": 37783615.98280115,
+    "tvl": 37678550.63128209,
     "score": 81.79,
     "weightUsed": 100,
     "components": {
       "scale": {
-        "raw": 37783615.98280115,
-        "normalized": 0.7938612077895136,
+        "raw": 37678550.63128209,
+        "normalized": 0.7937345083423621,
         "weight": 25
       },
       "monetization": {
@@ -833,17 +890,20 @@
         "weight": 15
       }
     },
-    "twin": {
+    "signals": {
+      "tokenEvidence": "none_in_snapshot",
+      "feesAdapter": "edge-capital",
+      "missingDimensions": []
+    },
+    "twin": "Api3",
+    "twinDetails": {
       "slug": "api3",
-      "name": "Api3",
       "category": "Risk Curators",
-      "tvl": 9103758.690630132,
-      "mcap": 29356538.76212644
+      "tvl": 9136359.86055561,
+      "mcap": 29380206.778976314
     },
-    "potentialFdv": {
-      "low": 121839366,
-      "high": 365518098
-    },
+    "fdvLow": 121164624,
+    "fdvHigh": 363493872,
     "farming": {
       "status": "unverified_template",
       "steps": [
@@ -858,15 +918,16 @@
     "rank": 16,
     "slug": "ipor-fusion",
     "name": "IPOR Fusion",
+    "chain": "Multi-Chain",
     "category": "Onchain Capital Allocator",
     "url": "https://app.ipor.io/fusion",
-    "tvl": 58772186.30147286,
+    "tvl": 58780203.383622795,
     "score": 81.71,
     "weightUsed": 100,
     "components": {
       "scale": {
-        "raw": 58772186.30147286,
-        "normalized": 0.8139629258655939,
+        "raw": 58780203.383622795,
+        "normalized": 0.8139691321127658,
         "weight": 25
       },
       "monetization": {
@@ -890,17 +951,20 @@
         "weight": 15
       }
     },
-    "twin": {
+    "signals": {
+      "tokenEvidence": "none_in_snapshot",
+      "feesAdapter": "ipor-protocol",
+      "missingDimensions": []
+    },
+    "twin": "Enzyme Finance",
+    "twinDetails": {
       "slug": "enzyme-finance",
-      "name": "Enzyme Finance",
       "category": "Onchain Capital Allocator",
-      "tvl": 72863458.87271181,
-      "mcap": 3472096.384666081
+      "tvl": 72899021.44394965,
+      "mcap": 3480894.068029442
     },
-    "potentialFdv": {
-      "low": 2800618,
-      "high": 8401853
-    },
+    "fdvLow": 2806727,
+    "fdvHigh": 8420181,
     "farming": {
       "status": "unverified_template",
       "steps": [
@@ -915,15 +979,16 @@
     "rank": 17,
     "slug": "syncswap",
     "name": "SyncSwap",
+    "chain": "Multi-Chain",
     "category": "Dexs",
     "url": "https://syncswap.xyz/",
-    "tvl": 6530024.891960938,
+    "tvl": 6530056.193445148,
     "score": 81.18,
     "weightUsed": 100,
     "components": {
       "scale": {
-        "raw": 6530024.891960938,
-        "normalized": 0.713987047584464,
+        "raw": 6530056.193445148,
+        "normalized": 0.7139872656882448,
         "weight": 25
       },
       "monetization": {
@@ -947,17 +1012,20 @@
         "weight": 15
       }
     },
-    "twin": {
+    "signals": {
+      "tokenEvidence": "none_in_snapshot",
+      "feesAdapter": "syncswap",
+      "missingDimensions": []
+    },
+    "twin": "MerlinSwap",
+    "twinDetails": {
       "slug": "merlinswap",
-      "name": "MerlinSwap",
       "category": "Dexs",
-      "tvl": 6795574.428757679,
+      "tvl": 6846633.455729554,
       "mcap": 177962.96397756002
     },
-    "potentialFdv": {
-      "low": 171009,
-      "high": 513026
-    },
+    "fdvLow": 169734,
+    "fdvHigh": 509203,
     "farming": {
       "status": "unverified_template",
       "steps": [
@@ -972,6 +1040,7 @@
     "rank": 18,
     "slug": "tulipa-capital",
     "name": "Tulipa Capital",
+    "chain": "Multi-Chain",
     "category": "Risk Curators",
     "url": "https://www.tulipa.capital",
     "tvl": 47993373.94600032,
@@ -1004,17 +1073,20 @@
         "weight": 15
       }
     },
-    "twin": {
+    "signals": {
+      "tokenEvidence": "none_in_snapshot",
+      "feesAdapter": "tulip-capital",
+      "missingDimensions": []
+    },
+    "twin": "Api3",
+    "twinDetails": {
       "slug": "api3",
-      "name": "Api3",
       "category": "Risk Curators",
-      "tvl": 9103758.690630132,
-      "mcap": 29356538.76212644
+      "tvl": 9136359.86055561,
+      "mcap": 29380206.778976314
     },
-    "potentialFdv": {
-      "low": 154762378,
-      "high": 464287134
-    },
+    "fdvLow": 154334469,
+    "fdvHigh": 463003408,
     "farming": {
       "status": "unverified_template",
       "steps": [
@@ -1029,15 +1101,16 @@
     "rank": 19,
     "slug": "cian-yield-layer",
     "name": "CIAN Yield Layer",
+    "chain": "Multi-Chain",
     "category": "Yield Aggregator",
     "url": "https://yieldlayer.cian.app/vaults/0xB13aa2d0345b0439b064f26B82D8dCf3f508775d?chainId=1&utm_source=TPFDZE",
-    "tvl": 270540888.73288095,
+    "tvl": 270950404.4300817,
     "score": 80.96,
     "weightUsed": 100,
     "components": {
       "scale": {
-        "raw": 270540888.73288095,
-        "normalized": 0.8834307057723989,
+        "raw": 270950404.4300817,
+        "normalized": 0.8834995271497075,
         "weight": 25
       },
       "monetization": {
@@ -1061,17 +1134,20 @@
         "weight": 15
       }
     },
-    "twin": {
+    "signals": {
+      "tokenEvidence": "none_in_snapshot",
+      "feesAdapter": "cian-yieldlayer",
+      "missingDimensions": []
+    },
+    "twin": "Beefy",
+    "twinDetails": {
       "slug": "beefy",
-      "name": "Beefy",
       "category": "Yield Aggregator",
-      "tvl": 77651815.03355785,
-      "mcap": 3605446.0599751035
+      "tvl": 77557060.38165024,
+      "mcap": 3549711.703994231
     },
-    "potentialFdv": {
-      "low": 12561465,
-      "high": 37684396
-    },
+    "fdvLow": 12401138,
+    "fdvHigh": 37203415,
     "farming": {
       "status": "unverified_template",
       "steps": [
@@ -1086,15 +1162,16 @@
     "rank": 20,
     "slug": "metric-v1",
     "name": "Metric V1",
+    "chain": "Multi-Chain",
     "category": "Dexs",
     "url": "https://www.metric.xyz/",
-    "tvl": 34795733.564272776,
-    "score": 80.93,
+    "tvl": 35093529.63111691,
+    "score": 80.94,
     "weightUsed": 100,
     "components": {
       "scale": {
-        "raw": 34795733.564272776,
-        "normalized": 0.7901128577563209,
+        "raw": 35093529.63111691,
+        "normalized": 0.7905006108883801,
         "weight": 25
       },
       "monetization": {
@@ -1118,17 +1195,20 @@
         "weight": 15
       }
     },
-    "twin": {
+    "signals": {
+      "tokenEvidence": "none_in_snapshot",
+      "feesAdapter": "metric-v1",
+      "missingDimensions": []
+    },
+    "twin": "Aquarius Stellar",
+    "twinDetails": {
       "slug": "aquarius-stellar",
-      "name": "Aquarius Stellar",
       "category": "Dexs",
-      "tvl": 33279245.263845697,
-      "mcap": 9202778.571554108
+      "tvl": 34414933.62987039,
+      "mcap": 9229257.644064324
     },
-    "potentialFdv": {
-      "low": 9622136,
-      "high": 28866409
-    },
+    "fdvLow": 9411241,
+    "fdvHigh": 28233722,
     "farming": {
       "status": "unverified_template",
       "steps": [
@@ -1143,15 +1223,16 @@
     "rank": 21,
     "slug": "wan-bridge",
     "name": "Wan Bridge",
+    "chain": "Multi-Chain",
     "category": "Bridge",
     "url": "https://bridge.wanchain.org",
-    "tvl": 4005335.965408307,
-    "score": 80.93,
+    "tvl": 4016365.355477826,
+    "score": 80.8,
     "weightUsed": 75,
     "components": {
       "scale": {
-        "raw": 4005335.965408307,
-        "normalized": 0.6917472682689915,
+        "raw": 4016365.355477826,
+        "normalized": 0.6918723890300563,
         "weight": 25
       },
       "monetization": {
@@ -1165,8 +1246,8 @@
         "weight": 20
       },
       "category": {
-        "raw": 54,
-        "normalized": 0.7521445803690443,
+        "raw": 52,
+        "normalized": 0.7451922281546038,
         "weight": 15
       },
       "readiness": {
@@ -1175,17 +1256,22 @@
         "weight": 15
       }
     },
-    "twin": {
+    "signals": {
+      "tokenEvidence": "none_in_snapshot",
+      "feesAdapter": null,
+      "missingDimensions": [
+        "monetization"
+      ]
+    },
+    "twin": "Gravity Bridge",
+    "twinDetails": {
       "slug": "gravity-bridge",
-      "name": "Gravity Bridge",
       "category": "Bridge",
       "tvl": 5251949.352418771,
-      "mcap": 38018.32655781351
+      "mcap": 38294.61597941414
     },
-    "potentialFdv": {
-      "low": 28994,
-      "high": 86983
-    },
+    "fdvLow": 29285,
+    "fdvHigh": 87856,
     "farming": {
       "status": "unverified_template",
       "steps": [
@@ -1200,6 +1286,7 @@
     "rank": 22,
     "slug": "bitfi-basis",
     "name": "BitFi Basis",
+    "chain": "Multi-Chain",
     "category": "Basis Trading",
     "url": "https://www.bitfi.one",
     "tvl": 216735030.27617252,
@@ -1232,17 +1319,20 @@
         "weight": 15
       }
     },
-    "twin": {
+    "signals": {
+      "tokenEvidence": "none_in_snapshot",
+      "feesAdapter": "bitfi-basis",
+      "missingDimensions": []
+    },
+    "twin": "Solstice",
+    "twinDetails": {
       "slug": "solstice",
-      "name": "Solstice",
       "category": "Basis Trading",
-      "tvl": 187727379.69746095,
-      "mcap": 16106902.54717625
+      "tvl": 187453122.7454813,
+      "mcap": 16088272.711097436
     },
-    "potentialFdv": {
-      "low": 18595742,
-      "high": 55787227
-    },
+    "fdvLow": 18601409,
+    "fdvHigh": 55804228,
     "farming": {
       "status": "unverified_template",
       "steps": [
@@ -1257,15 +1347,16 @@
     "rank": 23,
     "slug": "yieldfi",
     "name": "YieldFi",
+    "chain": "Multi-Chain",
     "category": "Yield Aggregator",
     "url": "https://yield.fi/",
-    "tvl": 10454863.732725266,
-    "score": 79.64,
+    "tvl": 10464011.125087522,
+    "score": 79.65,
     "weightUsed": 100,
     "components": {
       "scale": {
-        "raw": 10454863.732725266,
-        "normalized": 0.7354020563115062,
+        "raw": 10464011.125087522,
+        "normalized": 0.7354418489901965,
         "weight": 25
       },
       "monetization": {
@@ -1289,17 +1380,20 @@
         "weight": 15
       }
     },
-    "twin": {
+    "signals": {
+      "tokenEvidence": "none_in_snapshot",
+      "feesAdapter": "yieldfi",
+      "missingDimensions": []
+    },
+    "twin": "Yield Yak Aggregator",
+    "twinDetails": {
       "slug": "yield-yak-aggregator",
-      "name": "Yield Yak Aggregator",
       "category": "Yield Aggregator",
-      "tvl": 10131253.19627607,
-      "mcap": 345130.21416936145
+      "tvl": 10156367.29664456,
+      "mcap": 345047.4439822944
     },
-    "potentialFdv": {
-      "low": 356154,
-      "high": 1068463
-    },
+    "fdvLow": 355499,
+    "fdvHigh": 1066498,
     "farming": {
       "status": "unverified_template",
       "steps": [
@@ -1314,15 +1408,16 @@
     "rank": 24,
     "slug": "ember",
     "name": "Ember",
+    "chain": "Multi-Chain",
     "category": "RWA",
     "url": "https://ember.so/",
-    "tvl": 97388330.00931787,
+    "tvl": 97877706.30392167,
     "score": 79.63,
     "weightUsed": 100,
     "components": {
       "scale": {
-        "raw": 97388330.00931787,
-        "normalized": 0.8369422881486414,
+        "raw": 97877706.30392167,
+        "normalized": 0.8371703545581951,
         "weight": 25
       },
       "monetization": {
@@ -1346,17 +1441,20 @@
         "weight": 15
       }
     },
-    "twin": {
+    "signals": {
+      "tokenEvidence": "none_in_snapshot",
+      "feesAdapter": "ember-protocol",
+      "missingDimensions": []
+    },
+    "twin": "Usual USD0",
+    "twinDetails": {
       "slug": "usual-usd0",
-      "name": "Usual USD0",
       "category": "RWA",
-      "tvl": 78666350.53587225,
-      "mcap": 22333343.93867752
+      "tvl": 78672563.01166716,
+      "mcap": 22463797.434197865
     },
-    "potentialFdv": {
-      "low": 27648506,
-      "high": 82945518
-    },
+    "fdvLow": 27947545,
+    "fdvHigh": 83842634,
     "farming": {
       "status": "unverified_template",
       "steps": [
@@ -1371,6 +1469,7 @@
     "rank": 25,
     "slug": "mev-capital",
     "name": "MEV Capital",
+    "chain": "Multi-Chain",
     "category": "Risk Curators",
     "url": "",
     "tvl": 7617137.206901629,
@@ -1403,17 +1502,20 @@
         "weight": 15
       }
     },
-    "twin": {
+    "signals": {
+      "tokenEvidence": "none_in_snapshot",
+      "feesAdapter": "mev-capital",
+      "missingDimensions": []
+    },
+    "twin": "Api3",
+    "twinDetails": {
       "slug": "api3",
-      "name": "Api3",
       "category": "Risk Curators",
-      "tvl": 9103758.690630132,
-      "mcap": 29356538.76212644
+      "tvl": 9136359.86055561,
+      "mcap": 29380206.778976314
     },
-    "potentialFdv": {
-      "low": 24562688,
-      "high": 73688064
-    },
+    "fdvLow": 24494774,
+    "fdvHigh": 73484321,
     "farming": {
       "status": "unverified_template",
       "steps": [
@@ -1428,15 +1530,16 @@
     "rank": 26,
     "slug": "d2-finance",
     "name": "D2 Finance",
+    "chain": "Multi-Chain",
     "category": "Onchain Capital Allocator",
     "url": "https://d2.finance/strategies",
-    "tvl": 22272205.607819706,
+    "tvl": 22198801.481254168,
     "score": 79.52,
     "weightUsed": 100,
     "components": {
       "scale": {
-        "raw": 22272205.607819706,
-        "normalized": 0.7698126625640352,
+        "raw": 22198801.481254168,
+        "normalized": 0.7696624562846649,
         "weight": 25
       },
       "monetization": {
@@ -1460,17 +1563,20 @@
         "weight": 15
       }
     },
-    "twin": {
+    "signals": {
+      "tokenEvidence": "none_in_snapshot",
+      "feesAdapter": "d2finance",
+      "missingDimensions": []
+    },
+    "twin": "Enzyme Finance",
+    "twinDetails": {
       "slug": "enzyme-finance",
-      "name": "Enzyme Finance",
       "category": "Onchain Capital Allocator",
-      "tvl": 72863458.87271181,
-      "mcap": 3472096.384666081
+      "tvl": 72899021.44394965,
+      "mcap": 3480894.068029442
     },
-    "potentialFdv": {
-      "low": 1061317,
-      "high": 3183952
-    },
+    "fdvLow": 1059982,
+    "fdvHigh": 3179947,
     "farming": {
       "status": "unverified_template",
       "steps": [
@@ -1485,15 +1591,16 @@
     "rank": 27,
     "slug": "noon",
     "name": "Noon",
+    "chain": "Multi-Chain",
     "category": "Yield",
     "url": "https://app.noon.capital",
-    "tvl": 38504274.80227982,
-    "score": 79.17,
+    "tvl": 39024865.10769244,
+    "score": 79.19,
     "weightUsed": 100,
     "components": {
       "scale": {
-        "raw": 38504274.80227982,
-        "normalized": 0.7947208766761503,
+        "raw": 39024865.10769244,
+        "normalized": 0.7953319338250829,
         "weight": 25
       },
       "monetization": {
@@ -1517,17 +1624,20 @@
         "weight": 15
       }
     },
-    "twin": {
+    "signals": {
+      "tokenEvidence": "none_in_snapshot",
+      "feesAdapter": "noon",
+      "missingDimensions": []
+    },
+    "twin": "Wise Token",
+    "twinDetails": {
       "slug": "wise-token",
-      "name": "Wise Token",
       "category": "Yield",
       "tvl": 48100831.825758226,
-      "mcap": 8110945.427382134
+      "mcap": 8112776.256263482
     },
-    "potentialFdv": {
-      "low": 6492737,
-      "high": 19478212
-    },
+    "fdvLow": 6582007,
+    "fdvHigh": 19746020,
     "farming": {
       "status": "unverified_template",
       "steps": [
@@ -1542,6 +1652,7 @@
     "rank": 28,
     "slug": "aera-v3",
     "name": "Aera V3",
+    "chain": "Multi-Chain",
     "category": "Onchain Capital Allocator",
     "url": "https://www.aera.finance",
     "tvl": 150108001.65070078,
@@ -1574,17 +1685,20 @@
         "weight": 15
       }
     },
-    "twin": {
+    "signals": {
+      "tokenEvidence": "none_in_snapshot",
+      "feesAdapter": "aera-v3",
+      "missingDimensions": []
+    },
+    "twin": "Enzyme Finance",
+    "twinDetails": {
       "slug": "enzyme-finance",
-      "name": "Enzyme Finance",
       "category": "Onchain Capital Allocator",
-      "tvl": 72863458.87271181,
-      "mcap": 3472096.384666081
+      "tvl": 72899021.44394965,
+      "mcap": 3480894.068029442
     },
-    "potentialFdv": {
-      "low": 7152961,
-      "high": 21458882
-    },
+    "fdvLow": 7167587,
+    "fdvHigh": 21502760,
     "farming": {
       "status": "unverified_template",
       "steps": [
@@ -1599,15 +1713,16 @@
     "rank": 29,
     "slug": "usdd",
     "name": "USDD",
+    "chain": "Multi-Chain",
     "category": "CDP",
     "url": "https://usdd.io/",
-    "tvl": 910186215.696298,
+    "tvl": 914489476.3132871,
     "score": 78.97,
     "weightUsed": 100,
     "components": {
       "scale": {
-        "raw": 910186215.696298,
-        "normalized": 0.9386328443037122,
+        "raw": 914489476.3132871,
+        "normalized": 0.938847457770558,
         "weight": 25
       },
       "monetization": {
@@ -1631,17 +1746,20 @@
         "weight": 15
       }
     },
-    "twin": {
+    "signals": {
+      "tokenEvidence": "none_in_snapshot",
+      "feesAdapter": "usdd",
+      "missingDimensions": []
+    },
+    "twin": "Reservoir Protocol",
+    "twinDetails": {
       "slug": "reservoir-protocol",
-      "name": "Reservoir Protocol",
       "category": "CDP",
-      "tvl": 93586915.83901298,
-      "mcap": 557494.1298300608
+      "tvl": 93595199.72425415,
+      "mcap": 565237.2887888076
     },
-    "potentialFdv": {
-      "low": 5421949,
-      "high": 16265847
-    },
+    "fdvLow": 5522757,
+    "fdvHigh": 16568271,
     "farming": {
       "status": "unverified_template",
       "steps": [
@@ -1656,15 +1774,16 @@
     "rank": 30,
     "slug": "mystic-finance-lending",
     "name": "Mystic Finance Lending",
+    "chain": "Multi-Chain",
     "category": "Lending",
     "url": "https://www.mysticfinance.xyz/",
-    "tvl": 24193789.661935836,
+    "tvl": 24162778.76602853,
     "score": 78.21,
     "weightUsed": 100,
     "components": {
       "scale": {
-        "raw": 24193789.661935836,
-        "normalized": 0.7735781056516684,
+        "raw": 24162778.76602853,
+        "normalized": 0.7735197472909893,
         "weight": 25
       },
       "monetization": {
@@ -1688,17 +1807,20 @@
         "weight": 15
       }
     },
-    "twin": {
+    "signals": {
+      "tokenEvidence": "none_in_snapshot",
+      "feesAdapter": "mystic-finance",
+      "missingDimensions": []
+    },
+    "twin": "MetalX Lending",
+    "twinDetails": {
       "slug": "metalx-lending",
-      "name": "MetalX Lending",
       "category": "Lending",
-      "tvl": 24473632.1736494,
-      "mcap": 10391538.372964181
+      "tvl": 24651285.30069383,
+      "mcap": 10433967.500661906
     },
-    "potentialFdv": {
-      "low": 10272717,
-      "high": 30818151
-    },
+    "fdvLow": 10227201,
+    "fdvHigh": 30681603,
     "farming": {
       "status": "unverified_template",
       "steps": [

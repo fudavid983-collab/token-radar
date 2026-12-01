@@ -1,22 +1,61 @@
 import type { Protocol } from './data.ts'
 
-const minimumTVL = 1_000_000
-const excludedCategories = /wrap|stak|^(?:anchor btc|cex)$/i
-const wrappedAsset = /\b(?:wrapped (?:bitcoin|btc|ether|eth|tokens?|assets?)|(?:pegged|tokenized) (?:bitcoin|btc)|asset tokenization layer|(?:bitcoin|btc) (?:wrapper|pegged token))\b/i
-const weights = { scale: 25, monetization: 25, users: 20, category: 15, readiness: 15 }
+const filters = {
+  minimumTVL: 1_000_000,
+  excludedCategories: /wrap|stak|^(?:anchor btc|cex|centrali[sz]ed exchange)$/i,
+  excludedNames: /^(?:wrapped|wrapped\.com)$/i,
+  wrappedAsset: /\b(?:wrapper protocol|wrapped (?:bitcoin|btc|ether|eth|tokens?|assets?)|(?:pegged|tokenized) (?:bitcoin|btc)|asset tokenization layer|(?:bitcoin|btc) (?:wrapper|pegged token))\b/i,
+  tokenFields: ['gecko_id', 'cmcId', 'symbol', 'address', 'assetToken'] as const,
+  ignoredTokenValues: new Set(['', '-', 'n/a', 'none', 'null', '0']),
+  inactiveFields: ['deprecated', 'rugged', 'deadFrom'] as const
+}
+const weights = { scale: 25, monetization: 25, users: 20, category: 15, readiness: 15 } as const
 const dimensions = Object.keys(weights) as (keyof typeof weights)[]
 
 function present(value: unknown) {
-  return value != null && !['', '-', 'n/a', 'none', 'null', '0'].includes(String(value).trim().toLowerCase())
+  return value != null && !filters.ignoredTokenValues.has(String(value).trim().toLowerCase())
 }
 
 function hasToken(p: Protocol) {
-  return [p.gecko_id, p.cmcId, p.symbol, p.address, p.assetToken].some(present) || (p.mcap ?? 0) > 0
+  return filters.tokenFields.some(field => present(p[field])) || (p.mcap ?? 0) > 0
+}
+
+function protocolKeys(p: Protocol) {
+  return [...new Set([p.slug, p.parentProtocol, p.parentProtocolSlug]
+    .filter((key): key is string => Boolean(key))
+    .map(key => key.replace(/^parent#/, '')))]
+}
+
+function tokenLinkedKeys(protocols: Protocol[]) {
+  const linked = new Map<string, string[]>()
+  const tokenKeys = new Set<string>()
+  for (const protocol of protocols) {
+    const keys = protocolKeys(protocol)
+    if (hasToken(protocol)) for (const key of keys) tokenKeys.add(key)
+    if (keys.length < 2) continue
+    for (const key of keys) {
+      const neighbors = linked.get(key) ?? []
+      neighbors.push(...keys.filter(other => other !== key))
+      linked.set(key, neighbors)
+    }
+  }
+  for (const key of tokenKeys) {
+    for (const neighbor of linked.get(key) ?? []) tokenKeys.add(neighbor)
+  }
+  return tokenKeys
 }
 
 function activeChains(p: Protocol) {
   if (!p.chainTvls || !p.chains?.length) return null
-  return new Set(p.chains.filter(chain => (p.chainTvls?.[chain] ?? 0) > 0)).size
+  const observed = [...new Set(p.chains)].map(chain => p.chainTvls?.[chain])
+    .filter((tvl): tvl is number => typeof tvl === 'number' && Number.isFinite(tvl))
+  return observed.length ? observed.filter(tvl => tvl > 0).length : null
+}
+
+function feesAdapter(p: Protocol) {
+  const fees = p.dimensions?.fees
+  const adapter = fees && typeof fees === 'object' && 'adapter' in fees ? fees.adapter : fees
+  return typeof adapter === 'string' && present(adapter) ? adapter : null
 }
 
 function peerFor(candidate: Protocol, peers: Protocol[]) {
@@ -34,12 +73,12 @@ function peerFor(candidate: Protocol, peers: Protocol[]) {
 }
 
 export function rank(protocols: Protocol[], fetchedAt: string) {
-  const knownTokenGroups = new Set(protocols.filter(hasToken)
-    .flatMap(p => [p.slug, p.parentProtocol, p.parentProtocolSlug].filter(Boolean)))
-  const live = protocols.filter(p => (p.tvl ?? 0) >= minimumTVL &&
-    !p.deprecated && !p.rugged && !p.deadFrom &&
-    !excludedCategories.test(p.category) &&
-    !wrappedAsset.test(`${p.name} ${p.description ?? ''}`))
+  const knownTokenGroups = tokenLinkedKeys(protocols)
+  const live = protocols.filter(p => (p.tvl ?? 0) >= filters.minimumTVL &&
+    !filters.inactiveFields.some(field => p[field]) &&
+    !filters.excludedCategories.test(p.category) &&
+    !filters.excludedNames.test(p.name) &&
+    !filters.wrappedAsset.test(`${p.name} ${p.description ?? ''}`))
   const categoryCounts = new Map<string, number>()
   const peers = new Map<string, Protocol[]>()
   for (const p of live) {
@@ -52,26 +91,27 @@ export function rank(protocols: Protocol[], fetchedAt: string) {
   }
   for (const group of peers.values()) group.sort((a, b) => a.slug.localeCompare(b.slug, 'en'))
 
-  const candidates = live.filter(p => !hasToken(p) &&
-    !knownTokenGroups.has(p.parentProtocol) && !knownTokenGroups.has(p.parentProtocolSlug))
+  const candidates = live.filter(p => !protocolKeys(p).some(key => knownTokenGroups.has(key)))
   const observations = candidates.flatMap(protocol => {
     const twin = peerFor(protocol, peers.get(protocol.category) ?? [])
     if (!twin) return []
-    const ageDays = (Date.parse(fetchedAt) / 1000 - (protocol.listedAt ?? NaN)) / 86400
+    const ageDays = protocol.listedAt && protocol.listedAt > 0
+      ? (Date.parse(fetchedAt) / 1000 - protocol.listedAt) / 86400 : NaN
+    const adapter = feesAdapter(protocol)
     const raw = {
       scale: protocol.tvl!,
-      monetization: protocol.dimensions?.fees ? 1 : null,
+      monetization: adapter ? 1 : null,
       users: activeChains(protocol),
       category: categoryCounts.get(protocol.category)!,
       readiness: Number.isFinite(ageDays) && ageDays >= 0 ? Math.floor(ageDays) : null
     }
-    return [{ protocol, twin, raw }]
+    return [{ protocol, twin, raw, adapter }]
   })
   const maxima = Object.fromEntries(dimensions.map(key => [
     key, Math.max(0, ...observations.map(row => row.raw[key] ?? 0))
   ])) as Record<keyof typeof weights, number>
 
-  const rows = observations.map(({ protocol, twin, raw }) => {
+  const rows = observations.map(({ protocol, twin, raw, adapter }) => {
     let weightedScore = 0
     let weightUsed = 0
     const components = Object.fromEntries(dimensions.map(key => {
@@ -88,14 +128,22 @@ export function rank(protocols: Protocol[], fetchedAt: string) {
     return {
       slug: protocol.slug,
       name: protocol.name,
+      chain: protocol.chain ?? (protocol.chains?.length === 1 ? protocol.chains[0] : null),
       category: protocol.category,
       url: protocol.url ?? null,
       tvl: protocol.tvl!,
       score: Math.round(10000 * weightedScore / weightUsed) / 100,
       weightUsed,
       components,
-      twin: { slug: twin.slug, name: twin.name, category: twin.category, tvl: twin.tvl!, mcap: twin.mcap! },
-      potentialFdv: { low: Math.round(anchoredMarketCap), high: Math.round(3 * anchoredMarketCap) }
+      signals: {
+        tokenEvidence: 'none_in_snapshot',
+        feesAdapter: adapter,
+        missingDimensions: dimensions.filter(key => raw[key] === null)
+      },
+      twin: twin.name,
+      twinDetails: { slug: twin.slug, category: twin.category, tvl: twin.tvl!, mcap: twin.mcap! },
+      fdvLow: Math.round(anchoredMarketCap),
+      fdvHigh: Math.round(3 * anchoredMarketCap)
     }
   })
   rows.sort((a, b) => b.score - a.score || b.tvl - a.tvl || a.slug.localeCompare(b.slug, 'en'))

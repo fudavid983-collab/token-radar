@@ -21,6 +21,7 @@ export type Protocol = {
   description?: string
   parentProtocol?: string
   parentProtocolSlug?: string
+  chain?: string
   chains?: string[]
   chainTvls?: Record<string, number | null>
   dimensions?: Record<string, unknown>

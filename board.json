@@ -1,0 +1,7202 @@
+[
+  {
+    "rank": 1,
+    "slug": "gauntlet",
+    "name": "Gauntlet",
+    "category": "Risk Curators",
+    "url": "https://www.gauntlet.xyz",
+    "tvl": 1607254282.655787,
+    "score": 88.32,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 1607254282.655787,
+        "normalized": 0.9645058303558632,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 15,
+        "normalized": 0.7737056144690831,
+        "weight": 20
+      },
+      "category": {
+        "raw": 51,
+        "normalized": 0.7416170333927063,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 560,
+        "normalized": 0.8406067076460625,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "api3",
+      "name": "Api3",
+      "category": "Risk Curators",
+      "tvl": 9103758.690630132,
+      "mcap": 29356538.76212644
+    },
+    "potentialFdv": {
+      "low": 5182850760,
+      "high": 15548552280
+    }
+  },
+  {
+    "rank": 2,
+    "slug": "vfat.io",
+    "name": "vfat.io",
+    "category": "Yield Aggregator",
+    "url": "https://vfat.io/yield",
+    "tvl": 23191977.903512027,
+    "score": 87.76,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 23191977.903512027,
+        "normalized": 0.7716539193993123,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 35,
+        "normalized": 1,
+        "weight": 20
+      },
+      "category": {
+        "raw": 32,
+        "normalized": 0.6562666718774055,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 931,
+        "normalized": 0.9080191547495445,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "harvest-finance",
+      "name": "Harvest Finance",
+      "category": "Yield Aggregator",
+      "tvl": 12903036.372332564,
+      "mcap": 3365783.564244107
+    },
+    "potentialFdv": {
+      "low": 6049675,
+      "high": 18149025
+    }
+  },
+  {
+    "rank": 3,
+    "slug": "veda",
+    "name": "Veda",
+    "category": "Onchain Capital Allocator",
+    "url": "https://veda.tech",
+    "tvl": 1457538821.906999,
+    "score": 86.8,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 1457538821.906999,
+        "normalized": 0.9600569010287812,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 13,
+        "normalized": 0.7364429698681167,
+        "weight": 20
+      },
+      "category": {
+        "raw": 36,
+        "normalized": 0.6777405852254584,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 648,
+        "normalized": 0.8599576913135204,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "concrete",
+      "name": "Concrete",
+      "category": "Onchain Capital Allocator",
+      "tvl": 1039670950.695497,
+      "mcap": 25223043.99166549
+    },
+    "potentialFdv": {
+      "low": 35360770,
+      "high": 106082311
+    }
+  },
+  {
+    "rank": 4,
+    "slug": "steakhouse-financial",
+    "name": "Steakhouse Financial",
+    "category": "Risk Curators",
+    "url": "https://www.steakhouse.financial/",
+    "tvl": 2480502107.672091,
+    "score": 86.72,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 2480502107.672091,
+        "normalized": 0.9842499411975967,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 10,
+        "normalized": 0.6691454165528863,
+        "weight": 20
+      },
+      "category": {
+        "raw": 51,
+        "normalized": 0.7416170333927063,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 560,
+        "normalized": 0.8406067076460625,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "api3",
+      "name": "Api3",
+      "category": "Risk Curators",
+      "tvl": 9103758.690630132,
+      "mcap": 29356538.76212644
+    },
+    "potentialFdv": {
+      "low": 7998779268,
+      "high": 23996337803
+    }
+  },
+  {
+    "rank": 5,
+    "slug": "upshift",
+    "name": "Upshift",
+    "category": "Onchain Capital Allocator",
+    "url": "https://app.upshift.finance",
+    "tvl": 531064617.276582,
+    "score": 85.88,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 531064617.276582,
+        "normalized": 0.9141188550917126,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 13,
+        "normalized": 0.7364429698681167,
+        "weight": 20
+      },
+      "category": {
+        "raw": 36,
+        "normalized": 0.6777405852254584,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 727,
+        "normalized": 0.8752125645362148,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "grove-finance",
+      "name": "Grove Finance",
+      "category": "Onchain Capital Allocator",
+      "tvl": 809293160.8932706,
+      "mcap": 5280298.39669353
+    },
+    "potentialFdv": {
+      "low": 3464974,
+      "high": 10394922
+    }
+  },
+  {
+    "rank": 6,
+    "slug": "lagoon",
+    "name": "Lagoon",
+    "category": "Onchain Capital Allocator",
+    "url": "https://lagoon.finance",
+    "tvl": 149953567.46391577,
+    "score": 85.79,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 149953567.46391577,
+        "normalized": 0.8565810935798189,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 17,
+        "normalized": 0.8065735963827292,
+        "weight": 20
+      },
+      "category": {
+        "raw": 36,
+        "normalized": 0.6777405852254584,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 708,
+        "normalized": 0.8717005166544463,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "enzyme-finance",
+      "name": "Enzyme Finance",
+      "category": "Onchain Capital Allocator",
+      "tvl": 72863458.87271181,
+      "mcap": 3472096.384666081
+    },
+    "potentialFdv": {
+      "low": 7145601,
+      "high": 21436804
+    }
+  },
+  {
+    "rank": 7,
+    "slug": "steer-protocol",
+    "name": "Steer Protocol",
+    "category": "Liquidity Manager",
+    "url": "https://app.steer.finance",
+    "tvl": 11830481.224188086,
+    "score": 84.68,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 11830481.224188086,
+        "normalized": 0.7410264407700944,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 33,
+        "normalized": 0.9840496409195555,
+        "weight": 20
+      },
+      "category": {
+        "raw": 12,
+        "normalized": 0.48142060291995437,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 1281,
+        "normalized": 0.950362610351064,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "gamma",
+      "name": "Gamma",
+      "category": "Liquidity Manager",
+      "tvl": 2223781.123657312,
+      "mcap": 34437.977781152535
+    },
+    "potentialFdv": {
+      "low": 183210,
+      "high": 549629
+    }
+  },
+  {
+    "rank": 8,
+    "slug": "clearstar",
+    "name": "Clearstar",
+    "category": "Risk Curators",
+    "url": "https://clearstar.xyz",
+    "tvl": 127897641.03990325,
+    "score": 84.28,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 127897641.03990325,
+        "normalized": 0.8493422046582428,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 12,
+        "normalized": 0.7157627464825387,
+        "weight": 20
+      },
+      "category": {
+        "raw": 51,
+        "normalized": 0.7416170333927063,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 560,
+        "normalized": 0.8406067076460625,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "api3",
+      "name": "Api3",
+      "category": "Risk Curators",
+      "tvl": 9103758.690630132,
+      "mcap": 29356538.76212644
+    },
+    "potentialFdv": {
+      "low": 412426579,
+      "high": 1237279738
+    }
+  },
+  {
+    "rank": 9,
+    "slug": "re7-labs",
+    "name": "Re7 Labs",
+    "category": "Risk Curators",
+    "url": "https://www.re7labs.xyz",
+    "tvl": 40433391.02390136,
+    "score": 84.13,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 40433391.02390136,
+        "normalized": 0.7969452351891739,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 15,
+        "normalized": 0.7737056144690831,
+        "weight": 20
+      },
+      "category": {
+        "raw": 51,
+        "normalized": 0.7416170333927063,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 560,
+        "normalized": 0.8406067076460625,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "api3",
+      "name": "Api3",
+      "category": "Risk Curators",
+      "tvl": 9103758.690630132,
+      "mcap": 29356538.76212644
+    },
+    "potentialFdv": {
+      "low": 130383993,
+      "high": 391151979
+    }
+  },
+  {
+    "rank": 10,
+    "slug": "native-credit-pool",
+    "name": "Native Credit Pool",
+    "category": "Lending",
+    "url": "https://native.org",
+    "tvl": 18727739.01530187,
+    "score": 82.64,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 18727739.01530187,
+        "normalized": 0.7619259275925949,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 7,
+        "normalized": 0.5802792108518123,
+        "weight": 20
+      },
+      "category": {
+        "raw": 115,
+        "normalized": 0.8922110875910829,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 922,
+        "normalized": 0.9067304889913631,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "gearbox",
+      "name": "Gearbox",
+      "category": "Lending",
+      "tvl": 16084728.893097263,
+      "mcap": 3045137.3194589606
+    },
+    "potentialFdv": {
+      "low": 3545508,
+      "high": 10636524
+    }
+  },
+  {
+    "rank": 11,
+    "slug": "k3-capital",
+    "name": "K3 Capital",
+    "category": "Risk Curators",
+    "url": "https://k3.capital",
+    "tvl": 172825568.92787322,
+    "score": 82.57,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 172825568.92787322,
+        "normalized": 0.8630401842032424,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 8,
+        "normalized": 0.6131471927654585,
+        "weight": 20
+      },
+      "category": {
+        "raw": 51,
+        "normalized": 0.7416170333927063,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 560,
+        "normalized": 0.8406067076460625,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "api3",
+      "name": "Api3",
+      "category": "Risk Curators",
+      "tvl": 9103758.690630132,
+      "mcap": 29356538.76212644
+    },
+    "potentialFdv": {
+      "low": 557303932,
+      "high": 1671911796
+    }
+  },
+  {
+    "rank": 12,
+    "slug": "rockawayx",
+    "name": "RockawayX",
+    "category": "Risk Curators",
+    "url": "https://rockawayx.com/",
+    "tvl": 258322219.10774902,
+    "score": 82.54,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 258322219.10774902,
+        "normalized": 0.8813278855679993,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 10,
+        "normalized": 0.6691454165528863,
+        "weight": 20
+      },
+      "category": {
+        "raw": 51,
+        "normalized": 0.7416170333927063,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 249,
+        "normalized": 0.7332672566196365,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "api3",
+      "name": "Api3",
+      "category": "Risk Curators",
+      "tvl": 9103758.690630132,
+      "mcap": 29356538.76212644
+    },
+    "potentialFdv": {
+      "low": 833001675,
+      "high": 2499005025
+    }
+  },
+  {
+    "rank": 13,
+    "slug": "hyperithm",
+    "name": "Hyperithm",
+    "category": "Risk Curators",
+    "url": "https://www.hyperithm.com",
+    "tvl": 165902931.8638736,
+    "score": 82.53,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 165902931.8638736,
+        "normalized": 0.8611801347132424,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 8,
+        "normalized": 0.6131471927654585,
+        "weight": 20
+      },
+      "category": {
+        "raw": 51,
+        "normalized": 0.7416170333927063,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 560,
+        "normalized": 0.8406067076460625,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "api3",
+      "name": "Api3",
+      "category": "Risk Curators",
+      "tvl": 9103758.690630132,
+      "mcap": 29356538.76212644
+    },
+    "potentialFdv": {
+      "low": 534980772,
+      "high": 1604942315
+    }
+  },
+  {
+    "rank": 14,
+    "slug": "sentora-curator",
+    "name": "Sentora Curator",
+    "category": "Risk Curators",
+    "url": "https://sentora.com/",
+    "tvl": 2751428273.915369,
+    "score": 81.89,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 2751428273.915369,
+        "normalized": 0.9889664628969156,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 4,
+        "normalized": 0.4491222008519636,
+        "weight": 20
+      },
+      "category": {
+        "raw": 51,
+        "normalized": 0.7416170333927063,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 424,
+        "normalized": 0.8037363458207387,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "api3",
+      "name": "Api3",
+      "category": "Risk Curators",
+      "tvl": 9103758.690630132,
+      "mcap": 29356538.76212644
+    },
+    "potentialFdv": {
+      "low": 8872424404,
+      "high": 26617273212
+    }
+  },
+  {
+    "rank": 15,
+    "slug": "ultrayield-curator",
+    "name": "UltraYield Curator",
+    "category": "Risk Curators",
+    "url": "https://ultrayield.app/",
+    "tvl": 37783615.98280115,
+    "score": 81.79,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 37783615.98280115,
+        "normalized": 0.7938612077895136,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 11,
+        "normalized": 0.6934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 51,
+        "normalized": 0.7416170333927063,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 402,
+        "normalized": 0.79667751358765,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "api3",
+      "name": "Api3",
+      "category": "Risk Curators",
+      "tvl": 9103758.690630132,
+      "mcap": 29356538.76212644
+    },
+    "potentialFdv": {
+      "low": 121839366,
+      "high": 365518098
+    }
+  },
+  {
+    "rank": 16,
+    "slug": "ipor-fusion",
+    "name": "IPOR Fusion",
+    "category": "Onchain Capital Allocator",
+    "url": "https://app.ipor.io/fusion",
+    "tvl": 58772186.30147286,
+    "score": 81.71,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 58772186.30147286,
+        "normalized": 0.8139629258655939,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 9,
+        "normalized": 0.6425486044692345,
+        "weight": 20
+      },
+      "category": {
+        "raw": 36,
+        "normalized": 0.6777405852254584,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 809,
+        "normalized": 0.8893870668155421,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "enzyme-finance",
+      "name": "Enzyme Finance",
+      "category": "Onchain Capital Allocator",
+      "tvl": 72863458.87271181,
+      "mcap": 3472096.384666081
+    },
+    "potentialFdv": {
+      "low": 2800618,
+      "high": 8401853
+    }
+  },
+  {
+    "rank": 17,
+    "slug": "syncswap",
+    "name": "SyncSwap",
+    "category": "Dexs",
+    "url": "https://syncswap.xyz/",
+    "tvl": 6530024.891960938,
+    "score": 81.18,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 6530024.891960938,
+        "normalized": 0.713987047584464,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 4,
+        "normalized": 0.4491222008519636,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 1345,
+        "normalized": 0.9568322304167679,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "merlinswap",
+      "name": "MerlinSwap",
+      "category": "Dexs",
+      "tvl": 6795574.428757679,
+      "mcap": 177962.96397756002
+    },
+    "potentialFdv": {
+      "low": 171009,
+      "high": 513026
+    }
+  },
+  {
+    "rank": 18,
+    "slug": "tulipa-capital",
+    "name": "Tulipa Capital",
+    "category": "Risk Curators",
+    "url": "https://www.tulipa.capital",
+    "tvl": 47993373.94600032,
+    "score": 81.11,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 47993373.94600032,
+        "normalized": 0.8047443041915865,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 8,
+        "normalized": 0.6131471927654585,
+        "weight": 20
+      },
+      "category": {
+        "raw": 51,
+        "normalized": 0.7416170333927063,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 560,
+        "normalized": 0.8406067076460625,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "api3",
+      "name": "Api3",
+      "category": "Risk Curators",
+      "tvl": 9103758.690630132,
+      "mcap": 29356538.76212644
+    },
+    "potentialFdv": {
+      "low": 154762378,
+      "high": 464287134
+    }
+  },
+  {
+    "rank": 19,
+    "slug": "cian-yield-layer",
+    "name": "CIAN Yield Layer",
+    "category": "Yield Aggregator",
+    "url": "https://yieldlayer.cian.app/vaults/0xB13aa2d0345b0439b064f26B82D8dCf3f508775d?chainId=1&utm_source=TPFDZE",
+    "tvl": 270540888.73288095,
+    "score": 80.96,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 270540888.73288095,
+        "normalized": 0.8834307057723989,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 6,
+        "normalized": 0.5430165662508459,
+        "weight": 20
+      },
+      "category": {
+        "raw": 32,
+        "normalized": 0.6562666718774055,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 743,
+        "normalized": 0.8780997026681273,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "beefy",
+      "name": "Beefy",
+      "category": "Yield Aggregator",
+      "tvl": 77651815.03355785,
+      "mcap": 3605446.0599751035
+    },
+    "potentialFdv": {
+      "low": 12561465,
+      "high": 37684396
+    }
+  },
+  {
+    "rank": 20,
+    "slug": "metric-v1",
+    "name": "Metric V1",
+    "category": "Dexs",
+    "url": "https://www.metric.xyz/",
+    "tvl": 34795733.564272776,
+    "score": 80.93,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 34795733.564272776,
+        "normalized": 0.7901128577563209,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 10,
+        "normalized": 0.6691454165528863,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 49,
+        "normalized": 0.519528874639545,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "aquarius-stellar",
+      "name": "Aquarius Stellar",
+      "category": "Dexs",
+      "tvl": 33279245.263845697,
+      "mcap": 9202778.571554108
+    },
+    "potentialFdv": {
+      "low": 9622136,
+      "high": 28866409
+    }
+  },
+  {
+    "rank": 21,
+    "slug": "wan-bridge",
+    "name": "Wan Bridge",
+    "category": "Bridge",
+    "url": "https://bridge.wanchain.org",
+    "tvl": 4005335.965408307,
+    "score": 80.93,
+    "weightUsed": 75,
+    "components": {
+      "scale": {
+        "raw": 4005335.965408307,
+        "normalized": 0.6917472682689915,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": null,
+        "normalized": null,
+        "weight": 25
+      },
+      "users": {
+        "raw": 22,
+        "normalized": 0.8749763207000147,
+        "weight": 20
+      },
+      "category": {
+        "raw": 54,
+        "normalized": 0.7521445803690443,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 1541,
+        "normalized": 0.9748858912781961,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "gravity-bridge",
+      "name": "Gravity Bridge",
+      "category": "Bridge",
+      "tvl": 5251949.352418771,
+      "mcap": 38018.32655781351
+    },
+    "potentialFdv": {
+      "low": 28994,
+      "high": 86983
+    }
+  },
+  {
+    "rank": 22,
+    "slug": "bitfi-basis",
+    "name": "BitFi Basis",
+    "category": "Basis Trading",
+    "url": "https://www.bitfi.one",
+    "tvl": 216735030.27617252,
+    "score": 80.74,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 216735030.27617252,
+        "normalized": 0.8733411202614861,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 7,
+        "normalized": 0.5802792108518123,
+        "weight": 20
+      },
+      "category": {
+        "raw": 27,
+        "normalized": 0.6254282953675018,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 655,
+        "normalized": 0.8613824128169891,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "solstice",
+      "name": "Solstice",
+      "category": "Basis Trading",
+      "tvl": 187727379.69746095,
+      "mcap": 16106902.54717625
+    },
+    "potentialFdv": {
+      "low": 18595742,
+      "high": 55787227
+    }
+  },
+  {
+    "rank": 23,
+    "slug": "yieldfi",
+    "name": "YieldFi",
+    "category": "Yield Aggregator",
+    "url": "https://yield.fi/",
+    "tvl": 10454863.732725266,
+    "score": 79.64,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 10454863.732725266,
+        "normalized": 0.7354020563115062,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 10,
+        "normalized": 0.6691454165528863,
+        "weight": 20
+      },
+      "category": {
+        "raw": 32,
+        "normalized": 0.6562666718774055,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 693,
+        "normalized": 0.868860712292994,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "yield-yak-aggregator",
+      "name": "Yield Yak Aggregator",
+      "category": "Yield Aggregator",
+      "tvl": 10131253.19627607,
+      "mcap": 345130.21416936145
+    },
+    "potentialFdv": {
+      "low": 356154,
+      "high": 1068463
+    }
+  },
+  {
+    "rank": 24,
+    "slug": "ember",
+    "name": "Ember",
+    "category": "RWA",
+    "url": "https://ember.so/",
+    "tvl": 97388330.00931787,
+    "score": 79.63,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 97388330.00931787,
+        "normalized": 0.8369422881486414,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 6,
+        "normalized": 0.5430165662508459,
+        "weight": 20
+      },
+      "category": {
+        "raw": 44,
+        "normalized": 0.714480286172856,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 439,
+        "normalized": 0.8083426962646622,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "usual-usd0",
+      "name": "Usual USD0",
+      "category": "RWA",
+      "tvl": 78666350.53587225,
+      "mcap": 22333343.93867752
+    },
+    "potentialFdv": {
+      "low": 27648506,
+      "high": 82945518
+    }
+  },
+  {
+    "rank": 25,
+    "slug": "mev-capital",
+    "name": "MEV Capital",
+    "category": "Risk Curators",
+    "url": "",
+    "tvl": 7617137.206901629,
+    "score": 79.61,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 7617137.206901629,
+        "normalized": 0.7209936300771798,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 9,
+        "normalized": 0.6425486044692345,
+        "weight": 20
+      },
+      "category": {
+        "raw": 51,
+        "normalized": 0.7416170333927063,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 560,
+        "normalized": 0.8406067076460625,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "api3",
+      "name": "Api3",
+      "category": "Risk Curators",
+      "tvl": 9103758.690630132,
+      "mcap": 29356538.76212644
+    },
+    "potentialFdv": {
+      "low": 24562688,
+      "high": 73688064
+    }
+  },
+  {
+    "rank": 26,
+    "slug": "d2-finance",
+    "name": "D2 Finance",
+    "category": "Onchain Capital Allocator",
+    "url": "https://d2.finance/strategies",
+    "tvl": 22272205.607819706,
+    "score": 79.52,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 22272205.607819706,
+        "normalized": 0.7698126625640352,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 7,
+        "normalized": 0.5802792108518123,
+        "weight": 20
+      },
+      "category": {
+        "raw": 36,
+        "normalized": 0.6777405852254584,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 879,
+        "normalized": 0.9003948069440241,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "enzyme-finance",
+      "name": "Enzyme Finance",
+      "category": "Onchain Capital Allocator",
+      "tvl": 72863458.87271181,
+      "mcap": 3472096.384666081
+    },
+    "potentialFdv": {
+      "low": 1061317,
+      "high": 3183952
+    }
+  },
+  {
+    "rank": 27,
+    "slug": "noon",
+    "name": "Noon",
+    "category": "Yield",
+    "url": "https://app.noon.capital",
+    "tvl": 38504274.80227982,
+    "score": 79.17,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 38504274.80227982,
+        "normalized": 0.7947208766761503,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 4,
+        "normalized": 0.4491222008519636,
+        "weight": 20
+      },
+      "category": {
+        "raw": 80,
+        "normalized": 0.824803170241623,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 665,
+        "normalized": 0.863391575549257,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "wise-token",
+      "name": "Wise Token",
+      "category": "Yield",
+      "tvl": 48100831.825758226,
+      "mcap": 8110945.427382134
+    },
+    "potentialFdv": {
+      "low": 6492737,
+      "high": 19478212
+    }
+  },
+  {
+    "rank": 28,
+    "slug": "aera-v3",
+    "name": "Aera V3",
+    "category": "Onchain Capital Allocator",
+    "url": "https://www.aera.finance",
+    "tvl": 150108001.65070078,
+    "score": 79.03,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 150108001.65070078,
+        "normalized": 0.8566279293113652,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 5,
+        "normalized": 0.5,
+        "weight": 20
+      },
+      "category": {
+        "raw": 36,
+        "normalized": 0.6777405852254584,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 516,
+        "normalized": 0.8297596099994647,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "enzyme-finance",
+      "name": "Enzyme Finance",
+      "category": "Onchain Capital Allocator",
+      "tvl": 72863458.87271181,
+      "mcap": 3472096.384666081
+    },
+    "potentialFdv": {
+      "low": 7152961,
+      "high": 21458882
+    }
+  },
+  {
+    "rank": 29,
+    "slug": "usdd",
+    "name": "USDD",
+    "category": "CDP",
+    "url": "https://usdd.io/",
+    "tvl": 910186215.696298,
+    "score": 78.97,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 910186215.696298,
+        "normalized": 0.9386328443037122,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 3,
+        "normalized": 0.3868528072345416,
+        "weight": 20
+      },
+      "category": {
+        "raw": 33,
+        "normalized": 0.6618698357280517,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 628,
+        "normalized": 0.8558007596524063,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "reservoir-protocol",
+      "name": "Reservoir Protocol",
+      "category": "CDP",
+      "tvl": 93586915.83901298,
+      "mcap": 557494.1298300608
+    },
+    "potentialFdv": {
+      "low": 5421949,
+      "high": 16265847
+    }
+  },
+  {
+    "rank": 30,
+    "slug": "mystic-finance-lending",
+    "name": "Mystic Finance Lending",
+    "category": "Lending",
+    "url": "https://www.mysticfinance.xyz/",
+    "tvl": 24193789.661935836,
+    "score": 78.21,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 24193789.661935836,
+        "normalized": 0.7735781056516684,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 3,
+        "normalized": 0.3868528072345416,
+        "weight": 20
+      },
+      "category": {
+        "raw": 115,
+        "normalized": 0.8922110875910829,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 601,
+        "normalized": 0.8499741804562184,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "metalx-lending",
+      "name": "MetalX Lending",
+      "category": "Lending",
+      "tvl": 24473632.1736494,
+      "mcap": 10391538.372964181
+    },
+    "potentialFdv": {
+      "low": 10272717,
+      "high": 30818151
+    }
+  },
+  {
+    "rank": 31,
+    "slug": "40-acres",
+    "name": "40 Acres",
+    "category": "Lending",
+    "url": "https://www.40acres.finance/",
+    "tvl": 22470600.39876746,
+    "score": 78.1,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 22470600.39876746,
+        "normalized": 0.7702161723558609,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 3,
+        "normalized": 0.3868528072345416,
+        "weight": 20
+      },
+      "category": {
+        "raw": 115,
+        "normalized": 0.8922110875910829,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 593,
+        "normalized": 0.8481975235429133,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "kinetic",
+      "name": "Kinetic",
+      "category": "Lending",
+      "tvl": 22284672.150792435,
+      "mcap": 294105.3474194988
+    },
+    "potentialFdv": {
+      "low": 296559,
+      "high": 889677
+    }
+  },
+  {
+    "rank": 32,
+    "slug": "ambient",
+    "name": "Ambient",
+    "category": "Dexs",
+    "url": "https://ambient.finance/",
+    "tvl": 1436804.2580500527,
+    "score": 78.1,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 1436804.2580500527,
+        "normalized": 0.6451001099776573,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 3,
+        "normalized": 0.3868528072345416,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 1267,
+        "normalized": 0.9489043653227794,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "sato",
+      "name": "SATO",
+      "category": "Dexs",
+      "tvl": 1480534.8902525133,
+      "mcap": 1767082.827023275
+    },
+    "potentialFdv": {
+      "low": 1714888,
+      "high": 5144665
+    }
+  },
+  {
+    "rank": 33,
+    "slug": "templar-lending",
+    "name": "Templar Lending",
+    "category": "Lending",
+    "url": "https://www.templarfi.org/",
+    "tvl": 24355692.433091555,
+    "score": 77.87,
+    "weightUsed": 75,
+    "components": {
+      "scale": {
+        "raw": 24355692.433091555,
+        "normalized": 0.7738815754499195,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": null,
+        "normalized": null,
+        "weight": 25
+      },
+      "users": {
+        "raw": 10,
+        "normalized": 0.6691454165528863,
+        "weight": 20
+      },
+      "category": {
+        "raw": 115,
+        "normalized": 0.8922110875910829,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 476,
+        "normalized": 0.8190654547240773,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "metalx-lending",
+      "name": "MetalX Lending",
+      "category": "Lending",
+      "tvl": 24473632.1736494,
+      "mcap": 10391538.372964181
+    },
+    "potentialFdv": {
+      "low": 10341461,
+      "high": 31024383
+    }
+  },
+  {
+    "rank": 34,
+    "slug": "capyfi",
+    "name": "Capyfi",
+    "category": "Lending",
+    "url": "https://capyfi.com/",
+    "tvl": 3338320.723959425,
+    "score": 77.86,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 3338320.723959425,
+        "normalized": 0.6834589569083708,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 4,
+        "normalized": 0.4491222008519636,
+        "weight": 20
+      },
+      "category": {
+        "raw": 115,
+        "normalized": 0.8922110875910829,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 836,
+        "normalized": 0.8937416577080859,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "echelon-market",
+      "name": "Echelon Market",
+      "category": "Lending",
+      "tvl": 3443007.923101558,
+      "mcap": 235197.2966871928
+    },
+    "potentialFdv": {
+      "low": 228046,
+      "high": 684138
+    }
+  },
+  {
+    "rank": 35,
+    "slug": "royco-v1",
+    "name": "Royco V1",
+    "category": "Yield",
+    "url": "https://www.royco.org",
+    "tvl": 1507016.538891983,
+    "score": 77.61,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 1507016.538891983,
+        "normalized": 0.6472709508555263,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 6,
+        "normalized": 0.5430165662508459,
+        "weight": 20
+      },
+      "category": {
+        "raw": 80,
+        "normalized": 0.824803170241623,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 751,
+        "normalized": 0.8795200704704278,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "blueberry",
+      "name": "Blueberry",
+      "category": "Yield",
+      "tvl": 1380055.0361947413,
+      "mcap": 306511.15041802643
+    },
+    "potentialFdv": {
+      "low": 334709,
+      "high": 1004128
+    }
+  },
+  {
+    "rank": 36,
+    "slug": "aera-v2",
+    "name": "Aera V2",
+    "category": "Onchain Capital Allocator",
+    "url": "https://www.aera.finance",
+    "tvl": 33466592.443117507,
+    "score": 77.59,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 33466592.443117507,
+        "normalized": 0.7883407542091307,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 4,
+        "normalized": 0.4491222008519636,
+        "weight": 20
+      },
+      "category": {
+        "raw": 36,
+        "normalized": 0.6777405852254584,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 987,
+        "normalized": 0.9157682014807705,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "enzyme-finance",
+      "name": "Enzyme Finance",
+      "category": "Onchain Capital Allocator",
+      "tvl": 72863458.87271181,
+      "mcap": 3472096.384666081
+    },
+    "potentialFdv": {
+      "low": 1594753,
+      "high": 4784260
+    }
+  },
+  {
+    "rank": 37,
+    "slug": "revert-lend",
+    "name": "Revert Lend",
+    "category": "Lending",
+    "url": "https://revert.finance/#/ref/w6vno3",
+    "tvl": 13910900.87389443,
+    "score": 77.44,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 13910900.87389443,
+        "normalized": 0.7483971881830276,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 3,
+        "normalized": 0.3868528072345416,
+        "weight": 20
+      },
+      "category": {
+        "raw": 115,
+        "normalized": 0.8922110875910829,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 559,
+        "normalized": 0.8403697706990375,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "gearbox",
+      "name": "Gearbox",
+      "category": "Lending",
+      "tvl": 16084728.893097263,
+      "mcap": 3045137.3194589606
+    },
+    "potentialFdv": {
+      "low": 2633591,
+      "high": 7900774
+    }
+  },
+  {
+    "rank": 38,
+    "slug": "extended-perps",
+    "name": "Extended Perps",
+    "category": "Derivatives",
+    "url": "https://app.extended.exchange",
+    "tvl": 87745574.50652309,
+    "score": 77.28,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 87745574.50652309,
+        "normalized": 0.832198201804327,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 3,
+        "normalized": 0.3868528072345416,
+        "weight": 20
+      },
+      "category": {
+        "raw": 47,
+        "normalized": 0.7265936535059097,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 630,
+        "normalized": 0.8562223572241977,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "veranta",
+      "name": "Veranta",
+      "category": "Derivatives",
+      "tvl": 13303249.848048573,
+      "mcap": 24734181.597188074
+    },
+    "potentialFdv": {
+      "low": 163141713,
+      "high": 489425140
+    }
+  },
+  {
+    "rank": 39,
+    "slug": "yuzu-money",
+    "name": "Yuzu Money",
+    "category": "Yield",
+    "url": "https://app.yuzu.money",
+    "tvl": 49196580.13449413,
+    "score": 77.1,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 49196580.13449413,
+        "normalized": 0.8058709439229422,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 3,
+        "normalized": 0.3868528072345416,
+        "weight": 20
+      },
+      "category": {
+        "raw": 80,
+        "normalized": 0.824803170241623,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 382,
+        "normalized": 0.7899176257291614,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "wise-token",
+      "name": "Wise Token",
+      "category": "Yield",
+      "tvl": 48100831.825758226,
+      "mcap": 8110945.427382134
+    },
+    "potentialFdv": {
+      "low": 8295715,
+      "high": 24887144
+    }
+  },
+  {
+    "rank": 40,
+    "slug": "tydro",
+    "name": "Tydro",
+    "category": "Lending",
+    "url": "https://tydro.com/",
+    "tvl": 505859704.0591172,
+    "score": 77.04,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 505859704.0591172,
+        "normalized": 0.9119064334216831,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 115,
+        "normalized": 0.8922110875910829,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 411,
+        "normalized": 0.7996107079446056,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "cap",
+      "name": "cap",
+      "category": "Lending",
+      "tvl": 137231064.2551308,
+      "mcap": 137926697.18462417
+    },
+    "potentialFdv": {
+      "low": 508423939,
+      "high": 1525271817
+    }
+  },
+  {
+    "rank": 41,
+    "slug": "fstswap",
+    "name": "FstSwap",
+    "category": "Dexs",
+    "url": "",
+    "tvl": 11364633.043952651,
+    "score": 76.96,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 11364633.043952651,
+        "normalized": 0.7391985490925188,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 1533,
+        "normalized": 0.9741951062430283,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "hydration-dex",
+      "name": "Hydration DEX",
+      "category": "Dexs",
+      "tvl": 12266105.359730525,
+      "mcap": 35398686.80633305
+    },
+    "potentialFdv": {
+      "low": 32797133,
+      "high": 98391398
+    }
+  },
+  {
+    "rank": 42,
+    "slug": "agni-finance",
+    "name": "Agni Finance",
+    "category": "Dexs",
+    "url": "https://agni.finance/",
+    "tvl": 14764770.05288161,
+    "score": 76.82,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 14764770.05288161,
+        "normalized": 0.7511076939057543,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 1229,
+        "normalized": 0.944863606298017,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "serum",
+      "name": "Serum",
+      "category": "Dexs",
+      "tvl": 14459358.010070425,
+      "mcap": 1196028.139756529
+    },
+    "potentialFdv": {
+      "low": 1221291,
+      "high": 3663872
+    }
+  },
+  {
+    "rank": 43,
+    "slug": "xrpl-dex",
+    "name": "XRPL DEX",
+    "category": "Dexs",
+    "url": "https://xrpl.org/",
+    "tvl": 26805886.12703022,
+    "score": 76.78,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 26805886.12703022,
+        "normalized": 0.7782430468340067,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 859,
+        "normalized": 0.8973417271141738,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "sushiswap",
+      "name": "SushiSwap",
+      "category": "Dexs",
+      "tvl": 29268902.057956636,
+      "mcap": 42998452.92123786
+    },
+    "potentialFdv": {
+      "low": 39380078,
+      "high": 118140233
+    }
+  },
+  {
+    "rank": 44,
+    "slug": "katana-dex",
+    "name": "Katana DEX",
+    "category": "Dexs",
+    "url": "https://app.roninchain.com/swap#/swap",
+    "tvl": 6816559.961144135,
+    "score": 76.75,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 6816559.961144135,
+        "normalized": 0.7159410203484887,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 1850,
+        "normalized": 0.9991418185091111,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "merlinswap",
+      "name": "MerlinSwap",
+      "category": "Dexs",
+      "tvl": 6795574.428757679,
+      "mcap": 177962.96397756002
+    },
+    "potentialFdv": {
+      "low": 178513,
+      "high": 535538
+    }
+  },
+  {
+    "rank": 45,
+    "slug": "flux-finance",
+    "name": "Flux Finance",
+    "category": "Lending",
+    "url": "https://fluxfinance.com",
+    "tvl": 43262333.04344101,
+    "score": 76.66,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 43262333.04344101,
+        "normalized": 0.8000222560348136,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 115,
+        "normalized": 0.8922110875910829,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 1385,
+        "normalized": 0.9607213260053893,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "resupply",
+      "name": "Resupply",
+      "category": "Lending",
+      "tvl": 37122170.11791629,
+      "mcap": 1134370.4929865766
+    },
+    "potentialFdv": {
+      "low": 1322000,
+      "high": 3966000
+    }
+  },
+  {
+    "rank": 46,
+    "slug": "9summits",
+    "name": "9Summits",
+    "category": "Risk Curators",
+    "url": "https://9summits.io",
+    "tvl": 14652784.097882207,
+    "score": 76.48,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 14652784.097882207,
+        "normalized": 0.7507612736581384,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 4,
+        "normalized": 0.4491222008519636,
+        "weight": 20
+      },
+      "category": {
+        "raw": 51,
+        "normalized": 0.7416170333927063,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 560,
+        "normalized": 0.8406067076460625,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "api3",
+      "name": "Api3",
+      "category": "Risk Curators",
+      "tvl": 9103758.690630132,
+      "mcap": 29356538.76212644
+    },
+    "potentialFdv": {
+      "low": 47250267,
+      "high": 141750800
+    }
+  },
+  {
+    "rank": 47,
+    "slug": "rocketswap-anubis-v2",
+    "name": "RocketSwap Anubis V2",
+    "category": "Dexs",
+    "url": "",
+    "tvl": 411932989.7912127,
+    "score": 76.47,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 411932989.7912127,
+        "normalized": 0.9025607331925726,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 153,
+        "normalized": 0.668923038927345,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "quickswap-dex",
+      "name": "Quickswap Dex",
+      "category": "Dexs",
+      "tvl": 41592214.14877158,
+      "mcap": 1687491.7126324214
+    },
+    "potentialFdv": {
+      "low": 16713068,
+      "high": 50139204
+    }
+  },
+  {
+    "rank": 48,
+    "slug": "arrakis-modular",
+    "name": "Arrakis Modular",
+    "category": "Liquidity Manager",
+    "url": "https://arrakis.finance/",
+    "tvl": 47308683.64854137,
+    "score": 76.42,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 47308683.64854137,
+        "normalized": 0.8040905062293024,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 6,
+        "normalized": 0.5430165662508459,
+        "weight": 20
+      },
+      "category": {
+        "raw": 12,
+        "normalized": 0.48142060291995437,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 769,
+        "normalized": 0.8826614209074364,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "gamma",
+      "name": "Gamma",
+      "category": "Liquidity Manager",
+      "tvl": 2223781.123657312,
+      "mcap": 34437.977781152535
+    },
+    "potentialFdv": {
+      "low": 732633,
+      "high": 2197899
+    }
+  },
+  {
+    "rank": 49,
+    "slug": "neutral-trade",
+    "name": "Neutral Trade",
+    "category": "Onchain Capital Allocator",
+    "url": "https://www.neutral.trade/",
+    "tvl": 19830959.737644535,
+    "score": 76.33,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 19830959.737644535,
+        "normalized": 0.7645302981134641,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 4,
+        "normalized": 0.4491222008519636,
+        "weight": 20
+      },
+      "category": {
+        "raw": 36,
+        "normalized": 0.6777405852254584,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 707,
+        "normalized": 0.8715130739647816,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "enzyme-finance",
+      "name": "Enzyme Finance",
+      "category": "Onchain Capital Allocator",
+      "tvl": 72863458.87271181,
+      "mcap": 3472096.384666081
+    },
+    "potentialFdv": {
+      "low": 944987,
+      "high": 2834960
+    }
+  },
+  {
+    "rank": 50,
+    "slug": "project-x",
+    "name": "Project X",
+    "category": "Dexs",
+    "url": "https://www.prjx.com",
+    "tvl": 34611314.18019385,
+    "score": 76.01,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 34611314.18019385,
+        "normalized": 0.7898710622597388,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 503,
+        "normalized": 0.8263775651176284,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "aquarius-stellar",
+      "name": "Aquarius Stellar",
+      "category": "Dexs",
+      "tvl": 33279245.263845697,
+      "mcap": 9202778.571554108
+    },
+    "potentialFdv": {
+      "low": 9571138,
+      "high": 28713415
+    }
+  },
+  {
+    "rank": 51,
+    "slug": "alphagrowth",
+    "name": "alphagrowth",
+    "category": "Risk Curators",
+    "url": "https://app.euler.finance/governor/alphagrowth?network=unichain",
+    "tvl": 5129176.471874016,
+    "score": 75.76,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 5129176.471874016,
+        "normalized": 0.7030002917292028,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 5,
+        "normalized": 0.5,
+        "weight": 20
+      },
+      "category": {
+        "raw": 51,
+        "normalized": 0.7416170333927063,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 424,
+        "normalized": 0.8037363458207387,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "api3",
+      "name": "Api3",
+      "category": "Risk Curators",
+      "tvl": 9103758.690630132,
+      "mcap": 29356538.76212644
+    },
+    "potentialFdv": {
+      "low": 16539857,
+      "high": 49619571
+    }
+  },
+  {
+    "rank": 52,
+    "slug": "block-analitica",
+    "name": "Block Analitica",
+    "category": "Risk Curators",
+    "url": "https://blockanalitica.com/",
+    "tvl": 7478891.433004281,
+    "score": 75.72,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 7478891.433004281,
+        "normalized": 0.7201602455374679,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 4,
+        "normalized": 0.4491222008519636,
+        "weight": 20
+      },
+      "category": {
+        "raw": 51,
+        "normalized": 0.7416170333927063,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 560,
+        "normalized": 0.8406067076460625,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "api3",
+      "name": "Api3",
+      "category": "Risk Curators",
+      "tvl": 9103758.690630132,
+      "mcap": 29356538.76212644
+    },
+    "potentialFdv": {
+      "low": 24116892,
+      "high": 72350676
+    }
+  },
+  {
+    "rank": 53,
+    "slug": "azverse-perps",
+    "name": "AZverse Perps",
+    "category": "Derivatives",
+    "url": "",
+    "tvl": 52042753.36960801,
+    "score": 75.71,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 52042753.36960801,
+        "normalized": 0.8084299463790063,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 5,
+        "normalized": 0.5,
+        "weight": 20
+      },
+      "category": {
+        "raw": 47,
+        "normalized": 0.7265936535059097,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 123,
+        "normalized": 0.6401484484497433,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "veranta",
+      "name": "Veranta",
+      "category": "Derivatives",
+      "tvl": 13303249.848048573,
+      "mcap": 24734181.597188074
+    },
+    "potentialFdv": {
+      "low": 96760936,
+      "high": 290282809
+    }
+  },
+  {
+    "rank": 54,
+    "slug": "galaxy-curation",
+    "name": "Galaxy Curation",
+    "category": "Risk Curators",
+    "url": "https://www.galaxy.com/",
+    "tvl": 138897050.8203731,
+    "score": 75.68,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 138897050.8203731,
+        "normalized": 0.8530961041642302,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 3,
+        "normalized": 0.3868528072345416,
+        "weight": 20
+      },
+      "category": {
+        "raw": 51,
+        "normalized": 0.7416170333927063,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 193,
+        "normalized": 0.6995880181025138,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "api3",
+      "name": "Api3",
+      "category": "Risk Curators",
+      "tvl": 9103758.690630132,
+      "mcap": 29356538.76212644
+    },
+    "potentialFdv": {
+      "low": 447895951,
+      "high": 1343687853
+    }
+  },
+  {
+    "rank": 55,
+    "slug": "nado-spot",
+    "name": "Nado Spot",
+    "category": "Dexs",
+    "url": "https://app.nado.xyz?join=sP6or8A",
+    "tvl": 43368693.048879266,
+    "score": 75.61,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 43368693.048879266,
+        "normalized": 0.8001339807622196,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 361,
+        "normalized": 0.7824287543553027,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "quickswap-dex",
+      "name": "Quickswap Dex",
+      "category": "Dexs",
+      "tvl": 41592214.14877158,
+      "mcap": 1687491.7126324214
+    },
+    "potentialFdv": {
+      "low": 1759568,
+      "high": 5278703
+    }
+  },
+  {
+    "rank": 56,
+    "slug": "charm-finance-v2",
+    "name": "Charm Finance V2",
+    "category": "Liquidity Manager",
+    "url": "https://alpha.charm.fi/vaults",
+    "tvl": 1275348.7806712775,
+    "score": 75.54,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 1275348.7806712775,
+        "normalized": 0.6396764021055656,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 10,
+        "normalized": 0.6691454165528863,
+        "weight": 20
+      },
+      "category": {
+        "raw": 12,
+        "normalized": 0.48142060291995437,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 1096,
+        "normalized": 0.9296662824326065,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "baseline-protocol",
+      "name": "Baseline Protocol",
+      "category": "Liquidity Manager",
+      "tvl": 1088633.193815587,
+      "mcap": 26802697.48763764
+    },
+    "potentialFdv": {
+      "low": 31399729,
+      "high": 94199188
+    }
+  },
+  {
+    "rank": 57,
+    "slug": "dano-finance",
+    "name": "Dano Finance",
+    "category": "Dexs",
+    "url": "https://dano.finance/",
+    "tvl": 4615222.131584499,
+    "score": 75.43,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 4615222.131584499,
+        "normalized": 0.6981961388842762,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 1190,
+        "normalized": 0.940584572920826,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "saber",
+      "name": "Saber",
+      "category": "Dexs",
+      "tvl": 4096694.413128675,
+      "mcap": 85486.69589904735
+    },
+    "potentialFdv": {
+      "low": 96307,
+      "high": 288921
+    }
+  },
+  {
+    "rank": 58,
+    "slug": "curvance",
+    "name": "Curvance",
+    "category": "Lending",
+    "url": "https://app.curvance.com",
+    "tvl": 135490807.11348772,
+    "score": 75.33,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 135490807.11348772,
+        "normalized": 0.8519663672006199,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 115,
+        "normalized": 0.8922110875910829,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 368,
+        "normalized": 0.7849722571775857,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "cap",
+      "name": "cap",
+      "category": "Lending",
+      "tvl": 137231064.2551308,
+      "mcap": 137926697.18462417
+    },
+    "potentialFdv": {
+      "low": 136177619,
+      "high": 408532856
+    }
+  },
+  {
+    "rank": 59,
+    "slug": "potatoswap-v2",
+    "name": "PotatoSwap V2",
+    "category": "Dexs",
+    "url": "https://potatoswap.finance",
+    "tvl": 5657923.189059232,
+    "score": 75.22,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 5657923.189059232,
+        "normalized": 0.7074644059023918,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 952,
+        "normalized": 0.9109782857644741,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "osmosis-dex",
+      "name": "Osmosis DEX",
+      "category": "Dexs",
+      "tvl": 5972734.23027708,
+      "mcap": 19453621.785323918
+    },
+    "potentialFdv": {
+      "low": 18428260,
+      "high": 55284779
+    }
+  },
+  {
+    "rank": 60,
+    "slug": "manifest-trade",
+    "name": "Manifest Trade",
+    "category": "Dexs",
+    "url": "https://manifest.trade/",
+    "tvl": 8154049.019045162,
+    "score": 75.16,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 8154049.019045162,
+        "normalized": 0.724092837267654,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 748,
+        "normalized": 0.8789892111749612,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "fables",
+      "name": "Fables",
+      "category": "Dexs",
+      "tvl": 7571780.761074539,
+      "mcap": 926031.6048813718
+    },
+    "potentialFdv": {
+      "low": 997243,
+      "high": 2991730
+    }
+  },
+  {
+    "rank": 61,
+    "slug": "bulbaswap-v3",
+    "name": "BulbaSwap V3",
+    "category": "Dexs",
+    "url": "https://bulbaswap.io",
+    "tvl": 7558288.282727439,
+    "score": 75.1,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 7558288.282727439,
+        "normalized": 0.7206407363213155,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 761,
+        "normalized": 0.8812744305082977,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "fables",
+      "name": "Fables",
+      "category": "Dexs",
+      "tvl": 7571780.761074539,
+      "mcap": 926031.6048813718
+    },
+    "potentialFdv": {
+      "low": 924381,
+      "high": 2773144
+    }
+  },
+  {
+    "rank": 62,
+    "slug": "feather",
+    "name": "Feather",
+    "category": "Risk Curators",
+    "url": "https://app.feather.zone/",
+    "tvl": 1473544.3750893273,
+    "score": 75.09,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 1473544.3750893273,
+        "normalized": 0.6462489577735229,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 6,
+        "normalized": 0.5430165662508459,
+        "weight": 20
+      },
+      "category": {
+        "raw": 51,
+        "normalized": 0.7416170333927063,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 402,
+        "normalized": 0.79667751358765,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "mt-pelerin",
+      "name": "Mt Pelerin",
+      "category": "Risk Curators",
+      "tvl": 1135402.0681476786,
+      "mcap": 2468899.359031181
+    },
+    "potentialFdv": {
+      "low": 3204180,
+      "high": 9612540
+    }
+  },
+  {
+    "rank": 63,
+    "slug": "tau-labs",
+    "name": "TAU Labs",
+    "category": "Risk Curators",
+    "url": "https://www.628labs.xyz/",
+    "tvl": 9022674.332465839,
+    "score": 74.99,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 9022674.332465839,
+        "normalized": 0.7286986569682782,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 4,
+        "normalized": 0.4491222008519636,
+        "weight": 20
+      },
+      "category": {
+        "raw": 51,
+        "normalized": 0.7416170333927063,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 349,
+        "normalized": 0.7779518206410432,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "api3",
+      "name": "Api3",
+      "category": "Risk Curators",
+      "tvl": 9103758.690630132,
+      "mcap": 29356538.76212644
+    },
+    "potentialFdv": {
+      "low": 29095069,
+      "high": 87285207
+    }
+  },
+  {
+    "rank": 64,
+    "slug": "fluxbeam",
+    "name": "FluxBeam",
+    "category": "Dexs",
+    "url": "",
+    "tvl": 2637499.7764949324,
+    "score": 74.94,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 2637499.7764949324,
+        "normalized": 0.6727374308808943,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 1279,
+        "normalized": 0.9501552674149872,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "sun.io",
+      "name": "SUN.io",
+      "category": "Dexs",
+      "tvl": 2540763.4640748184,
+      "mcap": 269885485.03366375
+    },
+    "potentialFdv": {
+      "low": 280161029,
+      "high": 840483087
+    }
+  },
+  {
+    "rank": 65,
+    "slug": "loopscale-lending",
+    "name": "Loopscale Lending",
+    "category": "Lending",
+    "url": "https://loop.sl",
+    "tvl": 53663979.168419935,
+    "score": 74.87,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 53663979.168419935,
+        "normalized": 0.8098257332464971,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 115,
+        "normalized": 0.8922110875910829,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 497,
+        "normalized": 0.8247870895380279,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "resupply",
+      "name": "Resupply",
+      "category": "Lending",
+      "tvl": 37122170.11791629,
+      "mcap": 1134370.4929865766
+    },
+    "potentialFdv": {
+      "low": 1639851,
+      "high": 4919554
+    }
+  },
+  {
+    "rank": 66,
+    "slug": "omnibtc",
+    "name": "OmniBTC",
+    "category": "Lending",
+    "url": "https://www.omnibtc.finance",
+    "tvl": 1681760.81204842,
+    "score": 74.78,
+    "weightUsed": 75,
+    "components": {
+      "scale": {
+        "raw": 1681760.81204842,
+        "normalized": 0.652262760120669,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": null,
+        "normalized": null,
+        "weight": 25
+      },
+      "users": {
+        "raw": 8,
+        "normalized": 0.6131471927654585,
+        "weight": 20
+      },
+      "category": {
+        "raw": 115,
+        "normalized": 0.8922110875910829,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 1203,
+        "normalized": 0.9420262911355805,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "longbow",
+      "name": "Longbow",
+      "category": "Lending",
+      "tvl": 1426453.3512357702,
+      "mcap": 2294965.134359787
+    },
+    "potentialFdv": {
+      "low": 2705719,
+      "high": 8117158
+    }
+  },
+  {
+    "rank": 67,
+    "slug": "bitflow",
+    "name": "Bitflow",
+    "category": "Dexs",
+    "url": "https://www.bitflow.finance/",
+    "tvl": 2637106.9775622115,
+    "score": 74.49,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 2637106.9775622115,
+        "normalized": 0.6727306540874015,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 1019,
+        "normalized": 0.9200013287383931,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "sun.io",
+      "name": "SUN.io",
+      "category": "Dexs",
+      "tvl": 2540763.4640748184,
+      "mcap": 269885485.03366375
+    },
+    "potentialFdv": {
+      "low": 280119305,
+      "high": 840357915
+    }
+  },
+  {
+    "rank": 68,
+    "slug": "byreal",
+    "name": "Byreal",
+    "category": "Dexs",
+    "url": "https://www.byreal.io/",
+    "tvl": 7462707.656261632,
+    "score": 74.33,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 7462707.656261632,
+        "normalized": 0.7200616795416204,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 519,
+        "normalized": 0.8305280005148082,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "fables",
+      "name": "Fables",
+      "category": "Dexs",
+      "tvl": 7571780.761074539,
+      "mcap": 926031.6048813718
+    },
+    "potentialFdv": {
+      "low": 912692,
+      "high": 2738076
+    }
+  },
+  {
+    "rank": 69,
+    "slug": "exponent-yield-exchange",
+    "name": "Exponent Yield Exchange",
+    "category": "Yield",
+    "url": "https://www.exponent.finance/",
+    "tvl": 44835391.54263517,
+    "score": 74.23,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 44835391.54263517,
+        "normalized": 0.8016473202879091,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 80,
+        "normalized": 0.824803170241623,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 665,
+        "normalized": 0.863391575549257,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "wise-token",
+      "name": "Wise Token",
+      "category": "Yield",
+      "tvl": 48100831.825758226,
+      "mcap": 8110945.427382134
+    },
+    "potentialFdv": {
+      "low": 7560314,
+      "high": 22680943
+    }
+  },
+  {
+    "rank": 70,
+    "slug": "onre",
+    "name": "OnRe",
+    "category": "RWA",
+    "url": "https://app.onre.finance",
+    "tvl": 292602384.34302294,
+    "score": 74.16,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 292602384.34302294,
+        "normalized": 0.8869975371198193,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 44,
+        "normalized": 0.714480286172856,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 505,
+        "normalized": 0.826903518769758,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "huma",
+      "name": "Huma",
+      "category": "RWA",
+      "tvl": 396048410.9466413,
+      "mcap": 11056291.639872506
+    },
+    "potentialFdv": {
+      "low": 8168439,
+      "high": 24505317
+    }
+  },
+  {
+    "rank": 71,
+    "slug": "verus-market",
+    "name": "Verus Market",
+    "category": "Dexs",
+    "url": "https://eth.verusbridge.io/",
+    "tvl": 3550520.070812369,
+    "score": 74.06,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 3550520.070812369,
+        "normalized": 0.6862629658079262,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 692,
+        "normalized": 0.8686692153260273,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "saber",
+      "name": "Saber",
+      "category": "Dexs",
+      "tvl": 4096694.413128675,
+      "mcap": 85486.69589904735
+    },
+    "potentialFdv": {
+      "low": 74090,
+      "high": 222269
+    }
+  },
+  {
+    "rank": 72,
+    "slug": "vectis-finance",
+    "name": "Vectis Finance",
+    "category": "Yield",
+    "url": "https://vectis.finance",
+    "tvl": 4233637.55217591,
+    "score": 73.99,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 4233637.55217591,
+        "normalized": 0.6942695355957061,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 2,
+        "normalized": 0.3065735963827292,
+        "weight": 20
+      },
+      "category": {
+        "raw": 80,
+        "normalized": 0.824803170241623,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 726,
+        "normalized": 0.8750300172585642,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "penpie",
+      "name": "Penpie",
+      "category": "Yield",
+      "tvl": 4040796.2638378013,
+      "mcap": 2775060.98305644
+    },
+    "potentialFdv": {
+      "low": 2907497,
+      "high": 8722491
+    }
+  },
+  {
+    "rank": 73,
+    "slug": "vaulta-ram",
+    "name": "Vaulta RAM",
+    "category": "Dexs",
+    "url": "",
+    "tvl": 1539598.3853946968,
+    "score": 73.97,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 1539598.3853946968,
+        "normalized": 0.6482441878385743,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 1069,
+        "normalized": 0.9263567578329166,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "bakeryswap",
+      "name": "BakerySwap",
+      "category": "Dexs",
+      "tvl": 1526369.6169203538,
+      "mcap": 70553.00594608378
+    },
+    "potentialFdv": {
+      "low": 71164,
+      "high": 213493
+    }
+  },
+  {
+    "rank": 74,
+    "slug": "beam-swap",
+    "name": "Beam Swap",
+    "category": "Dexs",
+    "url": "https://swap.onbeam.com/",
+    "tvl": 1339661.0956260702,
+    "score": 73.95,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 1339661.0956260702,
+        "normalized": 0.6419148771786113,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 1148,
+        "normalized": 0.9358167692681836,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "nomiswap",
+      "name": "Nomiswap",
+      "category": "Dexs",
+      "tvl": 1352729.3884729668,
+      "mcap": 514258.1364429246
+    },
+    "potentialFdv": {
+      "low": 509290,
+      "high": 1527870
+    }
+  },
+  {
+    "rank": 75,
+    "slug": "project-0-lending",
+    "name": "Project 0 Lending",
+    "category": "Lending",
+    "url": "https://app.0.xyz",
+    "tvl": 43522925.36819617,
+    "score": 73.89,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 43522925.36819617,
+        "normalized": 0.8002955066558013,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 115,
+        "normalized": 0.8922110875910829,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 342,
+        "normalized": 0.7752688380044945,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "resupply",
+      "name": "Resupply",
+      "category": "Lending",
+      "tvl": 37122170.11791629,
+      "mcap": 1134370.4929865766
+    },
+    "potentialFdv": {
+      "low": 1329963,
+      "high": 3989890
+    }
+  },
+  {
+    "rank": 76,
+    "slug": "armitage-by-wintermute",
+    "name": "Armitage by Wintermute",
+    "category": "Risk Curators",
+    "url": "https://armitage.wintermute.com",
+    "tvl": 101308401.94178016,
+    "score": 73.73,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 101308401.94178016,
+        "normalized": 0.8387378644599153,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 2,
+        "normalized": 0.3065735963827292,
+        "weight": 20
+      },
+      "category": {
+        "raw": 51,
+        "normalized": 0.7416170333927063,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 194,
+        "normalized": 0.7002708120157445,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "api3",
+      "name": "Api3",
+      "category": "Risk Curators",
+      "tvl": 9103758.690630132,
+      "mcap": 29356538.76212644
+    },
+    "potentialFdv": {
+      "low": 326685288,
+      "high": 980055864
+    }
+  },
+  {
+    "rank": 77,
+    "slug": "zoo-finance",
+    "name": "Zoo Finance",
+    "category": "Yield",
+    "url": "https://zoofi.io",
+    "tvl": 18876607.305044167,
+    "score": 73.63,
+    "weightUsed": 75,
+    "components": {
+      "scale": {
+        "raw": 18876607.305044167,
+        "normalized": 0.7622861830794936,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": null,
+        "normalized": null,
+        "weight": 25
+      },
+      "users": {
+        "raw": 6,
+        "normalized": 0.5430165662508459,
+        "weight": 20
+      },
+      "category": {
+        "raw": 80,
+        "normalized": 0.824803170241623,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 659,
+        "normalized": 0.8621897291243225,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "concentrator",
+      "name": "Concentrator",
+      "category": "Yield",
+      "tvl": 30065285.94582734,
+      "mcap": 52642.33330768289
+    },
+    "potentialFdv": {
+      "low": 33052,
+      "high": 99155
+    }
+  },
+  {
+    "rank": 78,
+    "slug": "dragonswap-v3-kaia",
+    "name": "DragonSwap V3 Kaia",
+    "category": "Dexs",
+    "url": "https://dgswap.io",
+    "tvl": 1231588.2855982273,
+    "score": 73.62,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 1231588.2855982273,
+        "normalized": 0.6380877574440657,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 1019,
+        "normalized": 0.9200013287383931,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "babyswap",
+      "name": "BabySwap",
+      "category": "Dexs",
+      "tvl": 1269317.7273859228,
+      "mcap": 139282.73272489983
+    },
+    "potentialFdv": {
+      "low": 135143,
+      "high": 405428
+    }
+  },
+  {
+    "rank": 79,
+    "slug": "odyssey-finance",
+    "name": "Odyssey Finance",
+    "category": "Yield Aggregator",
+    "url": "https://app.odyssey.finance/en",
+    "tvl": 1651031.8898385442,
+    "score": 73.44,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 1651031.8898385442,
+        "normalized": 0.6514236957576828,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 5,
+        "normalized": 0.5,
+        "weight": 20
+      },
+      "category": {
+        "raw": 32,
+        "normalized": 0.6562666718774055,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 482,
+        "normalized": 0.8207255153844315,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "nx-finance",
+      "name": "NX Finance",
+      "category": "Yield Aggregator",
+      "tvl": 1932343.5997353345,
+      "mcap": 161746.51059758343
+    },
+    "potentialFdv": {
+      "low": 138199,
+      "high": 414598
+    }
+  },
+  {
+    "rank": 80,
+    "slug": "fluxion-network",
+    "name": "Fluxion Network",
+    "category": "Dexs",
+    "url": "https://app.fluxion.network/",
+    "tvl": 7022208.242341827,
+    "score": 73.36,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 7022208.242341827,
+        "normalized": 0.7172934159840384,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 331,
+        "normalized": 0.7709400566783677,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "merlinswap",
+      "name": "MerlinSwap",
+      "category": "Dexs",
+      "tvl": 6795574.428757679,
+      "mcap": 177962.96397756002
+    },
+    "potentialFdv": {
+      "low": 183898,
+      "high": 551694
+    }
+  },
+  {
+    "rank": 81,
+    "slug": "current",
+    "name": "Current",
+    "category": "Lending",
+    "url": "https://www.current.finance/",
+    "tvl": 48856830.12038577,
+    "score": 73.35,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 48856830.12038577,
+        "normalized": 0.8055556303158041,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 115,
+        "normalized": 0.8922110875910829,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 244,
+        "normalized": 0.7305842739830879,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "resupply",
+      "name": "Resupply",
+      "category": "Lending",
+      "tvl": 37122170.11791629,
+      "mcap": 1134370.4929865766
+    },
+    "potentialFdv": {
+      "low": 1492955,
+      "high": 4478866
+    }
+  },
+  {
+    "rank": 82,
+    "slug": "initiadex",
+    "name": "InitiaDEX",
+    "category": "Dexs",
+    "url": "https://app.initia.xyz/swap",
+    "tvl": 2658386.540808591,
+    "score": 73.35,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 2658386.540808591,
+        "normalized": 0.6730963352978744,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 574,
+        "normalized": 0.8438801898040943,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "sun.io",
+      "name": "SUN.io",
+      "category": "Dexs",
+      "tvl": 2540763.4640748184,
+      "mcap": 269885485.03366375
+    },
+    "potentialFdv": {
+      "low": 282379667,
+      "high": 847139001
+    }
+  },
+  {
+    "rank": 83,
+    "slug": "elfomofi",
+    "name": "ElfomoFi",
+    "category": "Dexs",
+    "url": "https://elfomo.fi/",
+    "tvl": 1271428.7549260485,
+    "score": 73.08,
+    "weightUsed": 85,
+    "components": {
+      "scale": {
+        "raw": 1271428.7549260485,
+        "normalized": 0.6395363330779029,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 2,
+        "normalized": 0.3065735963827292,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": null,
+        "normalized": null,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "babyswap",
+      "name": "BabySwap",
+      "category": "Dexs",
+      "tvl": 1269317.7273859228,
+      "mcap": 139282.73272489983
+    },
+    "potentialFdv": {
+      "low": 139514,
+      "high": 418543
+    }
+  },
+  {
+    "rank": 84,
+    "slug": "flap-sh",
+    "name": "Flap sh",
+    "category": "Launchpad",
+    "url": "",
+    "tvl": 3074059.5423402553,
+    "score": 73.03,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 3074059.5423402553,
+        "normalized": 0.6797065993589809,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 5,
+        "normalized": 0.5,
+        "weight": 20
+      },
+      "category": {
+        "raw": 14,
+        "normalized": 0.5082794936124503,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 839,
+        "normalized": 0.8942168035586977,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "bio-protocol",
+      "name": "Bio Protocol",
+      "category": "Launchpad",
+      "tvl": 2117025.24066766,
+      "mcap": 32580200.721755475
+    },
+    "potentialFdv": {
+      "low": 47308589,
+      "high": 141925767
+    }
+  },
+  {
+    "rank": 85,
+    "slug": "magma",
+    "name": "Magma",
+    "category": "Dexs",
+    "url": "https://magmafinance.io/",
+    "tvl": 1589480.5347245822,
+    "score": 73.03,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 1589480.5347245822,
+        "normalized": 0.6496949938953028,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 656,
+        "normalized": 0.8615847024579006,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "trisolaris",
+      "name": "Trisolaris",
+      "category": "Dexs",
+      "tvl": 1611663.4035710995,
+      "mcap": 66532.23906289831
+    },
+    "potentialFdv": {
+      "low": 65616,
+      "high": 196849
+    }
+  },
+  {
+    "rank": 86,
+    "slug": "makina",
+    "name": "Makina",
+    "category": "Onchain Capital Allocator",
+    "url": "https://app.makina.finance/",
+    "tvl": 36920842.509788565,
+    "score": 73.01,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 36920842.509788565,
+        "normalized": 0.7928101810543375,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 2,
+        "normalized": 0.3065735963827292,
+        "weight": 20
+      },
+      "category": {
+        "raw": 36,
+        "normalized": 0.6777405852254584,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 390,
+        "normalized": 0.7926630077044668,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "enzyme-finance",
+      "name": "Enzyme Finance",
+      "category": "Onchain Capital Allocator",
+      "tvl": 72863458.87271181,
+      "mcap": 3472096.384666081
+    },
+    "potentialFdv": {
+      "low": 1759355,
+      "high": 5278066
+    }
+  },
+  {
+    "rank": 87,
+    "slug": "aegis-yusd",
+    "name": "Aegis YUSD",
+    "category": "Basis Trading",
+    "url": "https://app.aegis.im",
+    "tvl": 34467953.69853144,
+    "score": 73,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 34467953.69853144,
+        "normalized": 0.7896822081068905,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 2,
+        "normalized": 0.3065735963827292,
+        "weight": 20
+      },
+      "category": {
+        "raw": 27,
+        "normalized": 0.6254282953675018,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 600,
+        "normalized": 0.8497533938324965,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "bitway-earn",
+      "name": "Bitway Earn",
+      "category": "Basis Trading",
+      "tvl": 29425411.225502744,
+      "mcap": 2260265656.9247394
+    },
+    "potentialFdv": {
+      "low": 2647600450,
+      "high": 7942801351
+    }
+  },
+  {
+    "rank": 88,
+    "slug": "fira",
+    "name": "Fira",
+    "category": "Lending",
+    "url": "https://www.fira.money/",
+    "tvl": 23027971.418569673,
+    "score": 72.95,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 23027971.418569673,
+        "normalized": 0.7713310123227357,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 115,
+        "normalized": 0.8922110875910829,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 307,
+        "normalized": 0.7609751496067069,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "dolomite",
+      "name": "Dolomite",
+      "category": "Lending",
+      "tvl": 23446643.24441031,
+      "mcap": 9610847.90547117
+    },
+    "potentialFdv": {
+      "low": 9439233,
+      "high": 28317699
+    }
+  },
+  {
+    "rank": 89,
+    "slug": "sakuraswap-amm",
+    "name": "SakuraSwap AMM",
+    "category": "Dexs",
+    "url": "https://sakuraswap.com/",
+    "tvl": 1284992.6864717945,
+    "score": 72.84,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 1284992.6864717945,
+        "normalized": 0.6400191706712932,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 672,
+        "normalized": 0.8647801197374059,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "babyswap",
+      "name": "BabySwap",
+      "category": "Dexs",
+      "tvl": 1269317.7273859228,
+      "mcap": 139282.73272489983
+    },
+    "potentialFdv": {
+      "low": 141003,
+      "high": 423008
+    }
+  },
+  {
+    "rank": 90,
+    "slug": "termfinance-lend",
+    "name": "TermFinance Lend",
+    "category": "Lending",
+    "url": "https://term.finance",
+    "tvl": 3363411.937931262,
+    "score": 72.81,
+    "weightUsed": 75,
+    "components": {
+      "scale": {
+        "raw": 3363411.937931262,
+        "normalized": 0.6837996636108746,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": null,
+        "normalized": null,
+        "weight": 25
+      },
+      "users": {
+        "raw": 5,
+        "normalized": 0.5,
+        "weight": 20
+      },
+      "category": {
+        "raw": 115,
+        "normalized": 0.8922110875910829,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 1203,
+        "normalized": 0.9420262911355805,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "echelon-market",
+      "name": "Echelon Market",
+      "category": "Lending",
+      "tvl": 3443007.923101558,
+      "mcap": 235197.2966871928
+    },
+    "potentialFdv": {
+      "low": 229760,
+      "high": 689280
+    }
+  },
+  {
+    "rank": 91,
+    "slug": "gala-swap",
+    "name": "Gala Swap",
+    "category": "Dexs",
+    "url": "https://swap.gala.com/",
+    "tvl": 2340315.1405293853,
+    "score": 72.73,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 2340315.1405293853,
+        "normalized": 0.6672980631348531,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 451,
+        "normalized": 0.8119160900600229,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "hbarsuite",
+      "name": "HbarSuite",
+      "category": "Dexs",
+      "tvl": 2173693,
+      "mcap": 1124453.4881037876
+    },
+    "potentialFdv": {
+      "low": 1210647,
+      "high": 3631942
+    }
+  },
+  {
+    "rank": 92,
+    "slug": "bdex-v3",
+    "name": "BDEX V3",
+    "category": "Dexs",
+    "url": "https://dex.botchain.ai/",
+    "tvl": 30914507.373438947,
+    "score": 72.64,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 30914507.373438947,
+        "normalized": 0.7847315739233661,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 98,
+        "normalized": 0.6102462693245291,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "sushiswap",
+      "name": "SushiSwap",
+      "category": "Dexs",
+      "tvl": 29268902.057956636,
+      "mcap": 42998452.92123786
+    },
+    "potentialFdv": {
+      "low": 45415984,
+      "high": 136247952
+    }
+  },
+  {
+    "rank": 93,
+    "slug": "more-markets",
+    "name": "MORE Markets",
+    "category": "Lending",
+    "url": "https://www.more.markets",
+    "tvl": 3515001.0524853254,
+    "score": 72.6,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 3515001.0524853254,
+        "normalized": 0.6858054938332784,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 115,
+        "normalized": 0.8922110875910829,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 756,
+        "normalized": 0.8804001474061298,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "echelon-market",
+      "name": "Echelon Market",
+      "category": "Lending",
+      "tvl": 3443007.923101558,
+      "mcap": 235197.2966871928
+    },
+    "potentialFdv": {
+      "low": 240115,
+      "high": 720346
+    }
+  },
+  {
+    "rank": 94,
+    "slug": "o2-exchange",
+    "name": "O2 Exchange",
+    "category": "Dexs",
+    "url": "https://o2.app",
+    "tvl": 2844505.5530740176,
+    "score": 72.52,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 2844505.5530740176,
+        "normalized": 0.6761753337481782,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 363,
+        "normalized": 0.7831604538568528,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "xexchange",
+      "name": "xExchange",
+      "category": "Dexs",
+      "tvl": 2982698.302631429,
+      "mcap": 1196390.9376368755
+    },
+    "potentialFdv": {
+      "low": 1140960,
+      "high": 3422881
+    }
+  },
+  {
+    "rank": 95,
+    "slug": "zircuit-staking",
+    "name": "Zircuit Staking",
+    "category": "Farm",
+    "url": "https://app.zircuit.com/liquidity-hub",
+    "tvl": 40910054.08977496,
+    "score": 72.46,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 40910054.08977496,
+        "normalized": 0.7974784940780697,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 2,
+        "normalized": 0.3065735963827292,
+        "weight": 20
+      },
+      "category": {
+        "raw": 14,
+        "normalized": 0.5082794936124503,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 1001,
+        "normalized": 0.9176368189728856,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "aurora-plus",
+      "name": "Aurora Plus",
+      "category": "Farm",
+      "tvl": 1834077.745838498,
+      "mcap": 23920691.661916416
+    },
+    "potentialFdv": {
+      "low": 533563417,
+      "high": 1600690252
+    }
+  },
+  {
+    "rank": 96,
+    "slug": "ring-few",
+    "name": "Ring Few",
+    "category": "Bridge",
+    "url": "https://ring.exchange/#/earn",
+    "tvl": 22798133.264791835,
+    "score": 72.43,
+    "weightUsed": 75,
+    "components": {
+      "scale": {
+        "raw": 22798133.264791835,
+        "normalized": 0.7708746003722933,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": null,
+        "normalized": null,
+        "weight": 25
+      },
+      "users": {
+        "raw": 5,
+        "normalized": 0.5,
+        "weight": 20
+      },
+      "category": {
+        "raw": 54,
+        "normalized": 0.7521445803690443,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 1003,
+        "normalized": 0.9179016308723548,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "pumpbtc",
+      "name": "PumpBTC",
+      "category": "Bridge",
+      "tvl": 21031617.883059092,
+      "mcap": 37592530.572334126
+    },
+    "potentialFdv": {
+      "low": 40750052,
+      "high": 122250156
+    }
+  },
+  {
+    "rank": 97,
+    "slug": "hypurrfi-pooled",
+    "name": "HypurrFi Pooled",
+    "category": "Lending",
+    "url": "https://hypurrfi.com/",
+    "tvl": 3987474.139881614,
+    "score": 72.43,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 3987474.139881614,
+        "normalized": 0.69154390563178,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 115,
+        "normalized": 0.8922110875910829,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 645,
+        "normalized": 0.8593423861653333,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "neverland",
+      "name": "Neverland",
+      "category": "Lending",
+      "tvl": 3847870.6204042123,
+      "mcap": 32743.788802132436
+    },
+    "potentialFdv": {
+      "low": 33932,
+      "high": 101795
+    }
+  },
+  {
+    "rank": 98,
+    "slug": "avant-avusd",
+    "name": "Avant avUSD",
+    "category": "Onchain Capital Allocator",
+    "url": "https://app.avantprotocol.com/products",
+    "tvl": 85235263.69941646,
+    "score": 72.4,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 85235263.69941646,
+        "normalized": 0.8308775017768595,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 36,
+        "normalized": 0.6777405852254584,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 557,
+        "normalized": 0.8398946248484256,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "enzyme-finance",
+      "name": "Enzyme Finance",
+      "category": "Onchain Capital Allocator",
+      "tvl": 72863458.87271181,
+      "mcap": 3472096.384666081
+    },
+    "potentialFdv": {
+      "low": 4061639,
+      "high": 12184916
+    }
+  },
+  {
+    "rank": 99,
+    "slug": "katana-dex-v3",
+    "name": "Katana DEX V3",
+    "category": "Dexs",
+    "url": "https://app.roninchain.com/swap#/swap",
+    "tvl": 1005057.8983864712,
+    "score": 72.37,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 1005057.8983864712,
+        "normalized": 0.628839399789895,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 610,
+        "normalized": 0.8519449142496107,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "thena-v1",
+      "name": "THENA V1",
+      "category": "Dexs",
+      "tvl": 1019601.5680885548,
+      "mcap": 3779354.6277316217
+    },
+    "potentialFdv": {
+      "low": 3725446,
+      "high": 11176337
+    }
+  },
+  {
+    "rank": 100,
+    "slug": "bend",
+    "name": "BEND",
+    "category": "Lending",
+    "url": "https://bend.berachain.com",
+    "tvl": 8360820.563031552,
+    "score": 72.35,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 8360820.563031552,
+        "normalized": 0.725232253671002,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 115,
+        "normalized": 0.8922110875910829,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 405,
+        "normalized": 0.7976624609225803,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "flying-tulip-lend",
+      "name": "Flying Tulip Lend",
+      "category": "Lending",
+      "tvl": 9041297.846591726,
+      "mcap": 45872836.43702836
+    },
+    "potentialFdv": {
+      "low": 42420299,
+      "high": 127260896
+    }
+  },
+  {
+    "rank": 101,
+    "slug": "takara-lend",
+    "name": "Takara Lend",
+    "category": "Lending",
+    "url": "https://app.takaralend.com/",
+    "tvl": 3076656.51490169,
+    "score": 72.17,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 3076656.51490169,
+        "normalized": 0.6797450218723229,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 115,
+        "normalized": 0.8922110875910829,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 656,
+        "normalized": 0.8615847024579006,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "neptune-finance",
+      "name": "Neptune Finance",
+      "category": "Lending",
+      "tvl": 2788469.9196852217,
+      "mcap": 9227.925006633943
+    },
+    "potentialFdv": {
+      "low": 10182,
+      "high": 30545
+    }
+  },
+  {
+    "rank": 102,
+    "slug": "oroswap",
+    "name": "OroSwap",
+    "category": "Dexs",
+    "url": "https://www.oroswap.org",
+    "tvl": 1774805.4477494378,
+    "score": 72.13,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 1774805.4477494378,
+        "normalized": 0.654712925129229,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 391,
+        "normalized": 0.7930022240410821,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "trisolaris",
+      "name": "Trisolaris",
+      "category": "Dexs",
+      "tvl": 1611663.4035710995,
+      "mcap": 66532.23906289831
+    },
+    "potentialFdv": {
+      "low": 73267,
+      "high": 219801
+    }
+  },
+  {
+    "rank": 103,
+    "slug": "dswap",
+    "name": "Dswap",
+    "category": "Dexs",
+    "url": "https://daoaas.io/swap",
+    "tvl": 1156758.4987489416,
+    "score": 72.04,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 1156758.4987489416,
+        "normalized": 0.6352356680776763,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 477,
+        "normalized": 0.8193435765505032,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "babyswap",
+      "name": "BabySwap",
+      "category": "Dexs",
+      "tvl": 1269317.7273859228,
+      "mcap": 139282.73272489983
+    },
+    "potentialFdv": {
+      "low": 126932,
+      "high": 380795
+    }
+  },
+  {
+    "rank": 104,
+    "slug": "angstrom",
+    "name": "Angstrom",
+    "category": "Dexs",
+    "url": "https://angstrom.xyz/",
+    "tvl": 1065544.793706684,
+    "score": 72.01,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 1065544.793706684,
+        "normalized": 0.631498482730741,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 492,
+        "normalized": 0.8234469861022757,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "unchain-x",
+      "name": "Unchain X",
+      "category": "Dexs",
+      "tvl": 1034429.1712079358,
+      "mcap": 1179827.5842979448
+    },
+    "potentialFdv": {
+      "low": 1215317,
+      "high": 3645950
+    }
+  },
+  {
+    "rank": 105,
+    "slug": "keyrock",
+    "name": "Keyrock",
+    "category": "Risk Curators",
+    "url": "https://keyrock.com/",
+    "tvl": 82629896.31915797,
+    "score": 71.98,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 82629896.31915797,
+        "normalized": 0.8294650049646631,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 2,
+        "normalized": 0.3065735963827292,
+        "weight": 20
+      },
+      "category": {
+        "raw": 51,
+        "normalized": 0.7416170333927063,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 90,
+        "normalized": 0.5990562324981289,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "api3",
+      "name": "Api3",
+      "category": "Risk Curators",
+      "tvl": 9103758.690630132,
+      "mcap": 29356538.76212644
+    },
+    "potentialFdv": {
+      "low": 266453433,
+      "high": 799360298
+    }
+  },
+  {
+    "rank": 106,
+    "slug": "rocksolid-network",
+    "name": "RockSolid Network",
+    "category": "Yield",
+    "url": "https://rocksolid.network/",
+    "tvl": 15768814.289568292,
+    "score": 71.98,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 15768814.289568292,
+        "normalized": 0.754101170329193,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 80,
+        "normalized": 0.824803170241623,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 390,
+        "normalized": 0.7926630077044668,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "belt-finance",
+      "name": "Belt Finance",
+      "category": "Yield",
+      "tvl": 10830004.85847201,
+      "mcap": 407437.4148121773
+    },
+    "potentialFdv": {
+      "low": 593241,
+      "high": 1779724
+    }
+  },
+  {
+    "rank": 107,
+    "slug": "polymarket-international",
+    "name": "Polymarket International",
+    "category": "Prediction Market",
+    "url": "https://polymarket.com",
+    "tvl": 303124990.2486335,
+    "score": 71.94,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 303124990.2486335,
+        "normalized": 0.8886050894614372,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 7,
+        "normalized": 0.390294645709128,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 1862,
+        "normalized": 1,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "opinion",
+      "name": "OPINION",
+      "category": "Prediction Market",
+      "tvl": 2698217.477217258,
+      "mcap": 5837465.364302624
+    },
+    "potentialFdv": {
+      "low": 655796520,
+      "high": 1967389560
+    }
+  },
+  {
+    "rank": 108,
+    "slug": "kuru-clob",
+    "name": "Kuru CLOB",
+    "category": "Dexs",
+    "url": "https://www.kuru.io/",
+    "tvl": 1473418.578935354,
+    "score": 71.82,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 1473418.578935354,
+        "normalized": 0.6462450732603764,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 371,
+        "normalized": 0.7860475919887654,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "sato",
+      "name": "SATO",
+      "category": "Dexs",
+      "tvl": 1480534.8902525133,
+      "mcap": 1767082.827023275
+    },
+    "potentialFdv": {
+      "low": 1758589,
+      "high": 5275768
+    }
+  },
+  {
+    "rank": 109,
+    "slug": "kumbaya",
+    "name": "Kumbaya",
+    "category": "Dexs",
+    "url": "https://www.kumbaya.xyz/",
+    "tvl": 1740032.217526342,
+    "score": 71.8,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 1740032.217526342,
+        "normalized": 0.6538126030727104,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 335,
+        "normalized": 0.7725305322579682,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "trisolaris",
+      "name": "Trisolaris",
+      "category": "Dexs",
+      "tvl": 1611663.4035710995,
+      "mcap": 66532.23906289831
+    },
+    "potentialFdv": {
+      "low": 71832,
+      "high": 215495
+    }
+  },
+  {
+    "rank": 110,
+    "slug": "turboflow-perps",
+    "name": "TurboFlow Perps",
+    "category": "Derivatives",
+    "url": "https://www.tf.xyz/",
+    "tvl": 6621707.208602597,
+    "score": 71.79,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 6621707.208602597,
+        "normalized": 0.7146214338866771,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 2,
+        "normalized": 0.3065735963827292,
+        "weight": 20
+      },
+      "category": {
+        "raw": 47,
+        "normalized": 0.7265936535059097,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 390,
+        "normalized": 0.7926630077044668,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "gains-network",
+      "name": "Gains Network",
+      "category": "Derivatives",
+      "tvl": 5664975.647245964,
+      "mcap": 6520514.431852522
+    },
+    "potentialFdv": {
+      "low": 7621734,
+      "high": 22865202
+    }
+  },
+  {
+    "rank": 111,
+    "slug": "strata-markets",
+    "name": "Strata Markets",
+    "category": "Yield",
+    "url": "https://strata.markets",
+    "tvl": 11476746.170622177,
+    "score": 71.73,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 11476746.170622177,
+        "normalized": 0.7396452139588859,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 80,
+        "normalized": 0.824803170241623,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 411,
+        "normalized": 0.7996107079446056,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "belt-finance",
+      "name": "Belt Finance",
+      "category": "Yield",
+      "tvl": 10830004.85847201,
+      "mcap": 407437.4148121773
+    },
+    "potentialFdv": {
+      "low": 431769,
+      "high": 1295306
+    }
+  },
+  {
+    "rank": 112,
+    "slug": "binaryx-platform",
+    "name": "Binaryx Platform",
+    "category": "RWA",
+    "url": "https://www.binaryx.com",
+    "tvl": 9006814.764709383,
+    "score": 71.63,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 9006814.764709383,
+        "normalized": 0.7286186086535049,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 44,
+        "normalized": 0.714480286172856,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 1034,
+        "normalized": 0.9219400949020471,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "stusdt",
+      "name": "stUSDT",
+      "category": "RWA",
+      "tvl": 7561668.68339673,
+      "mcap": 9707096.841990646
+    },
+    "potentialFdv": {
+      "low": 11562266,
+      "high": 34686797
+    }
+  },
+  {
+    "rank": 113,
+    "slug": "gami-labs",
+    "name": "Gami Labs",
+    "category": "Risk Curators",
+    "url": "https://gamilabs.io/",
+    "tvl": 68744756.13644327,
+    "score": 71.56,
+    "weightUsed": 75,
+    "components": {
+      "scale": {
+        "raw": 68744756.13644327,
+        "normalized": 0.821094266001585,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": null,
+        "normalized": null,
+        "weight": 25
+      },
+      "users": {
+        "raw": 7,
+        "normalized": 0.5802792108518123,
+        "weight": 20
+      },
+      "category": {
+        "raw": 51,
+        "normalized": 0.7416170333927063,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 185,
+        "normalized": 0.6939954813094035,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "api3",
+      "name": "Api3",
+      "category": "Risk Curators",
+      "tvl": 9103758.690630132,
+      "mcap": 29356538.76212644
+    },
+    "potentialFdv": {
+      "low": 221678558,
+      "high": 665035674
+    }
+  },
+  {
+    "rank": 114,
+    "slug": "temple",
+    "name": "Temple",
+    "category": "Dexs",
+    "url": "https://templedigitalgroup.com/",
+    "tvl": 8702410.632171202,
+    "score": 71.46,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 8702410.632171202,
+        "normalized": 0.7270542443028274,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 112,
+        "normalized": 0.6278118687012989,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "fables",
+      "name": "Fables",
+      "category": "Dexs",
+      "tvl": 7571780.761074539,
+      "mcap": 926031.6048813718
+    },
+    "potentialFdv": {
+      "low": 1064308,
+      "high": 3192924
+    }
+  },
+  {
+    "rank": 115,
+    "slug": "hakutora",
+    "name": "Hakutora",
+    "category": "Risk Curators",
+    "url": "https://hakutora.xyz",
+    "tvl": 15616795.93523355,
+    "score": 71.44,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 15616795.93523355,
+        "normalized": 0.753660399320535,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 51,
+        "normalized": 0.7416170333927063,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 560,
+        "normalized": 0.8406067076460625,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "api3",
+      "name": "Api3",
+      "category": "Risk Curators",
+      "tvl": 9103758.690630132,
+      "mcap": 29356538.76212644
+    },
+    "potentialFdv": {
+      "low": 50358878,
+      "high": 151076635
+    }
+  },
+  {
+    "rank": 116,
+    "slug": "lulo",
+    "name": "Lulo",
+    "category": "Yield Aggregator",
+    "url": "https://lulo.fi/",
+    "tvl": 20081364.826622855,
+    "score": 71.24,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 20081364.826622855,
+        "normalized": 0.7651012322463182,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 32,
+        "normalized": 0.6562666718774055,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 835,
+        "normalized": 0.8935828972306245,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "harvest-finance",
+      "name": "Harvest Finance",
+      "category": "Yield Aggregator",
+      "tvl": 12903036.372332564,
+      "mcap": 3365783.564244107
+    },
+    "potentialFdv": {
+      "low": 5238265,
+      "high": 15714796
+    }
+  },
+  {
+    "rank": 117,
+    "slug": "mellow-core",
+    "name": "Mellow Core",
+    "category": "Onchain Capital Allocator",
+    "url": "https://app.mellow.finance/vaults",
+    "tvl": 212566559.42107034,
+    "score": 71.19,
+    "weightUsed": 75,
+    "components": {
+      "scale": {
+        "raw": 212566559.42107034,
+        "normalized": 0.8724574868618729,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": null,
+        "normalized": null,
+        "weight": 25
+      },
+      "users": {
+        "raw": 5,
+        "normalized": 0.5,
+        "weight": 20
+      },
+      "category": {
+        "raw": 36,
+        "normalized": 0.6777405852254584,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 307,
+        "normalized": 0.7609751496067069,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "enzyme-finance",
+      "name": "Enzyme Finance",
+      "category": "Onchain Capital Allocator",
+      "tvl": 72863458.87271181,
+      "mcap": 3472096.384666081
+    },
+    "potentialFdv": {
+      "low": 10129242,
+      "high": 30387725
+    }
+  },
+  {
+    "rank": 118,
+    "slug": "communityv3",
+    "name": "CommunityV3",
+    "category": "Dexs",
+    "url": "",
+    "tvl": 37236162.978572056,
+    "score": 71.19,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 37236162.978572056,
+        "normalized": 0.7931971238702954,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 42,
+        "normalized": 0.4994991237753584,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "quickswap-dex",
+      "name": "Quickswap Dex",
+      "category": "Dexs",
+      "tvl": 41592214.14877158,
+      "mcap": 1687491.7126324214
+    },
+    "potentialFdv": {
+      "low": 1510757,
+      "high": 4532270
+    }
+  },
+  {
+    "rank": 119,
+    "slug": "sharpbyte-capital",
+    "name": "SharpByte Capital",
+    "category": "Risk Curators",
+    "url": "https://www.sharpbyte.xyz/",
+    "tvl": 10096396.15769714,
+    "score": 71.17,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 10096396.15769714,
+        "normalized": 0.7338146078397911,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 3,
+        "normalized": 0.3868528072345416,
+        "weight": 20
+      },
+      "category": {
+        "raw": 51,
+        "normalized": 0.7416170333927063,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 89,
+        "normalized": 0.5975887797374978,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "api3",
+      "name": "Api3",
+      "category": "Risk Curators",
+      "tvl": 9103758.690630132,
+      "mcap": 29356538.76212644
+    },
+    "potentialFdv": {
+      "low": 32557458,
+      "high": 97672375
+    }
+  },
+  {
+    "rank": 120,
+    "slug": "felix-vaults",
+    "name": "Felix Vaults",
+    "category": "Onchain Capital Allocator",
+    "url": "https://www.usefelix.xyz?ref=4BF702FF",
+    "tvl": 26935036.66932076,
+    "score": 71.08,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 26935036.66932076,
+        "normalized": 0.7784617404661267,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 36,
+        "normalized": 0.6777405852254584,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 552,
+        "normalized": 0.838699269131128,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "enzyme-finance",
+      "name": "Enzyme Finance",
+      "category": "Onchain Capital Allocator",
+      "tvl": 72863458.87271181,
+      "mcap": 3472096.384666081
+    },
+    "potentialFdv": {
+      "low": 1283511,
+      "high": 3850533
+    }
+  },
+  {
+    "rank": 121,
+    "slug": "nami",
+    "name": "Nami",
+    "category": "Dexs",
+    "url": "https://nami.fi/",
+    "tvl": 1020232.7918714919,
+    "score": 71.01,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 1020232.7918714919,
+        "normalized": 0.6295212518963945,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 3,
+        "normalized": 0.3868528072345416,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 43,
+        "normalized": 0.5025522036052087,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "thena-v1",
+      "name": "THENA V1",
+      "category": "Dexs",
+      "tvl": 1019601.5680885548,
+      "mcap": 3779354.6277316217
+    },
+    "potentialFdv": {
+      "low": 3781694,
+      "high": 11345083
+    }
+  },
+  {
+    "rank": 122,
+    "slug": "accountable",
+    "name": "Accountable",
+    "category": "Uncollateralized Lending",
+    "url": "https://accountable.capital/",
+    "tvl": 4147764.797523189,
+    "score": 70.86,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 4147764.797523189,
+        "normalized": 0.6933371447486474,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 8,
+        "normalized": 0.6131471927654585,
+        "weight": 20
+      },
+      "category": {
+        "raw": 4,
+        "normalized": 0.30207870105204454,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 361,
+        "normalized": 0.7824287543553027,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "goldfinch",
+      "name": "Goldfinch",
+      "category": "Uncollateralized Lending",
+      "tvl": 1976641.3905047432,
+      "mcap": 2612455.472279974
+    },
+    "potentialFdv": {
+      "low": 5481951,
+      "high": 16445852
+    }
+  },
+  {
+    "rank": 123,
+    "slug": "noxa-fun",
+    "name": "NOXA Fun",
+    "category": "Launchpad",
+    "url": "https://fun.noxa.eth.limo/",
+    "tvl": 2406332.601370422,
+    "score": 70.86,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 2406332.601370422,
+        "normalized": 0.668563801193951,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 7,
+        "normalized": 0.5802792108518123,
+        "weight": 20
+      },
+      "category": {
+        "raw": 14,
+        "normalized": 0.5082794936124503,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 144,
+        "normalized": 0.6609257862218118,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "bio-protocol",
+      "name": "Bio Protocol",
+      "category": "Launchpad",
+      "tvl": 2117025.24066766,
+      "mcap": 32580200.721755475
+    },
+    "potentialFdv": {
+      "low": 37032529,
+      "high": 111097588
+    }
+  },
+  {
+    "rank": 124,
+    "slug": "dooar-v2",
+    "name": "DOOAR V2",
+    "category": "Dexs",
+    "url": "https://beta.dooar.com/swap",
+    "tvl": 4367514.52296004,
+    "score": 70.84,
+    "weightUsed": 75,
+    "components": {
+      "scale": {
+        "raw": 4367514.52296004,
+        "normalized": 0.695686074245125,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": null,
+        "normalized": null,
+        "weight": 25
+      },
+      "users": {
+        "raw": 2,
+        "normalized": 0.3065735963827292,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 1530,
+        "normalized": 0.9739351326717581,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "saber",
+      "name": "Saber",
+      "category": "Dexs",
+      "tvl": 4096694.413128675,
+      "mcap": 85486.69589904735
+    },
+    "potentialFdv": {
+      "low": 91138,
+      "high": 273414
+    }
+  },
+  {
+    "rank": 125,
+    "slug": "plasma-saving-vaults",
+    "name": "Plasma Saving Vaults",
+    "category": "Onchain Capital Allocator",
+    "url": "https://app.plasma.to/",
+    "tvl": 31169859.547681738,
+    "score": 70.75,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 31169859.547681738,
+        "normalized": 0.7851058602321815,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 36,
+        "normalized": 0.6777405852254584,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 431,
+        "normalized": 0.8059058733345145,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "enzyme-finance",
+      "name": "Enzyme Finance",
+      "category": "Onchain Capital Allocator",
+      "tvl": 72863458.87271181,
+      "mcap": 3472096.384666081
+    },
+    "potentialFdv": {
+      "low": 1485309,
+      "high": 4455927
+    }
+  },
+  {
+    "rank": 126,
+    "slug": "felix-cdp",
+    "name": "Felix CDP",
+    "category": "CDP",
+    "url": "https://www.usefelix.xyz?ref=4BF702FF",
+    "tvl": 20694387.839857273,
+    "score": 70.71,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 20694387.839857273,
+        "normalized": 0.7664694388968571,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 33,
+        "normalized": 0.6618698357280517,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 601,
+        "normalized": 0.8499741804562184,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "inverse-finance-firm",
+      "name": "Inverse Finance FiRM",
+      "category": "CDP",
+      "tvl": 17018833.422929835,
+      "mcap": 5346454.860433646
+    },
+    "potentialFdv": {
+      "low": 6501128,
+      "high": 19503383
+    }
+  },
+  {
+    "rank": 127,
+    "slug": "august-digital",
+    "name": "August Digital",
+    "category": "Risk Curators",
+    "url": "https://augustdigital.io/",
+    "tvl": 27233359.86937362,
+    "score": 70.69,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 27233359.86937362,
+        "normalized": 0.7789629157289621,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 2,
+        "normalized": 0.3065735963827292,
+        "weight": 20
+      },
+      "category": {
+        "raw": 51,
+        "normalized": 0.7416170333927063,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 89,
+        "normalized": 0.5975887797374978,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "api3",
+      "name": "Api3",
+      "category": "Risk Curators",
+      "tvl": 9103758.690630132,
+      "mcap": 29356538.76212644
+    },
+    "potentialFdv": {
+      "low": 87818363,
+      "high": 263455089
+    }
+  },
+  {
+    "rank": 128,
+    "slug": "ouroboros-capital",
+    "name": "Ouroboros Capital",
+    "category": "Risk Curators",
+    "url": "https://yuzu.money/",
+    "tvl": 1072265.5567544787,
+    "score": 70.66,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 1072265.5567544787,
+        "normalized": 0.6317845674332866,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 2,
+        "normalized": 0.3065735963827292,
+        "weight": 20
+      },
+      "category": {
+        "raw": 51,
+        "normalized": 0.7416170333927063,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 560,
+        "normalized": 0.8406067076460625,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "mt-pelerin",
+      "name": "Mt Pelerin",
+      "category": "Risk Curators",
+      "tvl": 1135402.0681476786,
+      "mcap": 2468899.359031181
+    },
+    "potentialFdv": {
+      "low": 2331611,
+      "high": 6994832
+    }
+  },
+  {
+    "rank": 129,
+    "slug": "usdt0",
+    "name": "USDT0",
+    "category": "Bridge",
+    "url": "https://usdt0.to",
+    "tvl": 3506484262.17722,
+    "score": 70.65,
+    "weightUsed": 75,
+    "components": {
+      "scale": {
+        "raw": 3506484262.17722,
+        "normalized": 1,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": null,
+        "normalized": null,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 54,
+        "normalized": 0.7521445803690443,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 628,
+        "normalized": 0.8558007596524063,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "portal",
+      "name": "Portal",
+      "category": "Bridge",
+      "tvl": 1211061451.2540722,
+      "mcap": 63330606.76308653
+    },
+    "potentialFdv": {
+      "low": 183366233,
+      "high": 550098698
+    }
+  },
+  {
+    "rank": 130,
+    "slug": "diamond-finance",
+    "name": "Diamond Finance",
+    "category": "Dexs",
+    "url": "",
+    "tvl": 3231895.0302896467,
+    "score": 70.63,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 3231895.0302896467,
+        "normalized": 0.6819847823319949,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 130,
+        "normalized": 0.6474414325922956,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "momentum",
+      "name": "Momentum",
+      "category": "Dexs",
+      "tvl": 3036199.31107401,
+      "mcap": 24190006.26131219
+    },
+    "potentialFdv": {
+      "low": 25749153,
+      "high": 77247459
+    }
+  },
+  {
+    "rank": 131,
+    "slug": "up-v3",
+    "name": "up v3",
+    "category": "Dexs",
+    "url": "https://up33.xyz/",
+    "tvl": 2898098.2518782974,
+    "score": 70.58,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 2898098.2518782974,
+        "normalized": 0.6770246187094086,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 135,
+        "normalized": 0.6524159138986415,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "xexchange",
+      "name": "xExchange",
+      "category": "Dexs",
+      "tvl": 2982698.302631429,
+      "mcap": 1196390.9376368755
+    },
+    "potentialFdv": {
+      "low": 1162457,
+      "high": 3487371
+    }
+  },
+  {
+    "rank": 132,
+    "slug": "stable-swap-v3",
+    "name": "Stable Swap V3",
+    "category": "Dexs",
+    "url": "https://swap.stable.xyz/",
+    "tvl": 1042021.6250947135,
+    "score": 70.58,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 1042021.6250947135,
+        "normalized": 0.630482757179925,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 243,
+        "normalized": 0.7300411111662872,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "unchain-x",
+      "name": "Unchain X",
+      "category": "Dexs",
+      "tvl": 1034429.1712079358,
+      "mcap": 1179827.5842979448
+    },
+    "potentialFdv": {
+      "low": 1188487,
+      "high": 3565462
+    }
+  },
+  {
+    "rank": 133,
+    "slug": "bucket-protocol-v2",
+    "name": "Bucket Protocol V2",
+    "category": "CDP",
+    "url": "https://bucketprotocol.io",
+    "tvl": 29976546.489085328,
+    "score": 70.55,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 29976546.489085328,
+        "normalized": 0.7833296973477301,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 33,
+        "normalized": 0.6618698357280517,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 448,
+        "normalized": 0.8110317152696391,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "inverse-finance-firm",
+      "name": "Inverse Finance FiRM",
+      "category": "CDP",
+      "tvl": 17018833.422929835,
+      "mcap": 5346454.860433646
+    },
+    "potentialFdv": {
+      "low": 9417112,
+      "high": 28251335
+    }
+  },
+  {
+    "rank": 134,
+    "slug": "decibel",
+    "name": "Decibel",
+    "category": "Derivatives",
+    "url": "https://app.decibel.trade/trade",
+    "tvl": 29259125.525510255,
+    "score": 70.54,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 29259125.525510255,
+        "normalized": 0.7822275081063489,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 47,
+        "normalized": 0.7265936535059097,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 278,
+        "normalized": 0.7478425141690637,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "veranta",
+      "name": "Veranta",
+      "category": "Derivatives",
+      "tvl": 13303249.848048573,
+      "mcap": 24734181.597188074
+    },
+    "potentialFdv": {
+      "low": 54400281,
+      "high": 163200842
+    }
+  },
+  {
+    "rank": 135,
+    "slug": "wrapped",
+    "name": "Wrapped",
+    "category": "Bridge",
+    "url": "https://wrapped.com",
+    "tvl": 17083342.943397086,
+    "score": 70.54,
+    "weightUsed": 75,
+    "components": {
+      "scale": {
+        "raw": 17083342.943397086,
+        "normalized": 0.757744364192411,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": null,
+        "normalized": null,
+        "weight": 25
+      },
+      "users": {
+        "raw": 3,
+        "normalized": 0.3868528072345416,
+        "weight": 20
+      },
+      "category": {
+        "raw": 54,
+        "normalized": 0.7521445803690443,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 1812,
+        "normalized": 0.996387069794847,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "pumpbtc",
+      "name": "PumpBTC",
+      "category": "Bridge",
+      "tvl": 21031617.883059092,
+      "mcap": 37592530.572334126
+    },
+    "potentialFdv": {
+      "low": 30535268,
+      "high": 91605804
+    }
+  },
+  {
+    "rank": 136,
+    "slug": "avant-aveth",
+    "name": "Avant avETH",
+    "category": "Onchain Capital Allocator",
+    "url": "https://app.avantprotocol.com/?ref=defillama",
+    "tvl": 25788907.33923375,
+    "score": 70.4,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 25788907.33923375,
+        "normalized": 0.7764832300266008,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 36,
+        "normalized": 0.6777405852254584,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 403,
+        "normalized": 0.7970066416955909,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "enzyme-finance",
+      "name": "Enzyme Finance",
+      "category": "Onchain Capital Allocator",
+      "tvl": 72863458.87271181,
+      "mcap": 3472096.384666081
+    },
+    "potentialFdv": {
+      "low": 1228895,
+      "high": 3686686
+    }
+  },
+  {
+    "rank": 137,
+    "slug": "vena-finance",
+    "name": "Vena Finance",
+    "category": "Lending",
+    "url": "https://vena.finance",
+    "tvl": 5301416.310161628,
+    "score": 70.37,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 5301416.310161628,
+        "normalized": 0.7045031160577165,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 115,
+        "normalized": 0.8922110875910829,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 194,
+        "normalized": 0.7002708120157445,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "kava-lend",
+      "name": "Kava Lend",
+      "category": "Lending",
+      "tvl": 4605182.142096544,
+      "mcap": 60672.029750879876
+    },
+    "potentialFdv": {
+      "low": 69845,
+      "high": 209534
+    }
+  },
+  {
+    "rank": 138,
+    "slug": "bdex-v2",
+    "name": "BDEX V2",
+    "category": "Dexs",
+    "url": "https://dex.botchain.ai/",
+    "tvl": 3683664.557481507,
+    "score": 70.22,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 3683664.557481507,
+        "normalized": 0.6879380117651187,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 98,
+        "normalized": 0.6102462693245291,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "saber",
+      "name": "Saber",
+      "category": "Dexs",
+      "tvl": 4096694.413128675,
+      "mcap": 85486.69589904735
+    },
+    "potentialFdv": {
+      "low": 76868,
+      "high": 230604
+    }
+  },
+  {
+    "rank": 139,
+    "slug": "phoenix-perp",
+    "name": "Phoenix Perp",
+    "category": "Derivatives",
+    "url": "https://phoenix.trade",
+    "tvl": 23664110.260831524,
+    "score": 70.06,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 23664110.260831524,
+        "normalized": 0.7725708925521086,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 47,
+        "normalized": 0.7265936535059097,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 247,
+        "normalized": 0.7322005591291052,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "veranta",
+      "name": "Veranta",
+      "category": "Derivatives",
+      "tvl": 13303249.848048573,
+      "mcap": 24734181.597188074
+    },
+    "potentialFdv": {
+      "low": 43997700,
+      "high": 131993101
+    }
+  },
+  {
+    "rank": 140,
+    "slug": "t3tris-finance",
+    "name": "T3tris Finance",
+    "category": "Onchain Capital Allocator",
+    "url": "https://t3tris.finance/",
+    "tvl": 13059347.023291187,
+    "score": 70.05,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 13059347.023291187,
+        "normalized": 0.7455229964957313,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 2,
+        "normalized": 0.3065735963827292,
+        "weight": 20
+      },
+      "category": {
+        "raw": 36,
+        "normalized": 0.6777405852254584,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 159,
+        "normalized": 0.6739989353769013,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "eth-strategy",
+      "name": "ETH Strategy",
+      "category": "Onchain Capital Allocator",
+      "tvl": 3877881.5392852696,
+      "mcap": 478206.6744727806
+    },
+    "potentialFdv": {
+      "low": 1610433,
+      "high": 4831298
+    }
+  },
+  {
+    "rank": 141,
+    "slug": "origami-finance",
+    "name": "Origami Finance",
+    "category": "Leveraged Farming",
+    "url": "",
+    "tvl": 25447360.06630657,
+    "score": 70.01,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 25447360.06630657,
+        "normalized": 0.775876599923605,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 2,
+        "normalized": 0.3065735963827292,
+        "weight": 20
+      },
+      "category": {
+        "raw": 7,
+        "normalized": 0.390294645709128,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 932,
+        "normalized": 0.9081615709815098,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "yield-basis",
+      "name": "Yield Basis",
+      "category": "Leveraged Farming",
+      "tvl": 78264555.23488899,
+      "mcap": 19955426.94717686
+    },
+    "potentialFdv": {
+      "low": 6488415,
+      "high": 19465246
+    }
+  },
+  {
+    "rank": 142,
+    "slug": "arcus-perps",
+    "name": "Arcus Perps",
+    "category": "Derivatives",
+    "url": "https://arcus.xyz/",
+    "tvl": 55564077.95805047,
+    "score": 69.95,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 55564077.95805047,
+        "normalized": 0.8114089121012352,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 47,
+        "normalized": 0.7265936535059097,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 143,
+        "normalized": 0.6600067297954922,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "veranta",
+      "name": "Veranta",
+      "category": "Derivatives",
+      "tvl": 13303249.848048573,
+      "mcap": 24734181.597188074
+    },
+    "potentialFdv": {
+      "low": 103307989,
+      "high": 309923968
+    }
+  },
+  {
+    "rank": 143,
+    "slug": "ultrayield-vaults",
+    "name": "UltraYield Vaults",
+    "category": "Onchain Capital Allocator",
+    "url": "https://ultrayield.app/",
+    "tvl": 17043272.539221443,
+    "score": 69.94,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 17043272.539221443,
+        "normalized": 0.7576375141051737,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 36,
+        "normalized": 0.6777405852254584,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 405,
+        "normalized": 0.7976624609225803,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "enzyme-finance",
+      "name": "Enzyme Finance",
+      "category": "Onchain Capital Allocator",
+      "tvl": 72863458.87271181,
+      "mcap": 3472096.384666081
+    },
+    "potentialFdv": {
+      "low": 812148,
+      "high": 2436443
+    }
+  },
+  {
+    "rank": 144,
+    "slug": "hashport",
+    "name": "Hashport",
+    "category": "Bridge",
+    "url": "",
+    "tvl": 1264002.5421832874,
+    "score": 69.94,
+    "weightUsed": 75,
+    "components": {
+      "scale": {
+        "raw": 1264002.5421832874,
+        "normalized": 0.6392697941527677,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": null,
+        "normalized": null,
+        "weight": 25
+      },
+      "users": {
+        "raw": 8,
+        "normalized": 0.6131471927654585,
+        "weight": 20
+      },
+      "category": {
+        "raw": 54,
+        "normalized": 0.7521445803690443,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 657,
+        "normalized": 0.8617866844338401,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "debridge",
+      "name": "deBridge",
+      "category": "Bridge",
+      "tvl": 1325910.7291784314,
+      "mcap": 92449347.5988059
+    },
+    "potentialFdv": {
+      "low": 88132789,
+      "high": 264398367
+    }
+  },
+  {
+    "rank": 145,
+    "slug": "permapod",
+    "name": "Permapod",
+    "category": "Lending",
+    "url": "https://www.permapod.xyz/",
+    "tvl": 1341330.6526620828,
+    "score": 69.88,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 1341330.6526620828,
+        "normalized": 0.6419715467226179,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 115,
+        "normalized": 0.8922110875910829,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 334,
+        "normalized": 0.7721346955309916,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "longbow",
+      "name": "Longbow",
+      "category": "Lending",
+      "tvl": 1426453.3512357702,
+      "mcap": 2294965.134359787
+    },
+    "potentialFdv": {
+      "low": 2158015,
+      "high": 6474044
+    }
+  },
+  {
+    "rank": 146,
+    "slug": "flex",
+    "name": "Flex",
+    "category": "Lending",
+    "url": "https://flexmeow.com/",
+    "tvl": 3124281.728768537,
+    "score": 69.77,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 3124281.728768537,
+        "normalized": 0.6804439493831365,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 115,
+        "normalized": 0.8922110875910829,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 194,
+        "normalized": 0.7002708120157445,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "echelon-market",
+      "name": "Echelon Market",
+      "category": "Lending",
+      "tvl": 3443007.923101558,
+      "mcap": 235197.2966871928
+    },
+    "potentialFdv": {
+      "low": 213425,
+      "high": 640274
+    }
+  },
+  {
+    "rank": 147,
+    "slug": "antarctic",
+    "name": "Antarctic",
+    "category": "Derivatives",
+    "url": "https://www.antarctic.exchange/",
+    "tvl": 8763456.297629923,
+    "score": 69.76,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 8763456.297629923,
+        "normalized": 0.7273723054398222,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 47,
+        "normalized": 0.7265936535059097,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 375,
+        "normalized": 0.7874679597910659,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "veranta",
+      "name": "Veranta",
+      "category": "Derivatives",
+      "tvl": 13303249.848048573,
+      "mcap": 24734181.597188074
+    },
+    "potentialFdv": {
+      "low": 16293531,
+      "high": 48880594
+    }
+  },
+  {
+    "rank": 148,
+    "slug": "shield-swap",
+    "name": "Shield Swap",
+    "category": "Dexs",
+    "url": "https://shield.fi/",
+    "tvl": 2272853.551965459,
+    "score": 69.73,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 2272853.551965459,
+        "normalized": 0.6659672036517501,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 205,
+        "normalized": 1,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 101,
+        "normalized": 0.6142108360789397,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "hbarsuite",
+      "name": "HbarSuite",
+      "category": "Dexs",
+      "tvl": 2173693,
+      "mcap": 1124453.4881037876
+    },
+    "potentialFdv": {
+      "low": 1175749,
+      "high": 3527248
+    }
+  },
+  {
+    "rank": 149,
+    "slug": "snuggle",
+    "name": "Snuggle",
+    "category": "Liquidity Manager",
+    "url": "https://snuggle.fi/",
+    "tvl": 10350555.094374709,
+    "score": 69.63,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 10350555.094374709,
+        "normalized": 0.7349458181449072,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 3,
+        "normalized": 0.3868528072345416,
+        "weight": 20
+      },
+      "category": {
+        "raw": 12,
+        "normalized": 0.48142060291995437,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 290,
+        "normalized": 0.7534350509621741,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "gamma",
+      "name": "Gamma",
+      "category": "Liquidity Manager",
+      "tvl": 2223781.123657312,
+      "mcap": 34437.977781152535
+    },
+    "potentialFdv": {
+      "low": 160291,
+      "high": 480873
+    }
+  },
+  {
+    "rank": 150,
+    "slug": "risex",
+    "name": "RISEx",
+    "category": "Derivatives",
+    "url": "https://www.rise.trade/en",
+    "tvl": 21593877.59337941,
+    "score": 69.62,
+    "weightUsed": 100,
+    "components": {
+      "scale": {
+        "raw": 21593877.59337941,
+        "normalized": 0.7684053528062476,
+        "weight": 25
+      },
+      "monetization": {
+        "raw": 1,
+        "normalized": 1,
+        "weight": 25
+      },
+      "users": {
+        "raw": 1,
+        "normalized": 0.1934264036172708,
+        "weight": 20
+      },
+      "category": {
+        "raw": 47,
+        "normalized": 0.7265936535059097,
+        "weight": 15
+      },
+      "readiness": {
+        "raw": 208,
+        "normalized": 0.7094786758719005,
+        "weight": 15
+      }
+    },
+    "twin": {
+      "slug": "veranta",
+      "name": "Veranta",
+      "category": "Derivatives",
+      "tvl": 13303249.848048573,
+      "mcap": 24734181.597188074
+    },
+    "potentialFdv": {
+      "low": 40148602,
+      "high": 120445807
+    }
+  }
+]

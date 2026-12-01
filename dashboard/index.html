@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Token Radar</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand"><span aria-hidden="true" class="radar"></span><h1>Token Radar</h1></div>
+      <p id="trust" class="trust" role="status">Snapshot unavailable</p>
+    </header>
+
+    <dl class="kpis">
+      <div><dt>Protocols scanned</dt><dd id="scanned">—</dd></div>
+      <div><dt>Ranked candidates</dt><dd id="ranked">—</dd></div>
+      <div><dt>Leaderboard entries</dt><dd id="board">—</dd></div>
+      <div><dt>Top 50 median TVL</dt><dd id="median">—</dd></div>
+    </dl>
+
+    <section aria-labelledby="leaderboard">
+      <div class="section-heading">
+        <h2 id="leaderboard">Top 50 leaderboard</h2>
+        <p>USD · FDV estimates use peer market cap and dilution scenarios</p>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable leaderboard">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col" aria-sort="ascending"><button data-key="rank">Rank</button></th>
+              <th scope="col"><button data-key="name">Protocol</button></th>
+              <th scope="col"><button data-key="category">Category</button></th>
+              <th scope="col" class="numeric"><button data-key="score">Score</button></th>
+              <th scope="col" class="numeric"><button data-key="tvl">TVL</button></th>
+              <th scope="col"><button data-key="twin">Twin</button></th>
+              <th scope="col" class="numeric"><button data-key="fdv">Potential FDV</button></th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -50,14 +50,65 @@ if (snapshot) {
       money.format(largest.tvl), 'board.json · TVL and score rank')
   }
 
-  const growth = snapshot.details.flatMap(row => row.timeline.changes
-    .filter(point => point.days === 30 && Number.isFinite(point.changeFraction))
-    .map(point => ({ row, point })))
+  const historyBySlug = new Map(snapshot.details.map(row => [
+    row.slug, row.timeline.changes.find(point => point.days === 30)
+  ]))
+  const growth = snapshot.details.map(row => ({ row, point: historyBySlug.get(row.slug) }))
+    .filter(({ point }) => Number.isFinite(point?.changeFraction))
     .sort((a, b) => b.point.changeFraction - a.point.changeFraction || a.row.rank - b.row.rank)
   const fastest = growth[0]
   const growthPercent = new Intl.NumberFormat('en-US', {
     style: 'percent', signDisplay: 'exceptZero', maximumFractionDigits: 2
   })
+
+  const trendLeaders = tvlLeaders.slice(0, 5)
+  const largestChange = Math.max(0, ...trendLeaders.map(row =>
+    Math.abs(historyBySlug.get(row.slug)?.changeFraction ?? 0)))
+  for (const row of trendLeaders) {
+    const item = document.createElement('li')
+    const name = document.createElement('strong')
+    const value = document.createElement('span')
+    const point = historyBySlug.get(row.slug)
+    name.textContent = row.name
+    value.className = 'numeric muted'
+    item.append(name, value)
+    if (Number.isFinite(point?.changeFraction)) {
+      const change = point.changeFraction
+      value.textContent = growthPercent.format(change)
+      value.className = `numeric ${change < 0 ? 'negative' : 'score'}`
+      const chart = document.createElement('canvas')
+      chart.width = 320
+      chart.height = 42
+      chart.setAttribute('role', 'img')
+      chart.setAttribute('aria-label', `${point.date.slice(0, 10)} UTC: ${money.format(point.tvl)}. Board snapshot: ${money.format(row.tvl)}.`)
+      chart.title = chart.getAttribute('aria-label')
+      const context = chart.getContext('2d')
+      const startY = 21
+      const endY = largestChange ? startY - change / largestChange * 16 : startY
+      context.strokeStyle = '#34465a'
+      context.beginPath()
+      context.moveTo(5, startY)
+      context.lineTo(315, startY)
+      context.stroke()
+      context.strokeStyle = context.fillStyle = change < 0 ? '#f48fa2' : '#00d1a9'
+      context.lineWidth = 2
+      context.beginPath()
+      context.moveTo(5, startY)
+      context.lineTo(315, endY)
+      context.stroke()
+      for (const [x, y] of [[5, startY], [315, endY]]) {
+        context.beginPath()
+        context.arc(x, y, 3, 0, Math.PI * 2)
+        context.fill()
+      }
+      item.append(chart)
+    } else {
+      value.textContent = '暂无历史'
+      value.lang = 'zh-CN'
+    }
+    byId('trend-cards').append(item)
+  }
+
   if (fastest) {
     addStory(`${fastest.row.name} leads 30-day TVL growth`,
       `Fastest of ${growth.length} tracked dossiers · Revenue unavailable in snapshot`,
@@ -106,6 +157,28 @@ if (snapshot) {
   const sectorsByTvl = [...sectorTotals.values()]
     .sort((a, b) => b.tvl - a.tvl || a.category.localeCompare(b.category, 'en'))
   const tileTemplate = byId('heatmap-tile')
+  const sectorLeaders = byId('sector-leaders')
+  let selectedSector
+  let selectedButton
+  function showSector(sector, tile) {
+    sectorLeaders.hidden = !sector
+    if (!sector) return
+    setText('sector-leaders-heading', `${sector.category} · Top 5 by TVL`)
+    byId('sector-leaders-list').replaceChildren(...byTvl
+      .filter(row => row.category === sector.category).slice(0, 5).map(row => {
+        const item = document.createElement('li')
+        const amount = document.createElement('span')
+        amount.className = 'numeric'
+        amount.textContent = money.format(row.tvl)
+        item.append(row.name, amount)
+        return item
+      }))
+    const heatmapTop = sectorLeaders.parentElement.getBoundingClientRect().top
+    const tileTop = tile.getBoundingClientRect().top
+    const top = Math.min(tileTop, window.innerHeight - sectorLeaders.offsetHeight - 12)
+    sectorLeaders.style.top = `${Math.max(0, top - heatmapTop)}px`
+  }
+
   for (const sector of sectorsByTvl) {
     const tile = tileTemplate.content.firstElementChild.cloneNode(true)
     const intensity = sectorsByTvl[0].tvl ? Math.sqrt(sector.tvl / sectorsByTvl[0].tvl) : 0
@@ -113,6 +186,21 @@ if (snapshot) {
     tile.querySelector('h3').textContent = sector.category
     const values = [integer.format(sector.count), money.format(sector.tvl), (sector.score / sector.count).toFixed(2)]
     tile.querySelectorAll('dd').forEach((cell, index) => { cell.textContent = values[index] })
+    const button = tile.querySelector('button')
+    button.setAttribute('aria-label', `${sector.category} top protocols by TVL`)
+    tile.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') showSector(sector, tile)
+    })
+    tile.addEventListener('pointerleave', event => {
+      if (event.pointerType === 'mouse') showSector(selectedSector, selectedButton?.parentElement)
+    })
+    button.addEventListener('click', () => {
+      selectedButton?.setAttribute('aria-pressed', 'false')
+      selectedSector = selectedSector === sector ? undefined : sector
+      selectedButton = selectedSector ? button : undefined
+      selectedButton?.setAttribute('aria-pressed', 'true')
+      showSector(selectedSector, selectedButton?.parentElement)
+    })
     byId('heatmap-sectors').append(tile)
   }
 
@@ -172,16 +260,21 @@ if (snapshot) {
       })
       tr.append(name)
 
-      const values = [money.format(row.tvl), '—', row.score.toFixed(2), fdvRange(row.fdvLow, row.fdvHigh)]
+      const change = historyBySlug.get(row.slug)?.changeFraction
+      const values = [money.format(row.tvl), Number.isFinite(change) ? growthPercent.format(change) : '—',
+        '—', row.score.toFixed(2), fdvRange(row.fdvLow, row.fdvHigh)]
       for (const [index, value] of values.entries()) {
         const cell = tr.insertCell()
         cell.textContent = value
         cell.className = 'numeric'
         if (index === 1) {
+          cell.classList.add(change > 0 ? 'score' : change < 0 ? 'negative' : 'muted')
+        }
+        if (index === 2) {
           cell.classList.add('muted')
           cell.title = 'Revenue unavailable in the DefiLlama protocols snapshot'
         }
-        if (index === 2) {
+        if (index === 3) {
           cell.classList.add('score')
           cell.title = `Observed dimensions cover ${row.weightUsed}% of scoring weight`
           if (row.missingDimensions.length) cell.title += `. Missing: ${row.missingDimensions.join(', ')}`

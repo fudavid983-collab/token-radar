@@ -6,7 +6,7 @@ if (snapshot) {
   const integer = new Intl.NumberFormat('en-US')
   const percent = new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 1 })
   const { entries } = snapshot
-  const scoreLeaders = entries.slice(0, 10)
+  const scoreLeaders = entries.slice(0, 20)
   const tvlLeaders = [...entries].sort((a, b) => b.tvl - a.tvl || a.rank - b.rank).slice(0, 10)
   const sum = (rows, key) => rows.reduce((total, row) => total + row[key], 0)
   const totalTvl = sum(entries, 'tvl')
@@ -92,7 +92,13 @@ if (snapshot) {
 
       const name = document.createElement('th')
       name.scope = 'row'
-      name.textContent = row.name
+      const link = document.createElement('a')
+      link.href = `#protocol/${encodeURIComponent(row.slug)}`
+      link.textContent = row.name
+      name.append(link)
+      tr.addEventListener('click', event => {
+        if (!event.target.closest('a') && !window.getSelection()?.toString()) location.hash = link.hash
+      })
       tr.append(name)
 
       const values = [money.format(row.tvl), '—', row.score.toFixed(2), fdvRange(row.fdvLow, row.fdvHigh)]

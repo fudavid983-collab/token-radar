@@ -1,0 +1,329 @@
+{
+  "snapshotAt": "2026-12-01T17:10:48.815Z",
+  "history": {
+    "gauntlet": {
+      "source": "https://api.llama.fi/protocol/gauntlet",
+      "retrievedAt": "2026-12-01T18:42:05.146886+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 1523017485
+        },
+        "90": {
+          "date": "2026-09-02T00:00:00+00:00",
+          "tvl": 1484763494
+        }
+      }
+    },
+    "vfat.io": {
+      "source": "https://api.llama.fi/protocol/vfat.io",
+      "retrievedAt": "2026-12-01T18:42:06.647239+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 32423905
+        },
+        "90": {
+          "date": "2026-09-02T00:00:00+00:00",
+          "tvl": 26113883
+        }
+      }
+    },
+    "veda": {
+      "source": "https://api.llama.fi/protocol/veda",
+      "retrievedAt": "2026-12-01T18:42:06.514141+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 1754190707
+        },
+        "90": {
+          "date": "2026-09-02T00:00:00+00:00",
+          "tvl": 1707153637
+        }
+      }
+    },
+    "steakhouse-financial": {
+      "source": "https://api.llama.fi/protocol/steakhouse-financial",
+      "retrievedAt": "2026-12-01T18:42:06.675604+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 2732617709
+        },
+        "90": {
+          "date": "2026-09-02T00:00:00+00:00",
+          "tvl": 2437703092
+        }
+      }
+    },
+    "upshift": {
+      "source": "https://api.llama.fi/protocol/upshift",
+      "retrievedAt": "2026-12-01T18:42:06.593766+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 432369786
+        },
+        "90": {
+          "date": "2026-09-02T00:00:00+00:00",
+          "tvl": 390323495
+        }
+      }
+    },
+    "lagoon": {
+      "source": "https://api.llama.fi/protocol/lagoon",
+      "retrievedAt": "2026-12-01T18:42:06.641712+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 157576469
+        },
+        "90": {
+          "date": "2026-09-02T00:00:00+00:00",
+          "tvl": 141724869
+        }
+      }
+    },
+    "steer-protocol": {
+      "source": "https://api.llama.fi/protocol/steer-protocol",
+      "retrievedAt": "2026-12-01T18:42:10.838836+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 15640148
+        },
+        "90": {
+          "date": "2026-09-02T00:00:00+00:00",
+          "tvl": 19350808
+        }
+      }
+    },
+    "clearstar": {
+      "source": "https://api.llama.fi/protocol/clearstar",
+      "retrievedAt": "2026-12-01T18:42:07.960042+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 185987487
+        },
+        "90": {
+          "date": "2026-09-02T00:00:00+00:00",
+          "tvl": 204645740
+        }
+      }
+    },
+    "re7-labs": {
+      "source": "https://api.llama.fi/protocol/re7-labs",
+      "retrievedAt": "2026-12-01T18:42:08.738424+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 54313776
+        },
+        "90": {
+          "date": "2026-09-02T00:00:00+00:00",
+          "tvl": 84841660
+        }
+      }
+    },
+    "native-credit-pool": {
+      "source": "https://api.llama.fi/protocol/native-credit-pool",
+      "retrievedAt": "2026-12-01T18:42:08.648895+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 25798386
+        },
+        "90": {
+          "date": "2026-09-02T00:00:00+00:00",
+          "tvl": 23269734
+        }
+      }
+    },
+    "k3-capital": {
+      "source": "https://api.llama.fi/protocol/k3-capital",
+      "retrievedAt": "2026-12-01T18:42:08.427895+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 210401315
+        },
+        "90": {
+          "date": "2026-09-02T00:00:00+00:00",
+          "tvl": 575222821
+        }
+      }
+    },
+    "rockawayx": {
+      "source": "https://api.llama.fi/protocol/rockawayx",
+      "retrievedAt": "2026-12-01T18:42:07.869614+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 279329189
+        },
+        "90": {
+          "date": "2026-09-02T00:00:00+00:00",
+          "tvl": 204913096
+        }
+      }
+    },
+    "hyperithm": {
+      "source": "https://api.llama.fi/protocol/hyperithm",
+      "retrievedAt": "2026-12-01T18:42:09.077102+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 244207097
+        },
+        "90": {
+          "date": "2026-09-02T00:00:00+00:00",
+          "tvl": 226573244
+        }
+      }
+    },
+    "sentora-curator": {
+      "source": "https://api.llama.fi/protocol/sentora-curator",
+      "retrievedAt": "2026-12-01T18:42:09.149590+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 2592794496
+        },
+        "90": {
+          "date": "2026-09-02T00:00:00+00:00",
+          "tvl": 2013909532
+        }
+      }
+    },
+    "ultrayield-curator": {
+      "source": "https://api.llama.fi/protocol/ultrayield-curator",
+      "retrievedAt": "2026-12-01T18:42:09.780283+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 47436564
+        },
+        "90": {
+          "date": "2026-09-02T00:00:00+00:00",
+          "tvl": 53087619
+        }
+      }
+    },
+    "ipor-fusion": {
+      "source": "https://api.llama.fi/protocol/ipor-fusion",
+      "retrievedAt": "2026-12-01T18:42:10.842846+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 80617543
+        },
+        "90": {
+          "date": "2026-09-02T00:00:00+00:00",
+          "tvl": 60245128
+        }
+      }
+    },
+    "syncswap": {
+      "source": "https://api.llama.fi/protocol/syncswap",
+      "retrievedAt": "2026-12-01T18:42:10.795228+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 8049318
+        },
+        "90": {
+          "date": "2026-09-02T00:00:00+00:00",
+          "tvl": 8705406
+        }
+      }
+    },
+    "tulipa-capital": {
+      "source": "https://api.llama.fi/protocol/tulipa-capital",
+      "retrievedAt": "2026-12-01T18:42:10.794875+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 58436964
+        },
+        "90": {
+          "date": "2026-09-02T00:00:00+00:00",
+          "tvl": 44247519
+        }
+      }
+    },
+    "cian-yield-layer": {
+      "source": "https://api.llama.fi/protocol/cian-yield-layer",
+      "retrievedAt": "2026-12-01T18:42:10.841279+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 292880919
+        },
+        "90": {
+          "date": "2026-09-02T00:00:00+00:00",
+          "tvl": 278178413
+        }
+      }
+    },
+    "metric-v1": {
+      "source": "https://api.llama.fi/protocol/metric-v1",
+      "retrievedAt": "2026-12-01T18:42:11.053928+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 17336656
+        },
+        "90": {
+          "date": "2026-09-02T00:00:00+00:00",
+          "tvl": null,
+          "missingReason": "The requested date precedes the first TVL observation (2026-10-12 UTC)."
+        }
+      }
+    }
+  },
+  "peerFdv": {
+    "api3": {
+      "fdv": 35396718,
+      "asOf": "2026-12-01T18:41:54.000Z"
+    },
+    "concrete": {
+      "fdv": 133625946,
+      "asOf": "2026-12-01T18:41:54.000Z"
+    },
+    "aquarius": {
+      "fdv": 20638092,
+      "asOf": "2026-12-01T18:41:54.000Z"
+    },
+    "grove-2": {
+      "fdv": 52290479,
+      "asOf": "2026-12-01T18:41:54.000Z"
+    },
+    "beefy-finance": {
+      "fdv": 3533965,
+      "asOf": "2026-12-01T18:41:54.000Z"
+    },
+    "melon": {
+      "fdv": 3488891,
+      "asOf": "2026-12-01T18:41:54.000Z"
+    },
+    "harvest-finance": {
+      "fdv": 3432235,
+      "asOf": "2026-12-01T18:41:54.000Z"
+    },
+    "gearbox": {
+      "fdv": 3030019,
+      "asOf": "2026-12-01T18:41:54.000Z"
+    },
+    "merlinswap": {
+      "fdv": 1186420,
+      "asOf": "2026-11-29T02:02:51.000Z"
+    },
+    "gamma-strategies": {
+      "fdv": 47441,
+      "asOf": "2026-11-26T03:33:39.000Z"
+    }
+  },
+  "peerFdvSource": "https://api.coingecko.com/api/v3/coins/markets"
+}

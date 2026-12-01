@@ -11,7 +11,7 @@
     style: 'percent', maximumFractionDigits: 2, signDisplay: 'exceptZero'
   })
   const time = date => new Date(date).toISOString().slice(0, 16).replace('T', ' ')
-  const tiers = { P0: 'Essential', P1: 'Bonus', P2: 'Advanced' }
+  const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
   const keys = Object.keys(data?.scoring.dimensions ?? {})
   const details = new Map(data?.details.map(row => [encodeURIComponent(row.slug), row]))
   const detail = byId('detail')
@@ -156,23 +156,31 @@
       link('Board snapshot source', snapshot.source)
     )
 
-    const { low, high, scope } = farming.airdropScenario
-    setText('airdrop-scenario', low == null ? 'If 5–10% of peer FDV were airdropped, the potential value is unavailable because the peer FDV is missing.'
-      : `If 5–10% of peer FDV were airdropped, the potential distribution value would be ${dollars.format(low)}–${dollars.format(high)}.`)
-    setText('airdrop-scope', scope)
-    byId('farming-tiers').replaceChildren(...(farming.steps ? Object.entries(tiers).map(([tier, label]) => {
+    const { low, high, scope, peerFdv, fractions } = farming.airdropScenario
+    const allocation = fractions.map(value => `${value * 100}`).join('–') + '%'
+    setText('farming-heading', `${rowData.name} · Farming checklist`)
+    setText('airdrop-scenario', low == null ? '对标 FDV 未公开/待核实，无法估算'
+      : `若按对标 FDV 的 ${allocation} 空投，潜在价值 ${usd.format(low)}–${usd.format(high)}`)
+    const basis = peerFdv == null ? 'Uses the matched peer’s frozen FDV when available.'
+      : `Calculation: ${peer.name} FDV ${usd.format(peerFdv)} × ${allocation}, rounded to USD cents.`
+    setText('airdrop-scope', `${basis} ${scope}`)
+    byId('farming-guide').replaceChildren(...(farming.guide ? [
+      link('Protocol guide ↗', farming.guide),
+      ' · Amounts are examples for a preview. Check the live quote before signing.'
+    ] : []))
+    byId('farming-tiers').replaceChildren(...(farming.steps ? Object.entries(farming.tiers).map(([tier, { label, description }]) => {
       const group = node('section', null, 'farming-tier')
       const list = node('ol')
       for (const step of farming.steps.filter(step => step.tier === tier)) {
         const item = node('li')
         const facts = node('dl')
-        for (const [label, field] of [['Cost', 'cost'], ['Verify', 'verification'], ['Risk', 'risk']]) {
-          facts.append(node('dt', label), node('dd', step[field]))
+        for (const [fieldLabel, field] of [['Action', 'action'], ['Cost', 'cost'], ['Verify', 'verification'], ['Risk', 'risk']]) {
+          facts.append(node('dt', fieldLabel), node('dd', step[field]))
         }
-        item.append(node('h4', step.action), facts)
+        item.append(facts)
         list.append(item)
       }
-      group.append(node('h3', `${tier} · ${label}`), list)
+      group.append(node('h3', `${tier} · ${label}`), node('p', description, 'tier-description'), list)
       return group
     }) : [node('p', 'No protocol-specific checklist is available for this snapshot.')]))
   }

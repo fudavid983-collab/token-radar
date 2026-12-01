@@ -1,5 +1,5 @@
 {
-  const { fetchedAt, snapshotCount, rankedCount, boardCount, withoutTwin, scoring } = globalThis.tokenRadar
+  const { fetchedAt, snapshotCount, rankedCount, boardCount, withoutTwin, unmatched, scoring } = globalThis.tokenRadar
   const byId = id => document.getElementById(id)
   const integer = new Intl.NumberFormat('en-US')
   const snapshot = byId('snapshot')
@@ -19,6 +19,17 @@
     row.append(heading)
     row.insertCell().textContent = rule
     row.insertCell().textContent = `${weight}%`
+  }
+
+  for (const { name, reason } of unmatched) {
+    const item = document.createElement('li')
+    const protocol = document.createElement('strong')
+    protocol.textContent = name
+    const status = document.createElement('span')
+    status.lang = 'zh-CN'
+    status.textContent = reason
+    item.append(protocol, document.createElement('br'), status)
+    byId('unmatched-protocols').append(item)
   }
 
   byId('normalization').textContent = scoring.normalization

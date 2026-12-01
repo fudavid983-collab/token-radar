@@ -2,153 +2,229 @@ type Checklist = [
   action: string, cost: string, verification: string, risk: string
 ]
 
-const plans: Record<string, [Checklist, Checklist, Checklist, Checklist, Checklist]> = {
-  gauntlet: [
-    ['From Gauntlet’s site, identify a public curated lending vault and record its chain, asset and contract.', 'No gas or funds · 10 min', 'Match the curator and contract on the host vault page.', 'Lookalike vaults and unsupported chains.'],
-    ['If eligible, supply a small amount of the documented asset to that vault.', 'Approval and deposit gas · test principal · 5 min', 'Check your shares and the deposit receipt on the chain explorer.', 'Contract and underlying lending-market losses.'],
-    ['Inspect the vault’s individual market caps and collateral exposure.', 'No gas or extra funds · 10 min', 'Read allocations and caps on the host market dashboard.', 'A diversified label can conceal correlated collateral.'],
-    ['Redeem part of your shares into the original asset.', 'Redeem gas · remaining shares stay deployed · 5 min plus available liquidity', 'Check the redeem event and wallet balance.', 'Utilization can limit immediate redemption.'],
-    ['Compare share-price changes against a same-asset uncurated lending market.', 'No extra funds or gas · 15 min', 'Compare dated vault and benchmark observations.', 'A short sample can exaggerate excess yield.']
-  ],
-  'vfat.io': [
-    ['Open the official yield app and compare two Sickle-compatible pools for a chain you already use.', 'No gas or funds · 10 min', 'Check pool and deposit-token addresses in the pool details.', 'Quoted rewards can expire or be illiquid.'],
-    ['Use the deposit preview, then open a small Sickle position if the route and minimum output are acceptable.', 'Approval and entry gas · test LP principal · 5 min', 'Find the Sickle position in the dashboard and inspect the entry receipt.', 'Zap slippage, LP loss and approval risk.'],
-    ['Inspect pending rewards and compare their value with the compound quote.', 'No gas or extra funds · 5 min', 'Check pending tokens and route preview in the position.', 'Reward prices can be stale.'],
-    ['If economical and supported, compound once from the position screen.', 'Compound gas · original principal stays deployed · 5 min', 'Compare position liquidity before and after the compound receipt.', 'Conversion fees can exceed earned rewards.'],
-    ['Preview an exit, then unwind a small position into a supported withdrawal asset.', 'Exit gas · principal released on success · 5 min', 'Confirm wallet proceeds and reduced position balance.', 'Exit can route through thin pools.']
-  ],
-  veda: [
-    ['Choose a public Veda-powered vault linked by its distributor and read its asset policy.', 'No gas or funds · 10 min', 'Match distributor docs and the deployed vault address.', 'Different distributors have different eligibility and contracts.'],
-    ['Deposit the supported asset in a small amount if the distributor currently accepts it.', 'Approval and deposit gas · test principal · 5 min', 'Verify vault shares in the distributor app and explorer.', 'Contract, strategy and share-price risks.'],
-    ['Record share-price and underlying strategy allocations for the chosen product.', 'No gas or extra funds · 10 min', 'Use the distributor vault page and onchain share conversion.', 'Reported APY can lag realized performance.'],
-    ['If exposed, preview the withdrawal path and inspect the redemption asset and timing.', 'No gas or extra funds · 5 min', 'Read the redemption preview and product terms.', 'Queues and fees can delay or reduce proceeds.'],
-    ['Test the published redemption flow with a fraction of the position.', 'Request and possible claim gas · shares may remain locked · active time 10 min plus queue', 'Check the request status and eventual wallet receipt.', 'Redemption terms can change with vault liquidity.']
-  ],
-  'steakhouse-financial': [
-    ['Find a Steakhouse-curated Morpho vault from the official site and verify its underlying loan asset.', 'No gas or funds · 10 min', 'Match the curator on Morpho and the deployed vault address.', 'Vaults with similar names can use different risk policies.'],
-    ['Supply a small amount to the verified vault using the host interface.', 'Approval and supply gas · test principal · 5 min', 'Check the Morpho position and minted vault shares.', 'Borrower bad debt can reduce share value.'],
-    ['Check which collateral markets receive the largest allocations.', 'No gas or extra funds · 10 min', 'Review allocations and collateral oracles on Morpho.', 'Concentrated collateral and oracle failures.'],
-    ['Track one dated share-price reading alongside the displayed net APY.', 'No gas or extra funds · 5 min', 'Compare the vault analytics with the explorer share conversion.', 'Current APY can include transient incentives.'],
-    ['Preview and execute a small redemption only if liquidity is available.', 'Withdrawal gas · unreleased balance remains deployed · 5 min', 'Confirm assets received and post-redemption shares.', 'Withdrawable liquidity can shrink before execution.']
-  ],
-  upshift: [
-    ['Compare deposit assets and redemption windows on the Upshift vault page.', 'No gas or funds · 10 min', 'Check the selected network and exact asset in the vault terms.', 'Cross-chain strategies add operational exposure.'],
-    ['Supply a test amount to an open vault whose redemption window you can tolerate.', 'Approval and deposit gas · test principal · 5 min', 'Confirm receipt shares and the vault entry in the app.', 'Liquidity and strategy losses.'],
-    ['Review the vault’s cross-chain allocations and any reported yield sources.', 'No gas or extra funds · 10 min', 'Check the vault strategy breakdown and linked disclosures.', 'Cross-chain positions may be hard to unwind.'],
-    ['Record the redemption quote and any applicable cutoff or delay.', 'No gas or extra funds · 5 min', 'Check the app withdrawal screen and vault terms.', 'A quote can change before settlement.'],
-    ['Submit a small withdrawal and monitor it through any required claim.', 'Withdrawal and possible claim gas · requested funds may be locked · active time 10 min plus settlement', 'Watch withdrawal status and verify the payout transaction.', 'Settlement timing can vary.']
-  ],
-  lagoon: [
-    ['Select a public Lagoon vault after checking its curator and settlement terms.', 'No gas or funds · 10 min', 'Match the curator, vault contract and asset in the app.', 'Manager discretion and illiquid holdings.'],
-    ['Submit a small ERC-7540 deposit request if the vault is open.', 'Approval and request gas · funds pending settlement · 5 min', 'Find the pending request in the vault app and explorer.', 'Funds may be committed while the request waits.'],
-    ['After settlement, follow the app’s share claim flow if required.', 'Possible claim gas · original funds remain invested · 5 min plus settlement', 'Confirm claimable or received shares in the vault app.', 'Settlement NAV can differ from the preview.'],
-    ['Review the withdrawal epoch and compare available liquidity with the desired redemption.', 'No gas or extra funds · 10 min', 'Check the vault’s request and settlement information.', 'A vault can have a long redemption cycle.'],
-    ['Request a partial redemption and claim assets when the app marks them available.', 'Request and possible claim gas · requested shares pending · active time 10 min plus queue', 'Confirm both request and final wallet proceeds.', 'Redemption settlement price and timing can vary.']
-  ],
-  'steer-protocol': [
-    ['Pick a Steer liquidity vault only after checking its underlying DEX, pair and range policy.', 'No gas or funds · 10 min', 'Match the DEX pool and vault address in the official app.', 'Volatile pairs and narrow ranges can amplify loss.'],
-    ['Deposit a small balanced amount of the required assets if the strategy accepts it.', 'Approvals and deposit gas · test LP principal · 5 min', 'Verify share balance and the underlying pool in the position view.', 'Slippage and impermanent loss.'],
-    ['Review range placement and fee accrual after a price move.', 'No gas or extra funds · 10 min', 'Look at range information and reported fee activity in the vault.', 'An out-of-range position can stop earning fees.'],
-    ['Compare the position value with holding both assets using the same prices.', 'No gas or extra funds · 10 min', 'Record the pool quote and wallet-denominated value.', 'Gross fees can mask LP underperformance.'],
-    ['Remove a small amount after checking the token mix and minimum received.', 'Withdrawal gas · remaining LP stays deployed · 5 min', 'Check both token transfers in the explorer.', 'Exit mix can differ substantially from entry mix.']
-  ],
-  clearstar: [
-    ['Locate a Clearstar strategy via its official links and identify the host protocol.', 'No gas or funds · 10 min', 'Verify the named curator and contract on the host page.', 'A similarly named product may have a different curator.'],
-    ['If the linked vault is public, test a small deposit of its specified asset.', 'Approval and deposit gas · test principal · 5 min', 'Confirm the share mint on the host explorer.', 'Host contracts and strategy adapters can both fail.'],
-    ['Trace the largest allocation to its underlying market or adapter.', 'No gas or extra funds · 15 min', 'Compare the host allocation page with the market contract.', 'Interconnected adapters can concentrate exposure.'],
-    ['Check whether redemptions are synchronous and preview the amount available.', 'No gas or extra funds · 5 min', 'Use the host withdrawal view.', 'Available liquidity may be less than account value.'],
-    ['Try a small redemption using the host protocol’s documented route.', 'Withdrawal or claim gas · remaining balance deployed · 5 min plus any queue', 'Reconcile received assets with the vault share burn.', 'Queued redemption and share-price loss.']
-  ],
-  're7-labs': [
-    ['Find a public Re7 vault via the official site and read which product entity curates it.', 'No gas or funds · 10 min', 'Match Re7 and the contract on the host protocol.', 'Private or unrelated Re7 strategies can have different terms.'],
-    ['If eligible, deposit a test amount in a base asset you already hold.', 'Approval and deposit gas · test principal · 5 min', 'Verify the vault share balance and deposit event.', 'Underlying borrowing or strategy losses.'],
-    ['Inspect exposure limits and whether yield depends on token incentives.', 'No gas or extra funds · 10 min', 'Check the allocation view and incentive disclosures.', 'Incentive APR may vanish before exit.'],
-    ['Check the largest allocation’s utilization before planning a withdrawal.', 'No gas or extra funds · 5 min', 'Read utilization on the underlying market page.', 'A fully utilized market may delay proceeds.'],
-    ['Withdraw a small amount when the host preview shows usable liquidity.', 'Withdrawal gas · remaining shares deployed · 5 min', 'Review payout and post-withdraw shares in the host app.', 'Usable liquidity may change before inclusion.']
-  ],
-  'native-credit-pool': [
-    ['Open Native Credit Pool from Native’s official site and read the selected supply pool’s borrower model.', 'No gas or funds · 10 min', 'Match chain, loan asset and pool address in the app.', 'Market-maker credit and collateral risk.'],
-    ['Supply a small amount of the pool’s supported asset if deposits are open.', 'Approval and supply gas · test principal · 5 min', 'Check supplied balance and transaction receipt.', 'Supplied assets may be lent out and become illiquid.'],
-    ['Record utilization and compare supply APY with any separate incentive rates.', 'No gas or extra funds · 5 min', 'Check the supply dashboard and pool parameters.', 'Variable APR changes as borrowing demand changes.'],
-    ['Preview withdrawing part of your supply without adding borrowing exposure.', 'No gas or extra funds · 5 min', 'Read available liquidity and any cooldown in the withdrawal view.', 'Displayed account value may exceed the withdrawable amount.'],
-    ['Execute a partial withdrawal within available pool liquidity.', 'Withdraw gas · remaining supply stays deployed · 5 min plus any delay', 'Verify underlying asset proceeds and reduced supply balance.', 'Credit impairment can reduce redemptions.']
-  ],
-  'k3-capital': [
-    ['Identify a publicly accessible k3-curated lending vault from its official links.', 'No gas or funds · 10 min', 'Verify curator attribution and vault address with the host.', 'Institutional strategies may have access restrictions.'],
-    ['Supply a small amount once you have checked the vault’s deposit cap.', 'Approval and supply gas · test principal · 5 min', 'Verify vault shares and available capacity in the app.', 'Caps can fill and the supply may revert.'],
-    ['Read collateral concentration and loan-to-value limits in the top market.', 'No gas or extra funds · 10 min', 'Check the host lending market parameters.', 'High collateral correlation increases liquidation pressure.'],
-    ['Compare host net yield with the same asset in a simple supply market.', 'No gas or extra funds · 10 min', 'Capture both net rates at the same time.', 'Comparable rates may exclude rewards or fees.'],
-    ['Redeem part of the test supply after checking exit liquidity.', 'Redeem gas · unredeemed position stays deployed · 5 min', 'Reconcile the explorer asset transfer with vault shares burned.', 'Low liquidity or a paused market may block exit.']
-  ],
-  rockawayx: [
-    ['Choose a public RockawayX-curated product and check whether it is lending or a market-neutral strategy.', 'No gas or funds · 10 min', 'Confirm the classification and curator on the linked platform.', 'Market-neutral exposure can still lose money.'],
-    ['For a public lending vault, test a small same-chain deposit of the supported asset.', 'Approval and deposit gas · test principal · 5 min', 'Verify the host vault position and chain receipt.', 'Cross-chain products may impose different exit mechanics.'],
-    ['Inspect the largest underlying lending market and collateral exposure.', 'No gas or extra funds · 10 min', 'Read the allocation panel and market details.', 'An illiquid collateral asset can leave bad debt.'],
-    ['Check whether the advertised yield includes separate incentives or fees.', 'No gas or extra funds · 5 min', 'Compare the host quote and official fee disclosure.', 'Temporary rewards can dominate quoted APY.'],
-    ['Test a partial exit into the same asset deposited.', 'Redeem gas · unredeemed position stays deployed · 5 min plus any queue', 'Confirm the wallet transfer and host position update.', 'A withdrawal can be delayed by utilization.']
-  ],
-  hyperithm: [
-    ['Find a Hyperithm-attributed public vault via the host’s curator directory and check official attribution.', 'No gas or funds · 15 min', 'Match the address with the host and official materials.', 'Institutional services may lack a public deposit path.'],
-    ['If a public vault is open, test a small deposit after reading the mandate.', 'Approval and deposit gas · test principal · 5 min', 'Confirm the vault share transfer on the correct chain.', 'A strategy mandate may allow exposures you did not expect.'],
-    ['Check whether the product uses offchain venues, leverage or derivatives.', 'No gas or extra funds · 10 min', 'Read the strategy disclosures and any published allocation report.', 'Offchain counterparty and leverage risks.'],
-    ['Record redemption timing and any performance fee before committing further funds.', 'No gas or extra funds · 5 min', 'Read the host terms and withdrawal preview.', 'Quoted yield may be before fees.'],
-    ['Test the documented redemption flow for a small share amount.', 'Request or redemption gas · requested capital may wait · active time 10 min plus settlement', 'Verify the request and eventual proceeds using the host and explorer.', 'Redemption can be gated or delayed.']
-  ],
-  'sentora-curator': [
-    ['Identify a Sentora-curated public vault and the network it settles on.', 'No gas or funds · 10 min', 'Confirm the product’s curator and address on the host.', 'Different chains can use different assets and contracts.'],
-    ['Use the host’s deposit flow to test the documented base asset.', 'Approval and deposit gas · test principal · 5 min', 'Check host shares and the deposit event.', 'Contract, credit and strategy risk.'],
-    ['Inspect the vault risk disclosures for allocation constraints and manager permissions.', 'No gas or extra funds · 10 min', 'Check the vault docs and any visible role or cap settings.', 'Manager permissions can affect strategy and withdrawals.'],
-    ['Compare current utilization with the requested withdrawal size.', 'No gas or extra funds · 5 min', 'Check the host withdrawal view and liquid balance.', 'Utilization can rise between preview and execution.'],
-    ['Redeem a small share amount and reconcile gross versus received assets.', 'Redeem gas · remaining funds deployed · 5 min plus any queue', 'Inspect the redemption receipt and wallet balance.', 'Fees and NAV movement can reduce proceeds.']
-  ],
-  'ultrayield-curator': [
-    ['Select a public UltraYield vault and identify its strategy and underlying assets.', 'No gas or funds · 10 min', 'Match its curator and contract on the official app.', 'Similar yield labels can hide different risk exposures.'],
-    ['Make a small deposit only if the stated asset and exit path suit you.', 'Approval and deposit gas · test principal · 5 min', 'Verify position shares and the deposit receipt.', 'Strategy losses can outweigh yield.'],
-    ['Check the strategy breakdown for exposure to external lending or LP venues.', 'No gas or extra funds · 10 min', 'Use the vault detail page and linked underlying markets.', 'Adapter and external venue risk can compound.'],
-    ['Record management fees and the value of a share at a dated observation.', 'No gas or extra funds · 5 min', 'Compare fee terms with the vault conversion quote.', 'App APR may lag net realized returns.'],
-    ['Request or execute a partial withdrawal using its stated exit mechanism.', 'Withdrawal and possible claim gas · requested assets may remain pending · active time 10 min plus settlement', 'Check receipt, claim status and eventual payout.', 'Liquidity terms can delay exits.']
-  ],
-  'ipor-fusion': [
-    ['Verify IPOR token and incentive disclosures, then identify a public Fusion vault from the official app.', 'No gas or funds · 10 min', 'Check the product, token scope and vault address in official material.', 'Product-level snapshot classification can miss an ecosystem token.'],
-    ['Choose a vault with understandable exposures and test a small deposit.', 'Approval and deposit gas · test principal · 5 min', 'Find the Fusion share balance and deposit event.', 'Nested strategies can amplify contract exposure.'],
-    ['Identify the main lending or execution adapters and whether the vault uses leverage.', 'No gas or extra funds · 10 min', 'Review the vault strategy and linked adapter information.', 'Leveraged strategies add liquidation and unwind risk.'],
-    ['Inspect the quoted withdrawal liquidity and applicable fees.', 'No gas or extra funds · 5 min', 'Check the Fusion withdrawal preview and fee terms.', 'Liquidity may be tied up in the underlying adapters.'],
-    ['Test a small withdrawal from the same vault and reconcile NAV movement.', 'Withdrawal gas · unredeemed shares stay deployed · 5 min plus any delay', 'Verify underlying asset transfers and the remaining share balance.', 'A withdrawal may be affected by deleveraging costs.']
-  ],
-  syncswap: [
-    ['Check the official SyncSwap app for supported chains, pool contracts and current incentive rules.', 'No gas or funds · 10 min', 'Match the selected pool and token addresses in official docs.', 'Incentive eligibility and chain support can change.'],
-    ['Preview and execute one small swap with an acceptable minimum output.', 'Swap and possible approval gas · swap notional used · 5 min', 'Confirm the output token and swap event in the explorer.', 'Price impact, MEV and malicious token lookalikes.'],
-    ['Choose a pool and compare its fee tier and token composition with your intended exposure.', 'No gas or extra funds · 10 min', 'Check pool details and deposit preview.', 'Fees may not cover impermanent loss.'],
-    ['If comfortable with LP exposure, add small liquidity and verify receipt ownership.', 'Approvals and add-liquidity gas · test LP principal · 5 min', 'Check position balance in SyncSwap and the explorer.', 'Thin liquidity and volatile tokens increase exit risk.'],
-    ['Remove part of the liquidity after checking both minimum outputs.', 'Remove-liquidity gas · remaining LP stays deployed · 5 min', 'Confirm received tokens and decreased position balance.', 'Pool composition may shift while the position is open.']
-  ],
-  'tulipa-capital': [
-    ['Find a disclosed Tulipa-curated vault and check if it is accessible to retail wallets.', 'No gas or funds · 10 min', 'Match curator and eligibility terms on the host platform.', 'An institutional mandate can restrict access.'],
-    ['If eligible, test a small deposit into a strategy whose base asset you already hold.', 'Approval and deposit gas · test principal · 5 min', 'Confirm host shares and the deposit log.', 'Vaults may allocate into illiquid markets.'],
-    ['Review how the strategy manages liquidity and which markets supply most yield.', 'No gas or extra funds · 10 min', 'Check the vault allocation report and host risk disclosures.', 'Reported yield may depend on one concentrated market.'],
-    ['Compare the withdrawal window with your cash needs using the vault’s posted terms.', 'No gas or extra funds · 5 min', 'Check the current exit preview and any notice requirements.', 'Notice periods may prevent a fast exit.'],
-    ['Withdraw or request redemption for a fraction of shares under the posted terms.', 'Request or redeem gas · requested shares may be locked · active time 10 min plus settlement', 'Track the request and verify final proceeds in the wallet.', 'Settlement and liquidity risk.']
-  ],
-  'cian-yield-layer': [
-    ['Open the official CIAN Yield Layer vault and verify its network and deposit asset.', 'No gas or funds · 10 min', 'Compare the vault address to the official vault page and explorer.', 'A link for one chain may not work on another.'],
-    ['Preview a small deposit and confirm the minimum shares before entering.', 'Approval and deposit gas · test principal · 5 min', 'Check the minted shares and vault balance.', 'Yield sources can expose shares to multiple protocols.'],
-    ['Review the disclosed yield sources for lending, staking or leverage exposure.', 'No gas or extra funds · 10 min', 'Check the strategy screen and underlying product disclosures.', 'Depegs, funding costs and liquidation can reduce returns.'],
-    ['Read the withdrawal route and the asset it returns.', 'No gas or extra funds · 5 min', 'Check the vault withdrawal preview and any queue terms.', 'Withdrawal can return a different asset or require a wait.'],
-    ['Test a partial withdrawal or request and track it through any claim stage.', 'Withdrawal and possible claim gas · requested capital may wait · active time 10 min plus settlement', 'Reconcile the payout asset and burned shares on the explorer.', 'Delayed exits and strategy repricing.']
-  ],
-  'metric-v1': [
-    ['Open Metric’s official app and locate a V1 market with documented chain and token contracts.', 'No gas or funds · 10 min', 'Confirm the product version and token addresses in official material.', 'V1 and newer deployments may have different contracts or eligibility.'],
-    ['Preview a small trade and execute only if the quote identifies a V1 route and acceptable minimum output.', 'Approval and swap gas · swap notional used · 5 min', 'Verify the router and received asset in the explorer receipt.', 'Thin liquidity, price impact and route substitution.'],
-    ['Compare the quoted V1 route’s price impact at two small order sizes without signing.', 'No gas or extra funds · 5 min', 'Compare route previews for the same pair and direction.', 'A quote can expire before execution.'],
-    ['Record execution price, fees and venue from the completed swap.', 'No gas or extra funds · 5 min', 'Reconcile input and output transfers in the explorer.', 'Transfer fees can make actual execution worse than expected.'],
-    ['If the V1 docs expose public LP entry and exit, preview both before considering a small position.', 'No gas or funds for preview · 10 min', 'Match the LP and redemption contracts with the V1 documentation.', 'A market may have limited exits or no public LP flow.']
-  ]
+const unknown = '未公开/待核实'
+const read = (capital = '$0 additional') => `Gas $0 · Capital ${capital} · Time ${unknown} (read-only)`
+const tx = (capital: string, calls: string) =>
+  `Gas ${unknown} (${calls}; check wallet quote) · Capital ${capital} · Time ${unknown}`
+
+export const farmingTiers = {
+  P0: { label: '必做 · Essential', description: 'Identify the exact product and verify one entry or unsigned preview.' },
+  P1: { label: '加分 · Bonus', description: 'Check the exposures, activity or rewards specific to the position.' },
+  P2: { label: '进阶 · Advanced', description: 'Test exit mechanics or an optional advanced route within the same risk budget.' }
+} as const
+
+const plans: Record<string, { guide: string, steps: [Checklist, Checklist, Checklist, Checklist, Checklist] }> = {
+  gauntlet: {
+    guide: 'https://app.morpho.org/base/vault/0xeE8F4eC5672F09119b96Ab6fB59C27E1b7e44b61/gauntlet-usdc-prime',
+    steps: [
+      ['Open Gauntlet USDC Prime on Base in Morpho. Check the linked contract and vault version before selecting Deposit.', read(), 'Match the address and Gauntlet curator on the Morpho vault page.', 'Prime vaults on different chains or versions can allocate to different markets.'],
+      ['In Deposit, preview 10 USDC. Confirm only if Base, the spend approval and the share quote all match.', tx('10 USDC example', 'approval + deposit'), 'Check Your Position and the vault share mint in the Base explorer.', 'Underlying lending bad debt and contract failures can impair shares.'],
+      ['Open Exposure and inspect the top two markets by allocated USDC. Read the collateral and utilization of each.', read(), 'Match allocation rows to their individual Morpho market pages.', 'Several markets may ultimately rely on the same collateral or oracle.'],
+      ['Compare Prime’s available liquidity to the 10 USDC example position in Withdraw. Record the actual withdrawable amount.', read(), 'Use the Morpho withdrawal preview alongside the vault liquidity figure.', 'A vault can have enough assets on paper while loans remain outstanding.'],
+      ['If liquid, enter 5 USDC in Withdraw. Compare the share burn to the original share mint.', tx('up to 5 USDC withdrawn from the example position', 'withdrawal'), 'Match the USDC transfer and reduced share balance on Base.', 'Liquidity can change before inclusion and cause a revert.']
+    ]
+  },
+  'vfat.io': {
+    guide: 'https://vfat.io/docs/yield',
+    steps: [
+      ['In Yield, select Base and filter for WETH/USDC. Choose an active pool with a Sickle deposit preview and inspect its underlying DEX and range.', read(), 'Match the pool contract in the preview to that DEX’s pool details.', 'Two rows with the same token symbols can have different fees and ranges.'],
+      ['Open that row’s Deposit action. Preview 10 USDC as a single-token zap if offered and keep the automatic settings disabled for the first position.', tx('10 USDC example', 'approval + zap; first deposit may deploy Sickle'), 'Open Positions and verify the LP position under your Sickle address.', 'The zap can incur swap slippage and exposure to impermanent loss.'],
+      ['Open the Sickle position History. Compare pending rewards with the simulated output of Compound before signing.', read(), 'Match claimed and pending rewards to the position and underlying pool.', 'Quoted reward prices can be stale for illiquid tokens.'],
+      ['Use the position’s Compound action only if the preview shows net proceeds after route costs and gas. Compound the pending rewards into the same position.', tx('$0 additional principal', 'compound'), 'Check the increased liquidity and the conversion swaps in History.', 'Gas and price impact can exceed the reward value.'],
+      ['Use the position’s Exit preview for 100% of the example position. Confirm the output asset and only submit if it matches the intended exit.', tx('original LP stays deployed until exit', 'exit'), 'Check the Sickle history and final output token transfer to your wallet.', 'A single-asset exit adds conversion and slippage risk.']
+    ]
+  },
+  veda: {
+    guide: 'https://help.ether.fi/en/articles/517109-how-liquid-works',
+    steps: [
+      ['Open ether.fi Liquid → ETH Yield, the Veda-powered product. Read the accepted-assets selector and verify the Ethereum vault.', read(), 'Match LiquidETH in ether.fi’s product docs and in the asset preview.', 'Ether.fi Stake and Liquid ETH Yield have distinct shares and redemption paths.'],
+      ['In ETH Yield, open Deposit and preview $10 worth of ETH if offered. Compare input to quoted LiquidETH shares before submitting.', tx('$10 of ETH example', 'deposit'), 'Check LiquidETH in the ether.fi position view and its mint on the Ethereum explorer.', 'ETH price and the strategy’s share price can both move.'],
+      ['Identify which Liquid ETH Yield strategy allocations carry staking or restaking exposure. Record the displayed share conversion at entry.', read(), 'Use the ETH Yield strategy view and the share conversion shown in ether.fi.', 'Slashing or an underlying LST discount can affect the vault.'],
+      ['Open ETH Yield’s Withdraw flow and preview 25% of the shares. Record the payout asset and applicable queue terms.', read(), 'Check the ether.fi withdrawal preview and Liquid withdrawal help page.', 'Share amounts and payout amounts use different units and exchange rates.'],
+      ['If the preview accepts the amount, submit the 25% withdrawal and follow its status to payout.', tx('25% of example shares pending', 'request; possible claim'), 'Check its ether.fi withdrawal status and verify the payout asset on the explorer.', 'Redemption can take longer when the vault has to free underlying liquidity.']
+    ]
+  },
+  'steakhouse-financial': {
+    guide: 'https://app.morpho.org/curator/steakhouse-financial',
+    steps: [
+      ['From Steakhouse’s Morpho curator page, select Steakhouse High Yield USDC Edition. Read the collateral list before using Deposit.', read(), 'Match the full vault name, network and address in Steakhouse’s curator listing.', 'Prime and High Yield editions have different mandates.'],
+      ['In Deposit, enter 10 USDC on the vault’s displayed network. Proceed only if the preview accepts the amount and shows the expected shares.', tx('10 USDC example', 'approval + deposit'), 'Check the Morpho position’s share balance and the matching mint event.', 'Borrower bad debt can pass through to vault depositors.'],
+      ['Open the largest collateral market in Exposure. Record its oracle and liquidation loan-to-value alongside vault exposure.', read(), 'Cross-check the market parameters on its Morpho page.', 'A common oracle or collateral issuer can concentrate liquidation risk.'],
+      ['Compare the share conversion with the displayed Net APY and note any rewards included in the headline rate.', read(), 'Use the vault APY breakdown and compare dated share conversion values.', 'Temporary incentives can inflate annualized returns.'],
+      ['Preview withdrawing 5 USDC from High Yield, then compare its liquid USDC with the amount deployed in its largest market before submitting.', tx('5 USDC example withdrawal', 'withdrawal'), 'Check the share burn and USDC received in the transaction receipt.', 'Heavy utilization in the largest market can limit exit size.']
+    ]
+  },
+  upshift: {
+    guide: 'https://app.upshift.finance/vaults/ethereum/upshift-usdc',
+    steps: [
+      ['Open the Ethereum Upshift USDC vault. Read the August OTC borrower strategy and verify the deposit and redemption assets.', read(), 'Match the Upshift USDC vault page and its listed receipt token.', 'Overcollateralized OTC loans still carry collateral and borrower risk.'],
+      ['Select Deposit for USDC and preview 10 USDC, checking the receipt-token quote and availability before signing.', tx('10 USDC example', 'approval + deposit'), 'Check the vault position and upUSDC issuance on the Ethereum explorer.', 'Pauses or limits can change between preview and execution.'],
+      ['Check whether the vault quote includes any separate reward and compare it with the base lending return disclosed for the August allocation.', read(), 'Reconcile the vault’s strategy disclosure with the rewards and fee panel when shown.', 'Headline yield can change as loans roll off.'],
+      ['Open Withdraw and enter 5 USDC worth of shares without submitting. Check the expected payout currency and whether the app shows a queue.', read(), 'Check the Upshift redemption quote and terms for the selected vault.', 'Processing and payout timing depend on the vault’s liquidity.'],
+      ['Submit the 5-USDC-equivalent request if supported. Check pending and claimable balances, then use Claim if the app requires it.', tx('requested shares pending payout', 'request + possible claim'), 'Match the Upshift status to the final USDC wallet transfer.', 'A queued request ties up capital and may settle later than expected.']
+    ]
+  },
+  lagoon: {
+    guide: 'https://docs.lagoon.finance/vault/deposit-and-withdraw-flows',
+    steps: [
+      ['In the Lagoon vault directory, filter for Base and USDC. Choose a public vault that displays its curator and settlement policy.', read(), 'Match the wrapped vault’s address, underlying asset and curator on the Lagoon page.', 'Each curator can apply different access, pricing and liquidity policies.'],
+      ['Use the vault’s Deposit request flow with 10 USDC if accepted. Record the request hash and controller wallet.', tx('10 USDC example in pending deposit', 'approval + requestDeposit'), 'Check Pending in the app or pendingDepositRequest for your controller on the explorer.', 'The request may remain pending until the curator settles it.'],
+      ['Wait for the request to become claimable. Use Claim for the resulting shares if prompted.', tx('existing 10 USDC example remains deployed', 'share claim if required'), 'Confirm claimableDepositRequest clears and shares arrive in the controller wallet.', 'Share issuance uses the settlement NAV, which may differ from the preview.'],
+      ['Compare requested USDC to shares received using the settlement conversion. Check the next redeem settlement terms.', read(), 'Read the Lagoon request/claim history and share conversion at settlement.', 'An old NAV can overstate the amount available at the next epoch.'],
+      ['Use Withdraw to request redemption of 25% of shares. Claim the settled assets when the app shows them as available.', tx('25% of example shares awaiting settlement', 'requestRedeem + claim'), 'Check pendingRedeemRequest, claimable status and finally the USDC transfer.', 'Settlement timing and NAV can both change before funds arrive.']
+    ]
+  },
+  'steer-protocol': {
+    guide: 'https://docs.steer.finance/flagship-apps/smart-pools/how-to-invest/',
+    steps: [
+      ['In Smart Pools, enable Verified Vaults. On Base, look up WETH/USDC and choose a pool only if its DEX and active range are visible.', read(), 'Match the underlying AMM pool address and strategy page.', 'Verified vault status does not guarantee that a range will stay active.'],
+      ['Open Deposit on that Smart Pool. Enter $10 total split using the displayed deposit ratio, then check the minimum shares.', tx('$10 total example in two pool tokens', 'token approvals + deposit'), 'Check Steer’s position and LP token mint.', 'A ratio change can leave unused tokens or cause the deposit to revert.'],
+      ['In the pool detail, note the active price bands and compare them against the current tick after a price move.', read(), 'Cross-check range and price on the underlying DEX pool.', 'Liquidity outside its range can stop earning fees.'],
+      ['Open Steer Points if available and compare the connected address with the LP holder. Check the rules for the exact pool.', read(), 'Read the Steer Points view; pool eligibility or credit that is absent is 未公开/待核实.', 'Points can change, expire or carry no airdrop entitlement.'],
+      ['Use Withdraw for 25% of the LP shares and check both minimum token outputs before confirming.', tx('25% of LP shares removed', 'withdrawal'), 'Reconcile both token transfers and remaining shares in the explorer.', 'The exit token mix can differ substantially from the original split.']
+    ]
+  },
+  clearstar: {
+    guide: 'https://app.morpho.org/curator/clearstar',
+    steps: [
+      ['Find Clearstar cbAssets Vault in Morpho on Base. Check the loan asset field before connecting.', read(), 'Compare the curator listing’s vault address and USDC denomination.', 'Collateral names in the vault title can be mistaken for the deposit asset.'],
+      ['Open Deposit and preview 10 USDC in cbAssets Vault. Approve only the quoted amount if the cap has room.', tx('10 USDC example', 'approval + deposit'), 'Check Morpho Your Position and the Base mint event.', 'A capped or paused vault may revert.'],
+      ['In Exposure, group cbAsset collateral by issuer rather than by market. Open the top nonzero market to inspect its oracle and cap.', read(), 'Use the vault’s exposure rows and each Morpho linked market page.', 'Several collateral tokens may share issuer or redemption risk.'],
+      ['Compare the vault’s liquid USDC to liquidity of its top cbAsset market and preview a full exit without signing.', read(), 'Use available liquidity and the Withdraw preview on Morpho.', 'Collateral liquidity during a depeg can deteriorate faster than the vault dashboard updates.'],
+      ['If still liquid, withdraw the example position with Max. Confirm that USDC comes directly from the vault rather than a swap.', tx('full example position released on success', 'withdrawal'), 'Verify USDC transfer and remaining shares on Base.', 'Position values and liquidity can change while the transaction is pending.']
+    ]
+  },
+  're7-labs': {
+    guide: 'https://app.morpho.org/opmainnet/vault/0x3d63934715b6D4c4DFbBC1a00Fe2A2145079DD76/re7-weth',
+    steps: [
+      ['Open Re7 WETH on OP Mainnet. In Morpho, confirm that the loan asset is WETH and read the LST/LRT collateral list.', read(), 'Match the Re7 Labs curator, WETH address and vault version.', 'Native ETH and WETH use distinct balances and approval flows.'],
+      ['Under Deposit, preview $10 worth of WETH already on OP Mainnet. Confirm if the app accepts that amount.', tx('$10 WETH example', 'approval + deposit'), 'Match WETH spent to the share mint on the Optimism explorer.', 'Re7 lending exposure adds vault and credit risk to ETH volatility.'],
+      ['Open the WETH markets with LST or LRT collateral and record which have a nonzero allocation and their LLTV.', read(), 'Use Morpho Exposure and each linked market’s collateral parameters.', 'A restaking collateral discount can create liquidation losses for WETH lenders.'],
+      ['Compare the net WETH lending yield excluding separable rewards with the vault’s stated staking benchmark.', read(), 'Check the Net APY breakdown and the benchmark described in the Re7 vault overview.', 'Incentive APY and staking APR may use different conventions.'],
+      ['Preview redeeming half the position and withdraw only if WETH liquidity covers the amount.', tx('half of the example WETH position', 'withdrawal'), 'Check the WETH transfer, then verify remaining Morpho shares.', 'An exit returns WETH according to the quote and can be constrained by borrower utilization.']
+    ]
+  },
+  'native-credit-pool': {
+    guide: 'https://docs.native.org/native-dev/user-guide/add-liquidity',
+    steps: [
+      ['Open Native V1 Credit Pool. Under Base Tokens look for a USDC supply row on your current supported network. Stop at review if unavailable.', read(), 'Match the USDC contract and Credit Pool network in the Native app.', 'Base Tokens is an asset classification, and bridged USDC variants can differ.'],
+      ['Choose Supply on that USDC row and preview 10 USDC in the single-sided pool. Check which spender is approved.', tx('10 USDC example', 'approval + supply'), 'Verify Your supplied in Credit Pool and the supply transaction on that chain.', 'The deposit funds market-maker credit and carries utilization and contract risk.'],
+      ['Compare Total borrowed with Total supplied for the same USDC row. Open the borrow interface only to see whether the wallet has borrowing access.', read(), 'Check Native’s Credit Pool balances and borrower eligibility; unavailable retail eligibility is 未公开/待核实.', 'Borrowing access can be restricted to eligible market makers.'],
+      ['For an eligible account, preview a 5 USDC borrow and compare interest and collateral terms before considering any borrow-and-resupply loop. Leave the preview unsigned.', read(), 'Use the borrow quote, then check Your borrowed remains unchanged.', 'Looping compounds interest, collateral and liquidation exposure.'],
+      ['Return to Supply and preview Withdraw for 5 USDC. Submit only if the app displays enough available liquidity.', tx('5 USDC example withdrawal', 'withdrawal'), 'Match the lower Your supplied balance to the USDC wallet transfer.', 'Market-maker borrowing can absorb withdrawal liquidity.']
+    ]
+  },
+  'k3-capital': {
+    guide: 'https://app.morpho.org/curator/k3-capital',
+    steps: [
+      ['Choose K3 cbMaxxxing USDC in Morpho’s K3 curator directory. Check the Base network and identify the cbAsset markets.', read(), 'Match the curator, network and displayed loan asset in the directory.', 'The strategy can concentrate in collateral from the same issuer.'],
+      ['Preview 10 USDC in Deposit. Read the remaining vault capacity before signing the example supply.', tx('10 USDC example', 'approval + deposit'), 'Verify the K3 vault shares under Your Position on Base.', 'A cap or a vault pause can cause the supply to revert.'],
+      ['Inspect the top two cbAsset markets in Exposure. Compare absolute and relative caps where the vault publishes them.', read(), 'Use the Morpho market and curator configuration views.', 'Several separate caps can still permit large aggregate exposure to cbAssets.'],
+      ['Calculate how much of the vault is immediately liquid from the displayed liquidity and total deposits. Preview Max in Withdraw without signing.', read(), 'Reconcile your available balance against the vault’s Morpho liquidity.', 'A large reported TVL does not imply unlimited withdrawal capacity.'],
+      ['Withdraw 5 USDC if the liquidity check passes and compare the realized asset amount with the preview.', tx('5 USDC example withdrawal', 'withdrawal'), 'Use Base explorer to reconcile the USDC transfer and the exact shares burned.', 'Rounding and rate updates can change the shares used for a fixed-asset withdrawal.']
+    ]
+  },
+  rockawayx: {
+    guide: 'https://app.morpho.org/curator/rockawayx',
+    steps: [
+      ['In RockawayX’s Morpho list, open RockawayX USPC ecosystem vault on Ethereum and confirm the deposit field shows USDC.', read(), 'Match the USPC ecosystem vault name and USDC loan asset in Morpho.', 'USPC ecosystem collateral exposure differs from simply holding USDC.'],
+      ['Use Deposit to preview 10 USDC if open. Review the USPC exposure before approving the example deposit.', tx('10 USDC example', 'approval + deposit'), 'Check the position and USDC transfer paired with the share mint.', 'An ecosystem collateral shock can spill into the vault.'],
+      ['Open the largest USPC-related allocation and read the market’s collateral redemption terms and oracle if linked.', read(), 'Compare the allocation and market page against the issuer’s linked terms; absent terms are 未公开/待核实.', 'Limited underlying redemption can leave bad debt after liquidation.'],
+      ['Compare available liquidity of the USPC ecosystem vault against RockawayX USDC Yield. Record both with their respective mandates.', read(), 'Compare the two Morpho pages on the same date, checking chain and asset.', 'A shared curator does not imply shared liquidity.'],
+      ['Preview a 50% share redemption from the USPC ecosystem position. Submit only if the quote returns USDC at acceptable terms.', tx('half the example shares redeemed', 'withdrawal'), 'Check the USDC payout and share burn on the Ethereum explorer.', 'Exiting during collateral stress can be limited by pool utilization.']
+    ]
+  },
+  hyperithm: {
+    guide: 'https://app.morpho.org/curator/hyperithm',
+    steps: [
+      ['From Hyperithm’s Morpho directory, select Monad and Hyperithm USDC Apex. Open Exposure to locate any aHYPER-backed USDC market.', read(), 'Match the Monad vault and check the linked market’s oracle, collateral and allocation.', 'The same Apex name can appear on several networks with different allocations.'],
+      ['In Deposit, preview 10 USDC on Monad only if the vault accepts the wallet’s USDC contract.', tx('10 USDC example', 'approval + deposit'), 'Check the Monad share mint and Morpho position.', 'Collateral volatility and low market depth can impair liquidation proceeds.'],
+      ['Inspect the aHYPER market’s utilization and liquidation threshold when a nonzero allocation is shown. Record it alongside the vault’s exposure.', read(), 'Match the linked market to the vault’s actual allocation rather than total market supply.', 'A high utilization rate can block immediate withdrawals or drive rates up.'],
+      ['Open the APY breakdown and separate borrowing yield from rewards. Compare with the previous share conversion if available.', read(), 'Use Morpho vault metrics; unavailable historical conversion is 未公开/待核实.', 'A temporary reward can dominate the displayed return.'],
+      ['Preview a 5 USDC withdrawal and submit only if quoted liquidity covers it without relying on a market other than the selected Apex vault.', tx('5 USDC example withdrawal', 'withdrawal'), 'Reconcile the USDC receipt and remaining shares on Monad.', 'Liquidity in another Apex deployment cannot fund this withdrawal.']
+    ]
+  },
+  'sentora-curator': {
+    guide: 'https://app.morpho.org/curator/sentora',
+    steps: [
+      ['In Sentora’s Morpho listing choose Ethereum’s Sentora x Spark RLUSD. Check the deposit asset and available capacity.', read(), 'Match the curator attribution and RLUSD token address on the vault page.', 'RLUSD introduces separate issuer, freeze and depeg risk.'],
+      ['Open Deposit and preview 10 RLUSD only if capacity remains. Keep the preview unsigned if the vault is full.', tx('10 RLUSD example if open', 'approval + deposit'), 'For a completed supply, verify the RLUSD spend and shares in Your Position.', 'A full cap can prevent entry between preview and submission.'],
+      ['In Exposure, distinguish idle RLUSD from Spark or other allocated markets, then inspect the largest collateral position.', read(), 'Read the Morpho vault exposure and the underlying market or adapter page.', 'Available vault liquidity depends on adapter and market liquidity.'],
+      ['Open Withdraw and compare quoted RLUSD to the balance deployable now. Check whether any displayed incentives use a different asset.', read(), 'Check Morpho liquidity and labeled reward tokens; absent rewards are 未公开/待核实.', 'Reward balances may be illiquid and have separate claim conditions.'],
+      ['Try a 5 RLUSD partial withdrawal if liquid and check the returned token contract.', tx('5 RLUSD example withdrawal', 'withdrawal'), 'Verify the wallet’s RLUSD balance and vault share burn on Ethereum.', 'Receiving RLUSD leaves exposure to the issuer and secondary-market liquidity.']
+    ]
+  },
+  'ultrayield-curator': {
+    guide: 'https://ultrayield.app/vaults/ultrayield-usd',
+    steps: [
+      ['Open UltraYield USD. Read the NAV reserve policy and confirm USDC in the deposit selector before connecting.', read(), 'Use the vault’s asset list and written operating-expense disclosure.', 'Some strategy gains may be held in a reserve before appearing in share NAV.'],
+      ['Select Deposit with USDC and preview 10 USDC. Keep it unsigned if the app quotes a higher minimum or gates access.', tx('10 USDC example if accepted', 'approval + deposit'), 'Verify the app position and share mint on its displayed network.', 'Vault fees and underlying positions can reduce net returns.'],
+      ['Record the share conversion and compare later with the net APY. Check the reserve disclosure before interpreting a flat conversion as no yield.', read(), 'Compare dated app conversion quotes and the UltraYield USD NAV policy.', 'The reserve and operating expenses can delay or absorb reported gains.'],
+      ['Open the withdrawal screen and check if 25% of the shares is withdrawable now or requires a later claim.', read(), 'Read the withdrawal panel and the posted terms for UltraYield USD specifically.', 'Different UltraYield vaults can have different exit mechanics.'],
+      ['If eligible, submit the 25% withdrawal and claim only when the product marks it ready.', tx('25% of example shares pending if queued', 'withdrawal + possible claim'), 'Verify final USDC credited versus shares debited.', 'Redemption NAV can decline before settlement.']
+    ]
+  },
+  'ipor-fusion': {
+    guide: 'https://ipor.io/',
+    steps: [
+      ['Open Fusion and select Ethereum’s IPOR USDC Lending Optimizer if listed. Confirm the vault’s USDC asset and strategy before connecting.', read(), 'Match the published Fusion vault and chain in the IPOR app.', 'Fusion strategies are distinct from the ecosystem’s IPOR token.'],
+      ['In Deposit, preview 10 USDC and check the resulting Plasma Vault shares. Approve only the amount entered.', tx('10 USDC example', 'approval + deposit'), 'Check share balance and the Plasma Vault deposit receipt.', 'A share depends on multiple underlying vault and lending contracts.'],
+      ['Open strategy allocations and trace the largest lending allocation to its Fuse and execution venue.', read(), 'Match the app allocation to the strategy’s disclosed Fuse and onchain market.', 'A malfunctioning Fuse or underlying market can affect both NAV and exits.'],
+      ['Inspect the strategy for outstanding debt or repeated collateral cycles. Compare its borrow cost and net yield without opening your own borrow.', read(), 'Use the position breakdown; unpublished debt or strategy exposure is 未公开/待核实.', 'If used, looping adds financing, unwind and liquidation risk.'],
+      ['Enter 5 USDC in Withdraw, check which liquidity source covers the quote and submit only if the amount is available.', tx('5 USDC example withdrawal', 'withdrawal'), 'Check USDC received and share changes in the Fusion position and explorer.', 'Adapter liquidity and deleveraging costs can affect the exit.']
+    ]
+  },
+  syncswap: {
+    guide: 'https://syncswap.xyz/',
+    steps: [
+      ['In SyncSwap select zkSync Era. Open Swap and check the ETH → USDC route and token contract before signing.', read(), 'Compare the quote route and output token to the same network’s Pool and explorer listings.', 'Bridged and native USDC may appear under similar symbols.'],
+      ['In Swap, preview $10 of ETH to USDC and retain separate ETH for gas. Submit if the route and minimum received are acceptable.', tx('$10 ETH swap example', 'swap'), 'Verify the SyncSwap router receipt and received USDC on zkSync Era.', 'Price impact, slippage and router exposure can reduce the net output.'],
+      ['In Pool, choose the zkSync Era ETH/USDC Classic pool if active. Preview Add Liquidity with $10 total at the ratio quoted by the app.', tx('$10 total LP example', 'approval + add liquidity if submitted'), 'Check Portfolio or the pool LP mint on the explorer if submitted.', 'Two-sided liquidity adds impermanent loss and pool contract risk.'],
+      ['Compare Portfolio liquidity and recent pool fees with simply holding the same token amounts. Check any campaign rules for this exact pool.', read(), 'Use Portfolio and official campaign details; absent eligibility is 未公开/待核实.', 'Fees can fail to offset divergence losses, and points confer no guaranteed airdrop.'],
+      ['If testing another supported network, use Bridge to preview $10 of ETH from zkSync Era to Linea. Submit only if both the bridge quote and destination ETH/USDC pool are available.', tx('$10 ETH example in transit until delivered', 'source gas + bridge fee; possible destination gas'), 'Track the bridge transfer and destination receipt before opening Linea Pool.', 'Bridge finality, fees and destination token variants can make cross-chain LP impractical.']
+    ]
+  },
+  'tulipa-capital': {
+    guide: 'https://app.lagoon.finance/vault/1/0xce0b790ae0d8cf91e01f3fb69025e14569b574f3',
+    steps: [
+      ['Open Tulipa USDC on Lagoon Ethereum. Read the mandate for tokenized real-world assets, private deals and structured yield.', read(), 'Match the Tulipa curator, USDC and contract shown on the Lagoon vault page.', 'Private assets and RWA issuers can restrict transfers or redemptions.'],
+      ['If the vault permits your wallet, preview a 10 USDC Deposit request. Confirm the pending status mechanics before signing.', tx('10 USDC example queued if accepted', 'approval + deposit request'), 'Match the pending request to your wallet in Lagoon, then check share credit at settlement.', 'Eligibility limits and forward NAV pricing can affect the entry.'],
+      ['In the vault disclosures, trace one named RWA or private credit allocation to its issuer, redemption terms and valuation date.', read(), 'Use the Lagoon vault disclosures; granular holdings or issuer confirmation not shown are 未公开/待核实.', 'Lagged marks can obscure credit losses or the size of liquid reserves.'],
+      ['Check the intended payout date against the vault’s terms and the last settlement history. Keep a 25% redemption preview unsigned.', read(), 'Compare Lagoon request history, NAV and the stated settlement policy.', 'Historical settlement time can differ from future realizations of private assets.'],
+      ['Request redemption of 25% of settled shares only if the expected wait is acceptable, then claim the settled USDC.', tx('25% of settled shares pending until claim', 'request + claim'), 'Match request, settlement and final USDC transfer in Lagoon and the explorer.', 'Underlying RWA liquidity and offchain counterparties can delay redemption.']
+    ]
+  },
+  'cian-yield-layer': {
+    guide: 'https://docs.cian.app/yieldlayer/for-builders-developer-documentation/yield-layer-contracts',
+    steps: [
+      ['Open the Ethereum Yield Layer vault from the dossier. Match its address to CIAN’s deployment list and inspect the asset selector.', read(), 'Confirm Ethereum and the full vault address against the CIAN docs.', 'Yield Layer deployments can accept different tokens across networks.'],
+      ['In Deposit, choose an accepted asset you already hold and preview $10 worth. Confirm only if minimum shares and input contract are shown.', tx('$10 accepted-asset example', 'approval if required + deposit'), 'Check the CIAN share balance and the mint from the listed vault contract.', 'Routing or strategy debt can affect the value of vault shares.'],
+      ['Inspect the vault strategy for staking-token exposure and leveraged lending. Compare the payout asset with the original deposit token.', read(), 'Use the strategy and position pages; unpublished leverage is 未公开/待核实.', 'A staking-token depeg can combine with liquidation or financing risk.'],
+      ['Check whether the connected position has a Points view and whether this deployment is listed in its rules.', read(), 'Use CIAN’s published points information; absent wallet credit or eligibility is 未公开/待核实.', 'Points can change and do not guarantee a token allocation.'],
+      ['Preview withdrawing 25% of shares, confirm the payout token and finish any request or claim shown in the vault app.', tx('25% of example shares pending if queued', 'withdrawal + possible claim'), 'Reconcile the share burn and final token transfer on Ethereum.', 'A leveraged strategy may have to unwind before releasing assets.']
+    ]
+  },
+  'metric-v1': {
+    guide: 'https://www.metric.xyz/',
+    steps: [
+      ['Open Metric from the dossier and inspect the Base market list. Use a verified USDC/USDT V1 route only if the app identifies both tokens and the deployment.', read(), 'Match the router and token addresses in the UI and official deployment material; missing V1 attribution is 未公开/待核实.', 'A quote may route to another version or use a different stablecoin contract.'],
+      ['In Swap, preview 10 USDC → USDT on that V1 route. Only submit when the venue and minimum received can both be verified.', tx('10 USDC example swap', 'approval + swap if verified'), 'On Base explorer, check the swap recipient, actual USDT amount and V1 router.', 'Thin liquidity, stablecoin depeg or extensions can worsen execution.'],
+      ['Preview 5 and 10 USDC through the same V1 pool without signing. Compare the effective output per USDC and pool fees.', read(), 'Compare the two quotes at the same time and confirm the pool address stays constant.', 'Changes in external pricing or route selection can make the quotes incomparable.'],
+      ['If Metric exposes V1 liquidity controls for that pool, preview Add Liquidity with $10 total at the quoted ratio. Check that an exit quote is also offered.', read(), 'Use the pool details and V1 LP receipt preview; absent public controls are 未公开/待核实.', 'Market-specific extensions or low reserves can limit exits.'],
+      ['If trying another supported chain, preview the official bridge with $10 of the accepted input and verify the destination V1 pool first. Keep the bridge unsigned if V1 attribution is unresolved.', tx('$10 in transit only if submitted', 'source gas + bridge fee if submitted'), 'Match the destination token and V1 pool, then verify both bridge receipts if submitted.', 'A bridged token can arrive where the intended V1 liquidity is absent.']
+    ]
+  }
 }
 
-export function farmingSteps(slug: string) {
+const stepTiers = ['P0', 'P0', 'P1', 'P1', 'P2'] as const
+
+export function farmingPlan(slug: string) {
   const plan = plans[slug]
-  return plan?.map(([action, cost, verification, risk], index) => ({
-    tier: index < 2 ? 'P0' : index < 4 ? 'P1' : 'P2',
-    action, cost, verification, risk
-  })) ?? null
+  if (!plan) return null
+  return {
+    guide: plan.guide,
+    steps: plan.steps.map(([action, cost, verification, risk], index) => ({
+      tier: stepTiers[index], action, cost, verification, risk
+    }))
+  }
 }

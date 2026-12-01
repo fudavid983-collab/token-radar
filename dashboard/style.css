@@ -133,16 +133,25 @@ td.numeric { font-size: 13px; }
 #timeline-source { padding-top: 10px; }
 .negative { color: #ffa7ad; }
 .farming-panel { margin-top: 16px; }
-#airdrop-scenario { color: var(--gold); }
-#farming-tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 0 20px 20px; }
-.farming-tier { background: #121c28; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
-.farming-tier h3 { font: 650 14px var(--mono); color: var(--green); margin: 0 0 9px; }
+.farming-panel .panel-heading { padding: 22px 22px 18px; }
+.farming-panel .panel-heading h2 { font-size: clamp(22px, 3vw, 36px); }
+.airdrop-label { margin: 18px 0 3px; color: var(--muted); font: 600 13px var(--mono); }
+#airdrop-scenario { color: var(--gold); font: 650 clamp(15px, 2vw, 24px)/1.45 var(--mono); }
+#farming-guide { margin-top: 9px; }
+#farming-guide a { color: var(--green); }
+#farming-tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 0 22px 22px; }
+.farming-tier { background: #121c28; border: 1px solid var(--line); border-top: 2px solid #197363; border-radius: 10px; padding: 16px; }
+.farming-tier h3 { font: 650 15px var(--mono); color: var(--green); margin: 0 0 6px; }
+.tier-description { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
 .farming-tier ol { padding-left: 19px; }
-.farming-tier li + li { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
-.farming-tier h4 { font: 650 13px/1.45 system-ui, sans-serif; margin: 0 0 8px; }
-.farming-tier dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 8px; font-size: 12px; }
-.farming-tier dt { color: var(--text); font-weight: 600; }
+.farming-tier li::marker { color: var(--green); font: 600 12px var(--mono); }
+.farming-tier li + li { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.farming-tier dl { display: grid; grid-template-columns: auto 1fr; gap: 7px 10px; font-size: 13px; line-height: 1.45; }
+.farming-tier dt { color: var(--text); font-weight: 650; }
 .farming-tier dd { color: var(--muted); }
+.farming-tier dd:first-of-type { color: var(--text); }
+.unmatched-protocols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 18px; padding: 0 20px 18px 40px; color: var(--muted); font-size: 13px; }
+.unmatched-protocols strong { color: var(--text); }
 
 @media (max-width: 1400px) {
   .detail-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }

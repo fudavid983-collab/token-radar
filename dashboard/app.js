@@ -4,43 +4,108 @@ if (snapshot) {
     style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 2
   })
   const integer = new Intl.NumberFormat('en-US')
-  const { top50 } = snapshot
-  const byTvl = top50.map(row => row.tvl).sort((a, b) => a - b)
-  const midpoint = Math.floor(byTvl.length / 2)
-  const median = byTvl.length % 2 ? byTvl[midpoint] : (byTvl[midpoint - 1] + byTvl[midpoint]) / 2
-  const setText = (id, value) => { document.getElementById(id).textContent = value }
+  const percent = new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 1 })
+  const { entries } = snapshot
+  const scoreLeaders = entries.slice(0, 10)
+  const tvlLeaders = [...entries].sort((a, b) => b.tvl - a.tvl || a.rank - b.rank).slice(0, 10)
+  const sum = (rows, key) => rows.reduce((total, row) => total + row[key], 0)
+  const totalTvl = sum(entries, 'tvl')
+  const share = totalTvl ? sum(tvlLeaders, 'tvl') / totalTvl : 0
+  const fdvRange = (low, high) => `${money.format(low)} – ${money.format(high)}`
+  const byId = id => document.getElementById(id)
+  const setText = (id, value) => { byId(id).textContent = value }
 
-  setText('trust', `DefiLlama snapshot · ${new Date(snapshot.fetchedAt).toISOString()} · No token signal in snapshot · Offline data`)
-  setText('scanned', integer.format(snapshot.snapshotCount))
-  setText('ranked', integer.format(snapshot.rankedCount))
-  setText('board', integer.format(snapshot.boardCount))
-  setText('median', byTvl.length ? money.format(median) : '—')
+  const time = new Date(snapshot.fetchedAt)
+  byId('snapshot').dateTime = time.toISOString()
+  setText('snapshot', `${time.toISOString().slice(0, 16).replace('T', ' ')} UTC`)
+  setText('scanned', `${integer.format(snapshot.snapshotCount)} protocols scanned`)
+  setText('board', integer.format(entries.length))
+  setText('tvl', money.format(totalTvl))
+  setText('fdv', fdvRange(sum(entries, 'fdvLow'), sum(entries, 'fdvHigh')))
+  setText('share', percent.format(share))
+  setText('donut-count', integer.format(entries.length))
+  setText('story', `The top 10 protocols by TVL account for ${percent.format(share)} of the ${money.format(totalTvl)} tracked on the board.`)
+
+  for (const row of tvlLeaders) {
+    const item = document.createElement('li')
+    const name = document.createElement('span')
+    const track = document.createElement('span')
+    const fill = document.createElement('span')
+    const amount = document.createElement('span')
+    name.textContent = row.name
+    name.title = row.name
+    track.className = 'track'
+    track.setAttribute('aria-hidden', 'true')
+    fill.style.width = percent.format(row.tvl / tvlLeaders[0].tvl)
+    track.append(fill)
+    amount.className = 'numeric'
+    amount.textContent = money.format(row.tvl)
+    item.append(name, track, amount)
+    byId('bars').append(item)
+  }
+
+  const counts = new Map()
+  for (const { category } of entries) counts.set(category, (counts.get(category) ?? 0) + 1)
+  const sectors = [...counts].sort(([a, countA], [b, countB]) => countB - countA || a.localeCompare(b, 'en'))
+  const leadingSectors = sectors.slice(0, 6)
+  const otherCount = sectors.slice(6).reduce((total, [, count]) => total + count, 0)
+  if (otherCount) leadingSectors.push(['Other sectors', otherCount])
+  const colors = ['#00D1A9', '#FFB800', '#5B91FF', '#AF8FFF', '#4CD4EA', '#EB82A3', '#66758B']
+  let offset = 0
+  const stops = leadingSectors.map(([category, count], index) => {
+    const color = colors[index]
+    const start = offset
+    offset += count
+    const item = document.createElement('li')
+    const swatch = document.createElement('i')
+    const label = document.createElement('span')
+    const value = document.createElement('span')
+    swatch.style.background = color
+    label.textContent = category
+    value.className = 'numeric'
+    value.textContent = percent.format(count / entries.length)
+    item.title = `${integer.format(count)} protocols`
+    item.append(swatch, label, value)
+    byId('legend').append(item)
+    return `${color} ${start / entries.length * 100}% ${offset / entries.length * 100}%`
+  })
+  if (stops.length) byId('donut').style.background = `conic-gradient(${stops.join(', ')})`
 
   const buttons = Array.from(document.querySelectorAll('th button'))
-  const body = document.getElementById('rows')
   let sortKey = 'rank'
   let direction = 1
 
   function render() {
-    const sorted = [...top50].sort((a, b) => {
-      const key = sortKey === 'fdv' ? 'fdvLow' : sortKey
-      const left = a[key]
-      const right = b[key]
+    const sorted = [...scoreLeaders].sort((a, b) => {
+      const left = a[sortKey]
+      const right = b[sortKey]
       const comparison = typeof left === 'number' ? left - right : left.localeCompare(right, 'en')
       return direction * comparison || a.rank - b.rank
     })
 
-    body.replaceChildren(...sorted.map(row => {
+    byId('rows').replaceChildren(...sorted.map(row => {
       const tr = document.createElement('tr')
-      const values = [
-        row.rank, row.name, row.category, row.score.toFixed(2), money.format(row.tvl), row.twin,
-        `${money.format(row.fdvLow)} – ${money.format(row.fdvHigh)}`
-      ]
+      const badge = document.createElement('span')
+      badge.className = `rank rank-${row.rank}`
+      badge.textContent = row.rank
+      tr.insertCell().append(badge)
+
+      const name = document.createElement('th')
+      name.scope = 'row'
+      name.textContent = row.name
+      tr.append(name)
+
+      const values = [money.format(row.tvl), '—', row.score.toFixed(2), fdvRange(row.fdvLow, row.fdvHigh)]
       for (const [index, value] of values.entries()) {
         const cell = tr.insertCell()
         cell.textContent = value
-        if ([3, 4, 6].includes(index)) cell.className = 'numeric'
-        if (index === 3) {
+        cell.className = 'numeric'
+        if (index === 1) {
+          cell.classList.add('muted')
+          cell.title = 'Revenue unavailable in the DefiLlama protocols snapshot'
+        }
+        if (index === 2) {
+          cell.classList.add('score')
           cell.title = `Observed dimensions cover ${row.weightUsed}% of scoring weight`
           if (row.missingDimensions.length) cell.title += `. Missing: ${row.missingDimensions.join(', ')}`
         }
@@ -61,7 +126,7 @@ if (snapshot) {
   for (const button of buttons) {
     button.addEventListener('click', () => {
       const key = button.dataset.key
-      direction = key === sortKey ? -direction : ['score', 'tvl', 'fdv'].includes(key) ? -1 : 1
+      direction = key === sortKey ? -direction : ['score', 'tvl', 'fdvLow'].includes(key) ? -1 : 1
       sortKey = key
       render()
     })

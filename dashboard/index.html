@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Token Radar</title>
+  <title>Token Radar · Protocol Dashboard</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="data.js"></script>
   <script defer src="app.js"></script>
@@ -11,39 +11,71 @@
 <body>
   <main>
     <header>
-      <div class="brand"><span aria-hidden="true" class="radar"></span><h1>Token Radar</h1></div>
-      <p id="trust" class="trust" role="status">Snapshot unavailable</p>
+      <div class="masthead">
+        <div class="brand"><span aria-hidden="true" class="radar"></span>Token Radar</div>
+        <div class="trust" aria-label="Data provenance">
+          <span><i></i><a href="https://api.llama.fi/protocols">DefiLlama</a></span>
+          <time id="snapshot">Snapshot unavailable</time>
+          <span id="scanned"></span>
+          <a href="../README.md#method">Methodology ↗</a>
+        </div>
+      </div>
+      <div class="intro">
+        <h1>Tokenless Protocols</h1>
+        <p id="story"></p>
+      </div>
     </header>
 
     <dl class="kpis">
-      <div><dt>Protocols scanned</dt><dd id="scanned">—</dd></div>
-      <div><dt>Ranked candidates</dt><dd id="ranked">—</dd></div>
-      <div><dt>Leaderboard entries</dt><dd id="board">—</dd></div>
-      <div><dt>Top 50 median TVL</dt><dd id="median">—</dd></div>
+      <div><dt>Tokenless protocols</dt><dd id="board">—</dd><small>Ranked candidates on the board</small></div>
+      <div><dt>Total TVL</dt><dd id="tvl">—</dd><small>Reported TVL across the board</small></div>
+      <div><dt>Total potential FDV</dt><dd id="fdv">—</dd><small>Sum of the 1× to 3× scenario bounds</small></div>
+      <div><dt>Top 10 share</dt><dd id="share">—</dd><small>Share of board TVL</small></div>
     </dl>
 
-    <section aria-labelledby="leaderboard">
-      <div class="section-heading">
-        <h2 id="leaderboard">Top 50 leaderboard</h2>
-        <p>USD · FDV estimates use peer market cap and dilution scenarios</p>
-      </div>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable leaderboard">
-        <table>
-          <thead>
-            <tr>
-              <th scope="col" aria-sort="ascending"><button data-key="rank">Rank</button></th>
-              <th scope="col"><button data-key="name">Protocol</button></th>
-              <th scope="col"><button data-key="category">Category</button></th>
-              <th scope="col" class="numeric"><button data-key="score">Score</button></th>
-              <th scope="col" class="numeric"><button data-key="tvl">TVL</button></th>
-              <th scope="col"><button data-key="twin">Twin</button></th>
-              <th scope="col" class="numeric"><button data-key="fdv">Potential FDV</button></th>
-            </tr>
-          </thead>
-          <tbody id="rows"></tbody>
-        </table>
-      </div>
-    </section>
+    <div class="dashboard">
+      <section class="panel leaderboard" aria-labelledby="leaderboard">
+        <div class="panel-heading">
+          <h2 id="leaderboard">Top 10 leaderboard</h2>
+          <p>Selected by Q2 score · USD</p>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable leaderboard">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" aria-sort="ascending"><button data-key="rank">Rank</button></th>
+                <th scope="col"><button data-key="name">Protocol</button></th>
+                <th scope="col" class="numeric"><button data-key="tvl">TVL</button></th>
+                <th scope="col" class="numeric">Revenue</th>
+                <th scope="col" class="numeric"><button data-key="score">Score</button></th>
+                <th scope="col" class="numeric"><button data-key="fdvLow">Potential FDV</button></th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p class="table-note">Revenue is unavailable in this snapshot. FDV reflects twin-based valuation scenarios.</p>
+      </section>
+
+      <section class="panel tvl-chart" aria-labelledby="tvl-heading">
+        <div class="panel-heading">
+          <h2 id="tvl-heading">TVL Top 10</h2>
+          <p>Highest reported TVL on the board · USD</p>
+        </div>
+        <ol id="bars"></ol>
+      </section>
+
+      <section class="panel sectors" aria-labelledby="sector-heading">
+        <div class="panel-heading">
+          <h2 id="sector-heading">Sector distribution</h2>
+          <p>Share of board entries by sector</p>
+        </div>
+        <div class="sector-chart">
+          <div class="donut" id="donut" aria-hidden="true"><div><strong id="donut-count"></strong><span>protocols</span></div></div>
+          <ul id="legend"></ul>
+        </div>
+      </section>
+    </div>
   </main>
 </body>
 </html>

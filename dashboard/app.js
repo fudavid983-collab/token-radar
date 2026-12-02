@@ -1,5 +1,8 @@
-const snapshot = globalThis.tokenRadar
+const scoreView = document.getElementById('score-view')
+const showScores = scoreView && new URLSearchParams(location.search).get('view') === 'score'
+const snapshot = showScores ? globalThis.tokenRadar : undefined
 if (snapshot) {
+  scoreView.hidden = false
   const money = new Intl.NumberFormat('en-US', {
     style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 2
   })
@@ -355,7 +358,7 @@ if (globalThis.sealedRadarStories) {
   }
 }
 
-if (globalThis.sealedRadar) renderSealedBoard(globalThis.sealedRadar)
+if (globalThis.sealedRadar && !snapshot) renderSealedBoard(globalThis.sealedRadar)
 
 function renderSealedBoard({ rows, as_of, watchlist_size, weights }) {
   const { missing, categoryLabel, drawRadar, renderPeer } = protocolDetail

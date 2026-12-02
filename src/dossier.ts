@@ -8,9 +8,11 @@ import { categoryIsMissing } from './scoring.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 
-export function sealedStories({ as_of, rows }: ReturnType<typeof buildSealedBoard> = buildSealedBoard(
-  JSON.parse(readFileSync(join(root, 'input/snapshot.json'), 'utf8')) as SealedSnapshot
-)) {
+export function readSealedBoard(file = join(root, 'input/snapshot.json')) {
+  return buildSealedBoard(JSON.parse(readFileSync(file, 'utf8')) as SealedSnapshot)
+}
+
+export function sealedStories({ as_of, rows }: ReturnType<typeof buildSealedBoard>) {
   const hasTvl = rows.filter(row => Number.isFinite(row.tvl_usd) && row.tvl_usd >= 0)
   const hasGrowth = rows.flatMap(({ slug, name, change_7d }) =>
     change_7d != null && Number.isFinite(change_7d) ? [{ slug, name, change: change_7d }] : [])
@@ -58,8 +60,13 @@ export function sealedStories({ as_of, rows }: ReturnType<typeof buildSealedBoar
   }
 }
 
-export function sealedStoryScript(board?: ReturnType<typeof buildSealedBoard>) {
-  return `globalThis.sealedRadarStories = ${JSON.stringify(sealedStories(board))};\n`
+export function sealedBoardFiles(board: ReturnType<typeof buildSealedBoard>, stories = sealedStories(board)) {
+  const data = JSON.stringify(board)
+  return {
+    'board.json': data + '\n',
+    'dashboard/view-data.js': `globalThis.sealedRadar = ${data};\n`,
+    'dashboard/story-data.js': `globalThis.sealedRadarStories = ${JSON.stringify(stories)};\n`
+  }
 }
 
 export function writeSealedEntry(values: { input?: string; output?: string } = {}) {
@@ -67,24 +74,21 @@ export function writeSealedEntry(values: { input?: string; output?: string } = {
   const file = statSync(input).isDirectory() ? join(input, 'snapshot.json') : input
   const out = resolve(values.output ?? process.env.MAKEFUN_OUTPUT_DIR ?? (existsSync('/output') ? '/output' : join(root, 'output')))
   if (out === resolve(root)) throw new Error('Use a separate directory for sealed output')
-  const snapshot: SealedSnapshot = JSON.parse(readFileSync(file, 'utf8'))
-  const board = buildSealedBoard(snapshot)
-  const data = JSON.stringify(board)
+  const board = readSealedBoard(file)
+  const files = sealedBoardFiles(board)
   const dashboard = join(out, 'dashboard')
   const shots = join(out, 'screenshots')
   mkdirSync(dashboard, { recursive: true })
   mkdirSync(shots, { recursive: true })
-  writeFileSync(join(out, 'board.json'), data + '\n')
-  const script = `globalThis.sealedRadar = ${data};\n`
-  writeFileSync(join(out, 'data.js'), script)
-  writeFileSync(join(dashboard, 'view-data.js'), script)
+  for (const [path, content] of Object.entries(files)) {
+    writeFileSync(join(out, path), content)
+  }
+  writeFileSync(join(out, 'data.js'), files['dashboard/view-data.js'])
 
   // The checkout also serves the historical score view. Only ship the sealed view to the judge.
   const html = readFileSync(join(root, 'dashboard/index.html'), 'utf8')
     .replace(/<!-- historical -->[\s\S]*?<!-- end historical -->/g, '')
-    .replace('src="data.js"', 'src="view-data.js"')
   writeFileSync(join(dashboard, 'index.html'), html)
-  writeFileSync(join(dashboard, 'story-data.js'), sealedStoryScript(board))
   for (const name of ['app.js', 'style.css', 'protocol-detail.js']) {
     writeFileSync(join(dashboard, name), readFileSync(join(root, 'dashboard', name)))
   }
@@ -99,7 +103,7 @@ export function writeSealedEntry(values: { input?: string; output?: string } = {
     screenshots: { max: 4, max_bytes: 524_288 }
   })
   writeFileSync(join(out, 'dossier.json'), dossier)
-  console.log(`Sealed ${snapshot.as_of}: wrote ${board.rows.length} ranked rows and ${dossier.length} dossier bytes to ${out}`)
+  console.log(`Sealed ${board.as_of}: wrote ${board.rows.length} ranked rows and ${dossier.length} dossier bytes to ${out}`)
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

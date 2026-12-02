@@ -194,7 +194,6 @@ const dashboard = {
 }
 
 const outputs = {
-  'board.json': JSON.stringify(boardWithGrowth, null, 2) + '\n',
   'dossier.json': JSON.stringify(dossier, null, 2) + '\n',
   'dashboard/data.js': `globalThis.tokenRadar = ${JSON.stringify(dashboard)};\n`
 }

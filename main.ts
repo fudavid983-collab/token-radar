@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 import { readSnapshot, source, writeAtomic } from './src/data.ts'
-import { sealedStories, sealedStoryScript, writeSealedEntry } from './src/dossier.ts'
+import { readSealedBoard, sealedBoardFiles, sealedStories, writeSealedEntry } from './src/dossier.ts'
 import { farmingPlan, farmingTiers } from './src/farming.ts'
 import { rank, weights } from './src/ranking.ts'
 import { categoryIsMissing, dimensions, scoreCandidates, snapshotActivity } from './src/scoring.ts'
@@ -42,7 +42,9 @@ function scoreRows(base: ReturnType<typeof rank>, activity: Map<string, number>)
   }
 }
 
-async function writeScoringBoard() {
+async function writeCheckout() {
+  const sealedBoard = readSealedBoard()
+  const stories = sealedStories(sealedBoard)
   const { fetchedAt, protocols } = await readSnapshot()
   const base = rank(protocols, fetchedAt)
   const { ranked, withoutTwin, bounds } = scoreRows(base, snapshotActivity(protocols))
@@ -228,7 +230,7 @@ async function writeScoringBoard() {
     homepageStories: {
       snapshot: 'input/snapshot.json',
       scope: 'Sealed homepage board. Growth uses positive seven-day TVL changes in percentage points. TVL and sector shares use total observed TVL.',
-      ...sealedStories()
+      ...stories
     },
     missingData: {
       label: missingLabel,
@@ -282,15 +284,14 @@ async function writeScoringBoard() {
   }
 
   const outputs = {
-    'board.json': JSON.stringify(boardWithGrowth, null, 2) + '\n',
+    ...sealedBoardFiles(sealedBoard, stories),
     'dossier.json': JSON.stringify(dossier, null, 2) + '\n',
-    'dashboard/data.js': `globalThis.tokenRadar = ${JSON.stringify(dashboard)};\n`,
-    'dashboard/story-data.js': sealedStoryScript()
+    'dashboard/data.js': `globalThis.tokenRadar = ${JSON.stringify(dashboard)};\n`
   }
   await Promise.all(Object.entries(outputs).map(([path, content]) =>
     writeAtomic(fileURLToPath(new URL(path, import.meta.url)), content)
   ))
-  console.log(`Generated ${board.length} board entries and ${details.length} dossiers from ${protocols.length} protocols`)
+  console.log(`Generated ${sealedBoard.rows.length} sealed board entries and ${details.length} historical dossiers`)
 }
 
 const { values } = parseArgs({ options: { input: { type: 'string' }, output: { type: 'string' } } })
@@ -300,5 +301,5 @@ if (values.input !== undefined || values.output !== undefined ||
     process.env.MAKEFUN_OUTPUT_DIR || existsSync('/input/snapshot.json') || existsSync('/output')) {
   writeSealedEntry(values)
 } else {
-  await writeScoringBoard()
+  await writeCheckout()
 }

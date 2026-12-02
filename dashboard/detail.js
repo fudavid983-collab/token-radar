@@ -1,4 +1,4 @@
-{
+if (snapshot) {
   const data = globalThis.tokenRadar
   const byId = id => document.getElementById(id)
   const setText = (id, value) => { byId(id).textContent = value }

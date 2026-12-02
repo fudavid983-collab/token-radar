@@ -27,30 +27,37 @@ if (snapshot) {
   setText('donut-count', integer.format(entries.length))
   setText('story', `The top 10 protocols by TVL account for ${percent.format(share)} of the ${money.format(totalTvl)} tracked on the board.`)
 
-  function addStory(headline, subtitle, number, source) {
+  function addStory(headline, metrics, source) {
     const card = document.createElement('article')
     card.className = 'panel story-card'
     const title = document.createElement('h3')
     title.textContent = headline
-    const context = document.createElement('p')
-    context.textContent = subtitle
-    const value = document.createElement('strong')
-    value.className = 'story-number'
-    value.textContent = number
+    const comparison = document.createElement('dl')
+    comparison.className = 'story-metrics'
+    for (const { label, value } of metrics) {
+      const group = document.createElement('div')
+      const scope = document.createElement('dt')
+      scope.textContent = label
+      const number = document.createElement('dd')
+      number.className = 'story-number'
+      number.textContent = value
+      group.append(scope, number)
+      comparison.append(group)
+    }
     const provenance = document.createElement('small')
     provenance.textContent = source
-    card.append(title, context, value, provenance)
+    card.append(title, comparison, provenance)
     byId('story-cards').append(card)
   }
 
   const largest = byTvl[0]
   if (largest) {
-    addStory(`${largest.name} is the largest tokenless protocol`,
-      `#1 by TVL on the board · Q2 score rank #${largest.rank}`,
-      money.format(largest.tvl), 'board.json · TVL and score rank')
+    addStory(`${largest.name} is the largest tokenless protocol`, [
+      { label: `TVL rank #1 of ${entries.length} board entries`, value: money.format(largest.tvl) }
+    ], `board.json · Overall score rank #${largest.rank}`)
   }
 
-  const { boardChange, detailPoints: historyBySlug, format: growthPercent, boardSummary, detailSummary } =
+  const { boardChange, detailPoints: historyBySlug, format: growthPercent, board, detail } =
     globalThis.tokenRadarGrowth
 
   const trendLeaders = tvlLeaders.slice(0, 5)
@@ -101,16 +108,20 @@ if (snapshot) {
     byId('trend-cards').append(item)
   }
 
-  addStory('30-day TVL growth leaders', boardSummary, detailSummary,
-    'board.json · data/detail-observations.json')
+  addStory('30-day TVL growth leaders', [
+    { label: `Board baseline · ${board.coverage} · Growth rank #1`, value: board.leader },
+    { label: `Detail comparison · ${detail.coverage} · Growth rank #1`, value: detail.leader }
+  ], 'board.json · data/detail-observations.json')
 
   const midpoint = (byTvl.length - 1) / 2
   const medianTvl = (byTvl[Math.floor(midpoint)]?.tvl + byTvl[Math.ceil(midpoint)]?.tvl) / 2
-  const overlooked = entries.find(row => row.tvl < medianTvl)
+  const belowMedian = entries.filter(row => row.tvl < medianTvl)
+  const [overlooked] = belowMedian
   if (overlooked) {
-    addStory(`${overlooked.name} is the most overlooked`,
-      `${money.format(overlooked.tvl)} TVL vs ${money.format(medianTvl)} board median`,
-      overlooked.score.toFixed(2), 'board.json · Highest Q2 score below median TVL')
+    addStory(`${overlooked.name} is the most overlooked`, [
+      { label: `Score rank #1 among ${belowMedian.length}/${entries.length} entries below median TVL`,
+        value: `${overlooked.score.toFixed(2)} / 100` }
+    ], `board.json · Overall score rank #${overlooked.rank} · ${money.format(overlooked.tvl)} TVL vs ${money.format(medianTvl)} median`)
   }
 
   for (const row of tvlLeaders) {

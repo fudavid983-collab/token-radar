@@ -275,3 +275,28 @@ td.numeric { font-size: 13px; }
 @media (max-width: 700px) {
   #trend-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Keep the leaderboard and its data provenance visible in the opening view. */
+.board-page header:has(#board-intro:not([hidden])) .masthead { min-height: 62px; }
+.board-page .trust { font-size: 13px; }
+.board-page .method-link {
+  padding: 7px 11px;
+  border: 1px solid #197363;
+  border-radius: 7px;
+  background: #102822;
+}
+#board-intro { padding: 21px 0 17px; }
+#board-intro p { margin-top: 8px; }
+#board-kpis, #board-trends { margin-bottom: 12px; }
+#board-kpis > div { padding-block: 12px; }
+#board-kpis small { display: block; font-size: 13px; }
+#board-trends .panel-heading, .leaderboard .panel-heading { padding-block: 12px 9px; }
+.leaderboard tbody :is(th, td) { height: 35px; }
+.leaderboard .panel-heading a { color: var(--green); }
+#board-stories { margin-top: 18px; }
+#board-stories > p { color: var(--muted); margin-bottom: 10px; }
+
+@media (max-width: 700px) {
+  .board-page .trust { font-size: 12px; }
+  .leaderboard tbody :is(th, td) { height: 42px; }
+}

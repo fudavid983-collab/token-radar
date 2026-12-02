@@ -9,7 +9,7 @@
   <script defer src="app.js"></script>
   <script defer src="detail.js"></script>
 </head>
-<body>
+<body class="board-page">
   <main>
     <header>
       <div class="masthead">
@@ -18,40 +18,36 @@
           <span><i></i><a href="https://api.llama.fi/protocols">DefiLlama</a></span>
           <time id="snapshot">Snapshot unavailable</time>
           <span id="scanned"></span>
-          <a href="methodology.html">Methodology ↗</a>
+          <a class="method-link" href="methodology.html">Scoring methodology ↗</a>
         </div>
       </div>
       <div class="intro" id="board-intro">
         <h1>Tokenless Protocols</h1>
-        <p id="story"></p>
+        <p>Ranked candidates with no detected token signal in the frozen snapshot.</p>
       </div>
     </header>
 
     <dl class="kpis" id="board-kpis">
-      <div><dt>Tokenless protocols</dt><dd id="board">—</dd><small>Ranked candidates on the board</small></div>
-      <div><dt>Total TVL</dt><dd id="tvl">—</dd><small>Reported TVL across the board</small></div>
-      <div><dt>Total potential FDV</dt><dd id="fdv">—</dd><small>Sum of board FDV lower bounds (1×) and upper bounds (3×)</small></div>
-      <div><dt>Top 10 share</dt><dd id="share">—</dd><small>TVL of the 10 largest protocols ÷ total board TVL</small></div>
+      <div><dt>Tokenless protocols</dt><dd id="board">—</dd><small>Highest scores among candidates with a matched peer</small></div>
+      <div><dt>Total TVL</dt><dd id="tvl">—</dd><small>Reported snapshot TVL across board entries</small></div>
+      <div><dt>Total potential FDV</dt><dd id="fdv">—</dd><small>Sum of peer-based 1×–3× valuation scenarios</small></div>
+      <div><dt>Top 10 TVL share</dt><dd id="share">—</dd><small>TVL of the 10 largest protocols ÷ total board TVL</small></div>
     </dl>
 
     <section class="panel tvl-trends" id="board-trends" aria-labelledby="trend-heading">
       <div class="panel-heading">
         <h2 id="trend-heading">30-day TVL trends</h2>
-        <p>Top 5 by board TVL · 30 days earlier (UTC) to board snapshot · Two observed endpoints per line</p>
+        <p>Top 5 by board TVL · Two observed endpoints per line · 30-day baselines available for 20 dossiers</p>
       </div>
       <ul id="trend-cards"></ul>
-    </section>
-
-    <section class="data-stories" id="board-stories" aria-labelledby="stories-heading">
-      <h2 id="stories-heading">Data stories</h2>
-      <div class="story-grid" id="story-cards"></div>
     </section>
 
     <div class="dashboard" id="board-panels">
       <section class="panel leaderboard" aria-labelledby="leaderboard">
         <div class="panel-heading">
           <h2 id="leaderboard">Top 20 leaderboard</h2>
-          <p>Selected by Q2 score · USD</p>
+          <p>Ranked by the five-dimension score (0–100). Missing inputs are excluded from the score denominator. <a href="methodology.html">See weights and rules</a>.</p>
+          <p>Revenue is unavailable in this snapshot. Select a protocol for score evidence, peer valuation and its farming checklist.</p>
         </div>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable leaderboard">
           <table>
@@ -114,6 +110,12 @@
         </div>
       </section>
     </div>
+
+    <section class="data-stories" id="board-stories" aria-labelledby="stories-heading">
+      <h2 id="stories-heading">Data stories</h2>
+      <p id="story"></p>
+      <div class="story-grid" id="story-cards"></div>
+    </section>
 
     <article id="detail" hidden>
       <nav class="detail-nav" aria-label="Protocol details">

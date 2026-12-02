@@ -11,17 +11,15 @@ type HistoryObservation = {
   points: Record<string, HistoryPoint>
   missingReason?: string
 }
-type OfficialUrlObservation = { source: string, retrievedAt: string, url: string, missingReason?: string }
 type DetailObservations = {
   snapshotAt: string
   history: Record<string, HistoryObservation>
-  officialUrls?: Record<string, OfficialUrlObservation>
   peerFdv: Record<string, { fdv: number | null, asOf: string }>
   peerFdvSource: string
 }
 
 const { fetchedAt, protocols } = await readSnapshot()
-const { ranked, withoutTwin: unmatched, exclusions, maxima } = rank(protocols, fetchedAt)
+const { ranked, withoutTwin: unmatched, maxima } = rank(protocols, fetchedAt)
 const board = ranked.slice(0, 150)
 const withoutTwin = unmatched.map(row => ({
   ...row,
@@ -124,12 +122,6 @@ const details = board.slice(0, 20).map(row => {
   }
 })
 
-const officialUrlChecks = board.filter(row => row.url === '').flatMap(({ slug, name }) => {
-  const observation = observationsMatch ? observations.officialUrls?.[slug] : undefined
-  return observation ? [{ slug, name, ...observation }] : []
-})
-const verifiedUrls = new Map(officialUrlChecks.filter(check => check.url && !check.missingReason)
-  .map(({ slug, url }) => [slug, url]))
 const tvlGrowth30d = board.slice(0, 50).map(({ slug, tvl }) => {
   const history = historyFor(slug)
   return {
@@ -140,33 +132,6 @@ const tvlGrowth30d = board.slice(0, 50).map(({ slug, tvl }) => {
     ...tvlChange(tvl, history, 30)
   }
 })
-
-const dossier = {
-  source, fetchedAt, scoring,
-  counts: {
-    scanned: protocols.length, excludedByFilter: exclusions.length,
-    withoutTwin: withoutTwin.length, ranked: ranked.length, board: board.length, detailed: details.length
-  },
-  missingOfficialUrls: board.filter(row => row.url === '' && !verifiedUrls.has(row.slug))
-    .map(({ slug, name }) => ({ slug, name })),
-  officialUrlChecks,
-  tvlGrowth30d,
-  exclusionRules: {
-    tvl_missing: 'No TVL observation in the snapshot.',
-    tvl_below_minimum: 'Reported TVL below $1M.',
-    inactive: 'Flagged as deprecated, rugged or dead.',
-    excluded_category_or_wrapper: 'Wrapping, staking (including restaking), centralized exchange / Anchor BTC category, or known wrapper name or description.',
-    token_signal: 'Token metadata or positive circulating market cap on the protocol or a linked protocol.',
-    board_cutoff: 'Passed the filters and has a peer, but ranked below the first 150 entries.'
-  },
-  exclusions: [
-    ...exclusions,
-    ...ranked.slice(150).map(({ slug, name, category, tvl, rank }) =>
-      ({ slug, name, category, tvl, rank, reasons: ['board_cutoff'] }))
-  ],
-  withoutTwin,
-  entries: details.map(detail => ({ ...detail, url: verifiedUrls.get(detail.slug) ?? detail.url }))
-}
 
 const growthBySlug = new Map(tvlGrowth30d.map(growth => [growth.slug, growth]))
 const boardWithGrowth = board.map(row => {
@@ -193,12 +158,6 @@ const dashboard = {
   scoring
 }
 
-const outputs = {
-  'board.json': JSON.stringify(boardWithGrowth, null, 2) + '\n',
-  'dossier.json': JSON.stringify(dossier, null, 2) + '\n',
-  'dashboard/data.js': `globalThis.tokenRadar = ${JSON.stringify(dashboard)};\n`
-}
-await Promise.all(Object.entries(outputs).map(([path, content]) =>
-  writeAtomic(fileURLToPath(new URL('../' + path, import.meta.url)), content)
-))
-console.log(`Generated ${board.length} board entries and ${details.length} dossiers from ${protocols.length} protocols`)
+await writeAtomic(fileURLToPath(new URL('../dashboard/data.js', import.meta.url)),
+  `globalThis.tokenRadar = ${JSON.stringify(dashboard)};\n`)
+console.log(`Generated ${board.length} board entries and ${details.length} dashboard details from ${protocols.length} protocols`)

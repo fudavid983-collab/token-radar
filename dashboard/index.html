@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Token Radar · Protocol Dashboard</title>
   <link rel="stylesheet" href="style.css">
-  <script defer src="data.js"></script>
+  <script defer src="view-data.js"></script>
+  <!-- historical --><script defer src="data.js"></script><!-- end historical -->
   <script defer src="story-data.js"></script>
   <!-- historical --><script defer src="growth.js"></script><!-- end historical -->
   <script defer src="protocol-detail.js"></script>
@@ -21,7 +22,7 @@
 </head>
 <body class="board-page">
   <!-- historical -->
-  <main>
+  <main id="score-view" hidden>
     <header>
       <div class="masthead">
         <div class="brand"><span aria-hidden="true" class="radar"></span>Token Radar</div>
@@ -29,6 +30,7 @@
           <span><i></i>DefiLlama</span>
           <time id="snapshot">Snapshot unavailable</time>
           <span id="scanned"></span>
+          <a class="method-link" href="index.html">Valuation leaderboard ↗</a>
           <a class="method-link" href="methodology.html">Scoring methodology ↗</a>
         </div>
       </div>
@@ -210,7 +212,9 @@
     <header>
       <div class="masthead">
         <div class="brand"><span aria-hidden="true" class="radar"></span>Token Radar</div>
-        <div class="trust"><span><i></i>DefiLlama</span><time id="sealed-date"></time></div>
+        <div class="trust"><span><i></i>DefiLlama</span><time id="sealed-date"></time>
+          <!-- historical --><a class="method-link" href="?view=score">Historical score board ↗</a><!-- end historical -->
+        </div>
       </div>
       <div class="intro" id="sealed-intro"><h1>Pre-token valuation board</h1>
         <p>Protocols with no recorded token, ranked by their implied launch value in USD.</p>

@@ -158,7 +158,7 @@
             <div class="panel-heading"><h2 id="peer-heading">Tokenized peer</h2><p id="peer-selection"></p></div>
             <div class="table-wrap detail-table" tabindex="0" role="region" aria-label="Peer valuation">
               <table>
-                <thead><tr><th scope="col">Protocol</th><th scope="col">FDV</th><th scope="col">TVL</th><th scope="col">FDV / TVL</th></tr></thead>
+                <thead><tr><th scope="col">Protocol</th><th scope="col">FDV</th><th scope="col">TVL</th><th scope="col">FDV / TVL (display ratio)</th></tr></thead>
                 <tbody id="detail-peer"></tbody>
               </table>
             </div>
@@ -182,7 +182,11 @@
         <div class="panel-heading">
           <h2 id="farming-heading" tabindex="-1">Farming checklist</h2>
           <h3 class="airdrop-label">预估空投价值区间 · Airdrop scenario</h3>
-          <p id="airdrop-scenario" lang="zh-CN"></p>
+          <p class="airdrop-amount-line" lang="zh-CN">
+            <span>假设全体分发总额</span>
+            <strong id="airdrop-scenario"></strong>
+            <span class="airdrop-eligibility">个人资格待核实</span>
+          </p>
           <p id="airdrop-scope"></p>
           <p id="farming-guide"></p>
         </div>

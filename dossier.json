@@ -88283,7 +88283,7 @@
         "tiers": {
           "P0": {
             "label": "必做 · Essential",
-            "description": "Identify the exact product and verify one entry or unsigned preview."
+            "description": "Identify the exact product and check the unsigned preview. Signing is optional."
           },
           "P1": {
             "label": "加分 · Bonus",
@@ -88304,10 +88304,11 @@
           },
           {
             "tier": "P0",
-            "action": "In Deposit, preview 10 USDC. Confirm only if Base, the spend approval and the share quote all match.",
+            "action": "In Deposit, preview 10 USDC. Check Base, the spender and the share quote.",
             "cost": "Gas 未公开/待核实 (approval + deposit; check wallet quote) · Capital 10 USDC example · Time 未公开/待核实",
             "verification": "Check Your Position and the vault share mint in the Base explorer.",
-            "risk": "Underlying lending bad debt and contract failures can impair shares."
+            "risk": "Underlying lending bad debt and contract failures can impair shares.",
+            "optionalAction": "Approve and deposit only if Base, the spender and the share quote all match."
           },
           {
             "tier": "P1",
@@ -88454,7 +88455,7 @@
         "tiers": {
           "P0": {
             "label": "必做 · Essential",
-            "description": "Identify the exact product and verify one entry or unsigned preview."
+            "description": "Identify the exact product and check the unsigned preview. Signing is optional."
           },
           "P1": {
             "label": "加分 · Bonus",
@@ -88475,10 +88476,11 @@
           },
           {
             "tier": "P0",
-            "action": "Open that row’s Deposit action. Preview 10 USDC as a single-token zap if offered and keep the automatic settings disabled for the first position.",
+            "action": "Open that row’s Deposit action and preview a 10 USDC single-token zap if offered.",
             "cost": "Gas 未公开/待核实 (approval + zap; first deposit may deploy Sickle; check wallet quote) · Capital 10 USDC example · Time 未公开/待核实",
             "verification": "Open Positions and verify the LP position under your Sickle address.",
-            "risk": "The zap can incur swap slippage and exposure to impermanent loss."
+            "risk": "The zap can incur swap slippage and exposure to impermanent loss.",
+            "optionalAction": "Submit the zap with automatic settings disabled if you choose to open the first position."
           },
           {
             "tier": "P1",
@@ -88625,7 +88627,7 @@
         "tiers": {
           "P0": {
             "label": "必做 · Essential",
-            "description": "Identify the exact product and verify one entry or unsigned preview."
+            "description": "Identify the exact product and check the unsigned preview. Signing is optional."
           },
           "P1": {
             "label": "加分 · Bonus",
@@ -88646,10 +88648,11 @@
           },
           {
             "tier": "P0",
-            "action": "In ETH Yield, open Deposit and preview $10 worth of ETH if offered. Compare input to quoted LiquidETH shares before submitting.",
+            "action": "In ETH Yield, open Deposit and preview $10 worth of ETH if offered. Compare the input to quoted LiquidETH shares.",
             "cost": "Gas 未公开/待核实 (deposit; check wallet quote) · Capital $10 of ETH example · Time 未公开/待核实",
             "verification": "Check LiquidETH in the ether.fi position view and its mint on the Ethereum explorer.",
-            "risk": "ETH price and the strategy’s share price can both move."
+            "risk": "ETH price and the strategy’s share price can both move.",
+            "optionalAction": "Submit the deposit only if the quote matches your intended input and shares."
           },
           {
             "tier": "P1",
@@ -88796,7 +88799,7 @@
         "tiers": {
           "P0": {
             "label": "必做 · Essential",
-            "description": "Identify the exact product and verify one entry or unsigned preview."
+            "description": "Identify the exact product and check the unsigned preview. Signing is optional."
           },
           "P1": {
             "label": "加分 · Bonus",
@@ -88817,10 +88820,11 @@
           },
           {
             "tier": "P0",
-            "action": "In Deposit, enter 10 USDC on the vault’s displayed network. Proceed only if the preview accepts the amount and shows the expected shares.",
+            "action": "In Deposit, preview 10 USDC on the vault’s displayed network. Check the expected shares.",
             "cost": "Gas 未公开/待核实 (approval + deposit; check wallet quote) · Capital 10 USDC example · Time 未公开/待核实",
             "verification": "Check the Morpho position’s share balance and the matching mint event.",
-            "risk": "Borrower bad debt can pass through to vault depositors."
+            "risk": "Borrower bad debt can pass through to vault depositors.",
+            "optionalAction": "Proceed only if the preview accepts the amount and shows the expected shares."
           },
           {
             "tier": "P1",
@@ -88967,7 +88971,7 @@
         "tiers": {
           "P0": {
             "label": "必做 · Essential",
-            "description": "Identify the exact product and verify one entry or unsigned preview."
+            "description": "Identify the exact product and check the unsigned preview. Signing is optional."
           },
           "P1": {
             "label": "加分 · Bonus",
@@ -88988,10 +88992,11 @@
           },
           {
             "tier": "P0",
-            "action": "Select Deposit for USDC and preview 10 USDC, checking the receipt-token quote and availability before signing.",
+            "action": "Select Deposit for USDC and preview 10 USDC. Check the receipt-token quote and availability.",
             "cost": "Gas 未公开/待核实 (approval + deposit; check wallet quote) · Capital 10 USDC example · Time 未公开/待核实",
             "verification": "Check the vault position and upUSDC issuance on the Ethereum explorer.",
-            "risk": "Pauses or limits can change between preview and execution."
+            "risk": "Pauses or limits can change between preview and execution.",
+            "optionalAction": "Sign only if the vault is available and the receipt-token quote matches your intended deposit."
           },
           {
             "tier": "P1",
@@ -89138,7 +89143,7 @@
         "tiers": {
           "P0": {
             "label": "必做 · Essential",
-            "description": "Identify the exact product and verify one entry or unsigned preview."
+            "description": "Identify the exact product and check the unsigned preview. Signing is optional."
           },
           "P1": {
             "label": "加分 · Bonus",
@@ -89159,10 +89164,11 @@
           },
           {
             "tier": "P0",
-            "action": "Use the vault’s Deposit request flow with 10 USDC if accepted. Record the request hash and controller wallet.",
+            "action": "Open the vault’s Deposit request flow and preview 10 USDC if accepted. Check the controller wallet.",
             "cost": "Gas 未公开/待核实 (approval + requestDeposit; check wallet quote) · Capital 10 USDC example in pending deposit · Time 未公开/待核实",
             "verification": "Check Pending in the app or pendingDepositRequest for your controller on the explorer.",
-            "risk": "The request may remain pending until the curator settles it."
+            "risk": "The request may remain pending until the curator settles it.",
+            "optionalAction": "If you submit the request, record its hash and controller wallet."
           },
           {
             "tier": "P1",
@@ -89309,7 +89315,7 @@
         "tiers": {
           "P0": {
             "label": "必做 · Essential",
-            "description": "Identify the exact product and verify one entry or unsigned preview."
+            "description": "Identify the exact product and check the unsigned preview. Signing is optional."
           },
           "P1": {
             "label": "加分 · Bonus",
@@ -89330,10 +89336,11 @@
           },
           {
             "tier": "P0",
-            "action": "Open Deposit on that Smart Pool. Enter $10 total split using the displayed deposit ratio, then check the minimum shares.",
+            "action": "Open Deposit on that Smart Pool. Preview $10 total split at the displayed ratio and check the minimum shares.",
             "cost": "Gas 未公开/待核实 (token approvals + deposit; check wallet quote) · Capital $10 total example in two pool tokens · Time 未公开/待核实",
             "verification": "Check Steer’s position and LP token mint.",
-            "risk": "A ratio change can leave unused tokens or cause the deposit to revert."
+            "risk": "A ratio change can leave unused tokens or cause the deposit to revert.",
+            "optionalAction": "Submit the deposit only if the token split and minimum shares match your intended position."
           },
           {
             "tier": "P1",
@@ -89480,7 +89487,7 @@
         "tiers": {
           "P0": {
             "label": "必做 · Essential",
-            "description": "Identify the exact product and verify one entry or unsigned preview."
+            "description": "Identify the exact product and check the unsigned preview. Signing is optional."
           },
           "P1": {
             "label": "加分 · Bonus",
@@ -89501,10 +89508,11 @@
           },
           {
             "tier": "P0",
-            "action": "Open Deposit and preview 10 USDC in cbAssets Vault. Approve only the quoted amount if the cap has room.",
+            "action": "Open Deposit and preview 10 USDC in cbAssets Vault. Check the remaining cap.",
             "cost": "Gas 未公开/待核实 (approval + deposit; check wallet quote) · Capital 10 USDC example · Time 未公开/待核实",
             "verification": "Check Morpho Your Position and the Base mint event.",
-            "risk": "A capped or paused vault may revert."
+            "risk": "A capped or paused vault may revert.",
+            "optionalAction": "Approve only the quoted amount if the cap has room."
           },
           {
             "tier": "P1",
@@ -89651,7 +89659,7 @@
         "tiers": {
           "P0": {
             "label": "必做 · Essential",
-            "description": "Identify the exact product and verify one entry or unsigned preview."
+            "description": "Identify the exact product and check the unsigned preview. Signing is optional."
           },
           "P1": {
             "label": "加分 · Bonus",
@@ -89672,10 +89680,11 @@
           },
           {
             "tier": "P0",
-            "action": "Under Deposit, preview $10 worth of WETH already on OP Mainnet. Confirm if the app accepts that amount.",
+            "action": "Under Deposit, preview $10 worth of WETH already on OP Mainnet.",
             "cost": "Gas 未公开/待核实 (approval + deposit; check wallet quote) · Capital $10 WETH example · Time 未公开/待核实",
             "verification": "Match WETH spent to the share mint on the Optimism explorer.",
-            "risk": "Re7 lending exposure adds vault and credit risk to ETH volatility."
+            "risk": "Re7 lending exposure adds vault and credit risk to ETH volatility.",
+            "optionalAction": "Confirm the deposit only if the app accepts that amount."
           },
           {
             "tier": "P1",
@@ -89822,7 +89831,7 @@
         "tiers": {
           "P0": {
             "label": "必做 · Essential",
-            "description": "Identify the exact product and verify one entry or unsigned preview."
+            "description": "Identify the exact product and check the unsigned preview. Signing is optional."
           },
           "P1": {
             "label": "加分 · Bonus",
@@ -89843,10 +89852,11 @@
           },
           {
             "tier": "P0",
-            "action": "Choose Supply on that USDC row and preview 10 USDC in the single-sided pool. Check which spender is approved.",
+            "action": "Choose Supply on that USDC row and preview 10 USDC in the single-sided pool. Check the spender.",
             "cost": "Gas 未公开/待核实 (approval + supply; check wallet quote) · Capital 10 USDC example · Time 未公开/待核实",
             "verification": "Verify Your supplied in Credit Pool and the supply transaction on that chain.",
-            "risk": "The deposit funds market-maker credit and carries utilization and contract risk."
+            "risk": "The deposit funds market-maker credit and carries utilization and contract risk.",
+            "optionalAction": "Approve and supply only if the spender and pool match the preview."
           },
           {
             "tier": "P1",
@@ -89993,7 +90003,7 @@
         "tiers": {
           "P0": {
             "label": "必做 · Essential",
-            "description": "Identify the exact product and verify one entry or unsigned preview."
+            "description": "Identify the exact product and check the unsigned preview. Signing is optional."
           },
           "P1": {
             "label": "加分 · Bonus",
@@ -90014,10 +90024,11 @@
           },
           {
             "tier": "P0",
-            "action": "Preview 10 USDC in Deposit. Read the remaining vault capacity before signing the example supply.",
+            "action": "Preview 10 USDC in Deposit. Read the remaining vault capacity.",
             "cost": "Gas 未公开/待核实 (approval + deposit; check wallet quote) · Capital 10 USDC example · Time 未公开/待核实",
             "verification": "Verify the K3 vault shares under Your Position on Base.",
-            "risk": "A cap or a vault pause can cause the supply to revert."
+            "risk": "A cap or a vault pause can cause the supply to revert.",
+            "optionalAction": "Sign the example supply only if there is enough capacity."
           },
           {
             "tier": "P1",
@@ -90164,7 +90175,7 @@
         "tiers": {
           "P0": {
             "label": "必做 · Essential",
-            "description": "Identify the exact product and verify one entry or unsigned preview."
+            "description": "Identify the exact product and check the unsigned preview. Signing is optional."
           },
           "P1": {
             "label": "加分 · Bonus",
@@ -90185,10 +90196,11 @@
           },
           {
             "tier": "P0",
-            "action": "Use Deposit to preview 10 USDC if open. Review the USPC exposure before approving the example deposit.",
+            "action": "Use Deposit to preview 10 USDC if open. Review the USPC exposure.",
             "cost": "Gas 未公开/待核实 (approval + deposit; check wallet quote) · Capital 10 USDC example · Time 未公开/待核实",
             "verification": "Check the position and USDC transfer paired with the share mint.",
-            "risk": "An ecosystem collateral shock can spill into the vault."
+            "risk": "An ecosystem collateral shock can spill into the vault.",
+            "optionalAction": "Approve the deposit only after reviewing the exposure and quote."
           },
           {
             "tier": "P1",
@@ -90335,7 +90347,7 @@
         "tiers": {
           "P0": {
             "label": "必做 · Essential",
-            "description": "Identify the exact product and verify one entry or unsigned preview."
+            "description": "Identify the exact product and check the unsigned preview. Signing is optional."
           },
           "P1": {
             "label": "加分 · Bonus",
@@ -90356,10 +90368,11 @@
           },
           {
             "tier": "P0",
-            "action": "In Deposit, preview 10 USDC on Monad only if the vault accepts the wallet’s USDC contract.",
+            "action": "In Deposit, check whether the vault accepts the wallet’s USDC contract on Monad and preview 10 USDC if accepted.",
             "cost": "Gas 未公开/待核实 (approval + deposit; check wallet quote) · Capital 10 USDC example · Time 未公开/待核实",
             "verification": "Check the Monad share mint and Morpho position.",
-            "risk": "Collateral volatility and low market depth can impair liquidation proceeds."
+            "risk": "Collateral volatility and low market depth can impair liquidation proceeds.",
+            "optionalAction": "Submit only if the vault accepts that USDC contract."
           },
           {
             "tier": "P1",
@@ -90506,7 +90519,7 @@
         "tiers": {
           "P0": {
             "label": "必做 · Essential",
-            "description": "Identify the exact product and verify one entry or unsigned preview."
+            "description": "Identify the exact product and check the unsigned preview. Signing is optional."
           },
           "P1": {
             "label": "加分 · Bonus",
@@ -90527,10 +90540,11 @@
           },
           {
             "tier": "P0",
-            "action": "Open Deposit and preview 10 RLUSD only if capacity remains. Keep the preview unsigned if the vault is full.",
+            "action": "Open Deposit and preview 10 RLUSD only if capacity remains.",
             "cost": "Gas 未公开/待核实 (approval + deposit; check wallet quote) · Capital 10 RLUSD example if open · Time 未公开/待核实",
             "verification": "For a completed supply, verify the RLUSD spend and shares in Your Position.",
-            "risk": "A full cap can prevent entry between preview and submission."
+            "risk": "A full cap can prevent entry between preview and submission.",
+            "optionalAction": "Submit only if the vault has sufficient capacity."
           },
           {
             "tier": "P1",
@@ -90677,7 +90691,7 @@
         "tiers": {
           "P0": {
             "label": "必做 · Essential",
-            "description": "Identify the exact product and verify one entry or unsigned preview."
+            "description": "Identify the exact product and check the unsigned preview. Signing is optional."
           },
           "P1": {
             "label": "加分 · Bonus",
@@ -90698,10 +90712,11 @@
           },
           {
             "tier": "P0",
-            "action": "Select Deposit with USDC and preview 10 USDC. Keep it unsigned if the app quotes a higher minimum or gates access.",
+            "action": "Select Deposit with USDC and preview 10 USDC. Check the quoted minimum and access requirements.",
             "cost": "Gas 未公开/待核实 (approval + deposit; check wallet quote) · Capital 10 USDC example if accepted · Time 未公开/待核实",
             "verification": "Verify the app position and share mint on its displayed network.",
-            "risk": "Vault fees and underlying positions can reduce net returns."
+            "risk": "Vault fees and underlying positions can reduce net returns.",
+            "optionalAction": "Submit only if the vault accepts the amount and your wallet has access."
           },
           {
             "tier": "P1",
@@ -90848,7 +90863,7 @@
         "tiers": {
           "P0": {
             "label": "必做 · Essential",
-            "description": "Identify the exact product and verify one entry or unsigned preview."
+            "description": "Identify the exact product and check the unsigned preview. Signing is optional."
           },
           "P1": {
             "label": "加分 · Bonus",
@@ -90869,10 +90884,11 @@
           },
           {
             "tier": "P0",
-            "action": "In Deposit, preview 10 USDC and check the resulting Plasma Vault shares. Approve only the amount entered.",
+            "action": "In Deposit, preview 10 USDC and check the resulting Plasma Vault shares.",
             "cost": "Gas 未公开/待核实 (approval + deposit; check wallet quote) · Capital 10 USDC example · Time 未公开/待核实",
             "verification": "Check share balance and the Plasma Vault deposit receipt.",
-            "risk": "A share depends on multiple underlying vault and lending contracts."
+            "risk": "A share depends on multiple underlying vault and lending contracts.",
+            "optionalAction": "Approve only the amount entered."
           },
           {
             "tier": "P1",
@@ -91019,7 +91035,7 @@
         "tiers": {
           "P0": {
             "label": "必做 · Essential",
-            "description": "Identify the exact product and verify one entry or unsigned preview."
+            "description": "Identify the exact product and check the unsigned preview. Signing is optional."
           },
           "P1": {
             "label": "加分 · Bonus",
@@ -91040,10 +91056,11 @@
           },
           {
             "tier": "P0",
-            "action": "In Swap, preview $10 of ETH to USDC and retain separate ETH for gas. Submit if the route and minimum received are acceptable.",
+            "action": "In Swap, preview a $10 ETH → USDC quote. Check the route and minimum received.",
             "cost": "Gas 未公开/待核实 (swap; check wallet quote) · Capital $10 ETH swap example · Time 未公开/待核实",
             "verification": "Verify the SyncSwap router receipt and received USDC on zkSync Era.",
-            "risk": "Price impact, slippage and router exposure can reduce the net output."
+            "risk": "Price impact, slippage and router exposure can reduce the net output.",
+            "optionalAction": "Submit only if the route and minimum received match your intent. Keep separate ETH for gas."
           },
           {
             "tier": "P1",
@@ -91190,7 +91207,7 @@
         "tiers": {
           "P0": {
             "label": "必做 · Essential",
-            "description": "Identify the exact product and verify one entry or unsigned preview."
+            "description": "Identify the exact product and check the unsigned preview. Signing is optional."
           },
           "P1": {
             "label": "加分 · Bonus",
@@ -91211,10 +91228,11 @@
           },
           {
             "tier": "P0",
-            "action": "If the vault permits your wallet, preview a 10 USDC Deposit request. Confirm the pending status mechanics before signing.",
+            "action": "If the vault permits your wallet, preview a 10 USDC Deposit request. Check how pending requests are handled.",
             "cost": "Gas 未公开/待核实 (approval + deposit request; check wallet quote) · Capital 10 USDC example queued if accepted · Time 未公开/待核实",
             "verification": "Match the pending request to your wallet in Lagoon, then check share credit at settlement.",
-            "risk": "Eligibility limits and forward NAV pricing can affect the entry."
+            "risk": "Eligibility limits and forward NAV pricing can affect the entry.",
+            "optionalAction": "Sign the request only if you accept the pending deposit terms."
           },
           {
             "tier": "P1",
@@ -91361,7 +91379,7 @@
         "tiers": {
           "P0": {
             "label": "必做 · Essential",
-            "description": "Identify the exact product and verify one entry or unsigned preview."
+            "description": "Identify the exact product and check the unsigned preview. Signing is optional."
           },
           "P1": {
             "label": "加分 · Bonus",
@@ -91382,10 +91400,11 @@
           },
           {
             "tier": "P0",
-            "action": "In Deposit, choose an accepted asset you already hold and preview $10 worth. Confirm only if minimum shares and input contract are shown.",
+            "action": "In Deposit, choose an accepted asset you already hold and preview $10 worth. Check the minimum shares and input contract.",
             "cost": "Gas 未公开/待核实 (approval if required + deposit; check wallet quote) · Capital $10 accepted-asset example · Time 未公开/待核实",
             "verification": "Check the CIAN share balance and the mint from the listed vault contract.",
-            "risk": "Routing or strategy debt can affect the value of vault shares."
+            "risk": "Routing or strategy debt can affect the value of vault shares.",
+            "optionalAction": "Confirm only if the preview shows the expected minimum shares and input contract."
           },
           {
             "tier": "P1",
@@ -91532,7 +91551,7 @@
         "tiers": {
           "P0": {
             "label": "必做 · Essential",
-            "description": "Identify the exact product and verify one entry or unsigned preview."
+            "description": "Identify the exact product and check the unsigned preview. Signing is optional."
           },
           "P1": {
             "label": "加分 · Bonus",
@@ -91553,10 +91572,11 @@
           },
           {
             "tier": "P0",
-            "action": "In Swap, preview 10 USDC → USDT on that V1 route. Only submit when the venue and minimum received can both be verified.",
+            "action": "In Swap, preview 10 USDC → USDT on that V1 route. Check the venue and minimum received.",
             "cost": "Gas 未公开/待核实 (approval + swap if verified; check wallet quote) · Capital 10 USDC example swap · Time 未公开/待核实",
             "verification": "On Base explorer, check the swap recipient, actual USDT amount and V1 router.",
-            "risk": "Thin liquidity, stablecoin depeg or extensions can worsen execution."
+            "risk": "Thin liquidity, stablecoin depeg or extensions can worsen execution.",
+            "optionalAction": "Submit only when the venue and minimum received can both be verified."
           },
           {
             "tier": "P1",

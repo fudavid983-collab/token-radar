@@ -24,3 +24,13 @@ Use multiple internal models to compare screenshots of equivalent views in pairs
 ## Win-rate threshold
 
 Divide the number of Token Radar wins by the number of completed comparisons. If the win rate is below 80%, limit revisions to visual clarity and ranking credibility. Keep the feature set fixed.
+
+## Q11 internal blind review #2
+
+Two independent reviewers compared the Q10 opening view with the light variant in opposite orders. Each inspected the archived home image, the live desktop rendering and the SyncSwap farming checklist. Both selected the Q10 main view for its earlier leaderboard and visible scoring rules. Each would use the checklist for unsigned checks and would pause before moving funds.
+
+| Main wins | Light variant wins | Ties | Main win rate | Threshold |
+| ---: | ---: | ---: | ---: | ---: |
+| 2 | 0 | 0 | 2/2 (100%) | 80% |
+
+The Dune homepage was shown after votes were locked for visual hierarchy only. The notes include the three answers from each reviewer, the source revisions and rendering checks, and five prioritized follow-ups. [Q11 blind review #2 notes](blind-review-2-notes.md)

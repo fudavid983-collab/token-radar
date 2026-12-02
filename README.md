@@ -1,53 +1,75 @@
 # Token Radar
 
-Token Radar is an entry for make.fun’s **token-radar-01** competition. It ranks DeFi protocols with no detected token signal, matches them with tokenized peers, and presents the results in an offline dashboard. The leaderboard ships with 150 ranked candidates. Its Top 20 link to protocol dossiers with score breakdowns, peer comparisons, TVL history and farming checklists.
+Token Radar is an offline dashboard for make.fun's **token-radar-01** competition. It ranks DeFi protocols with no detected token signal and estimates potential fully diluted valuation (FDV) using tokenized peers. The leaderboard contains **150 candidates**, and the **top 20 by score** have dossiers with score breakdowns, peer comparisons, TVL history and farming checklists.
 
 ## Run locally
 
-Use Node.js 22. From the repository root:
+Use Node.js 22.18 or later in the Node.js 22 series and run these commands from the repository root.
 
 ```sh
 npm ci
 npm run start
 ```
 
-`npm run start` type-checks the project, reads the checked-in snapshot and regenerates `board.json`, `dossier.json` and `dashboard/data.js`. Open [dashboard/index.html](dashboard/index.html) directly from disk. The checked-in dashboard also opens before installing dependencies. Rendering and navigation between the leaderboard, details and [methodology](dashboard/methodology.html) work offline without a server. The initial dependency install needs npm registry access or a populated cache.
+Run `node main.ts` to regenerate `board.json`, `dossier.json` and `dashboard/data.js` directly from the checked-in snapshot and supplemental observations. The start script type-checks the project before running the same generator. Open [dashboard/index.html](dashboard/index.html) from disk. The checked-in dashboard, detail pages and [methodology](dashboard/methodology.html) work offline without a server. Installing dependencies requires npm registry access or a populated cache.
 
-To refresh the source snapshot separately, run `npm run fetch-data` with `curl` available and network access. After refreshing the snapshot, review the supplemental observations and farming coverage before regenerating.
+To refresh the source snapshot, run `npm run fetch-data` with `curl` and network access. Review the supplemental observations and farming coverage before regenerating.
 
 ## Data sources and coverage
 
-- [DefiLlama protocols snapshot](data/snapshot.json) contains **9,142 protocol records**, fetched on **2026-12-01 at 17:10:48 UTC** from the [protocols endpoint](https://api.llama.fi/protocols).
-- [board.json](board.json) contains the top 150 of 354 ranked candidates with a valid twin. The dashboard shows the score Top 20, the TVL Top 10, and sector shares by count across the full board. Its Top 10 share is the ten largest TVLs divided by total board TVL.
-- [Supplemental observations](data/detail-observations.json) preserve DefiLlama daily TVL and CoinGecko peer FDV quotes. The detail view shows each source and observation time. The 30- and 90-day changes compare the exact UTC dates with the board snapshot TVL.
+- The [DefiLlama protocols snapshot](data/snapshot.json) contains **9,142 records** fetched at **2026-12-01 17:10:48 UTC**. Of **354 ranked candidates** with a valid peer, the top **150** appear in [board.json](board.json). The dashboard shows the score Top 20, the TVL Top 10, and sector shares by count across all 150 rows. The TVL Top 10 share divides their combined TVL by total board TVL.
+- [Supplemental observations](data/detail-observations.json) record DefiLlama daily TVL and CoinGecko peer FDV quotes. The 30- and 90-day comparisons use the frozen snapshot TVL and exact UTC baseline dates.
+- The 30-day TVL benchmark covers the top **50 of 150** ranked rows. Its largest increase is Tydro at **301.27%**. The dashboard also compares the **20 of 150** protocols with dossiers, where Metric V1 leads at **102.42%**.
 
 ## Scoring methodology
 
-Candidates need at least $1 million in reported TVL and no token signal in their linked protocol group. The filter checks symbols, token addresses, asset tokens, CoinGecko and CoinMarketCap IDs, and positive market caps. It excludes inactive entries, centralized exchanges, staking and restaking, and known wrapped or pegged assets. Snapshot coverage can miss existing tokens. See the [ranking code](src/ranking.ts) for the full rules.
+Eligibility requires reported TVL of at least **$1 million** and no detected token signal in the linked protocol group. Token signals include symbols, token addresses, asset tokens, CoinGecko and CoinMarketCap IDs, and positive market capitalization. The filter excludes inactive entries, centralized exchanges, staking and restaking, and known wrapped or pegged assets. [Ranking implementation](src/ranking.ts)
 
 | Dimension | Nominal weight | Input |
 | --- | ---: | --- |
 | Scale | 25% | Reported protocol TVL in USD |
-| Monetization | 25% | A recorded fees adapter provides an observed value of 1 |
-| Users | 20% | Count of reported chains with positive TVL, used as a reach proxy |
+| Monetization | 25% | An observed value of 1 when a fees adapter is recorded |
+| Users | 20% | Number of chains with positive TVL as a proxy for reach |
 | Sector | 15% | Same-category protocol count after TVL, status and category filters, including tokenized peers |
-| Readiness | 15% | Whole days since DefiLlama listing, used as a maturity proxy |
+| Readiness | 15% | Whole days since DefiLlama listing as a proxy for maturity |
 
-Each observed input is normalized as `log1p(value) / log1p(max)` using the maximum among candidates with a valid twin. When the observed maximum is zero, the normalized value is zero. The score is 100 times the weighted sum of normalized inputs divided by the sum of observed nominal weights. Unavailable inputs, including the absence of a recorded fees adapter, are omitted from that denominator. The dossier stores the raw and normalized inputs, nominal weights, missing dimension names and total weight used. Score ties use higher TVL, then slug.
+Each observed input is normalized as `log1p(value) / log1p(max)`, where the maximum comes from candidates with a valid peer. An observed maximum of zero gives a normalized value of zero. The score is 100 times the weighted sum of normalized inputs divided by `weightUsed`, the sum of nominal weights for observed inputs. Missing inputs are omitted. Each observed dimension's effective weight is its nominal weight divided by `weightUsed`. Ties are broken by higher TVL, then by slug.
 
-A twin needs the same DefiLlama category, at least $1 million TVL and a positive circulating market cap. The matcher minimizes absolute log TVL distance and breaks ties by slug. The valuation anchor is the candidate TVL multiplied by the twin’s circulating market cap / TVL ratio. The potential FDV range applies 1× and 3× to that anchor. The detail view separately reports the observed peer FDV / TVL ratio when available.
+A tokenized peer must share the DefiLlama category, have at least **$1 million** in TVL and have a positive circulating market cap. The matcher minimizes absolute log TVL distance and breaks ties by slug. The valuation anchor is the candidate's TVL multiplied by the peer's circulating market cap / TVL ratio. The potential FDV range is **1×–3×** that anchor, with each endpoint rounded to the nearest USD. Where available, the dossier separately displays the peer's observed FDV / TVL ratio and quote time.
 
-## Known data gaps
+## Known gaps
 
-- **Revenue amounts are unavailable** in this snapshot. The dashboard revenue column displays an em dash. The fees adapter records data coverage and serves as a scoring proxy.
-- **12 candidates lack a valid twin.** The `withoutTwin` array in [dossier.json](dossier.json) names each candidate and records its specific matching gap. They have indicative scores and no peer valuation.
-- User counts, issuance schedules, and some exact-date TVL and peer FDV observations are unavailable. Missing values stay unavailable. Keep those gaps explicit when refreshing the data.
-
-The Top 20 [farming checklists](src/farming.ts) document conditional steps, estimated gas, capital and time, verification, and risks. The hypothetical aggregate distribution uses 5–10% of observed peer FDV where available. Individual allocations and eligibility remain unverified.
+- Token detection depends on the snapshot and can miss existing tokens. Actual revenue and active-user counts are unavailable. Scoring uses fees adapter coverage and positive-TVL chain count as proxies.
+- The board has **11 empty official-site URLs** and **32 explicit nulls** across scoring inputs, normalized values and adapter flags. `tvlGrowth30d` is available for **50/150** board rows, with the key absent on the other 100. The separate detail comparison covers **20/150**. Some exact-date TVL and peer FDV observations are unavailable. [Dossier and coverage records](dossier.json)
+- **12 eligible candidates** lack a valid peer and are recorded in the dossier's `withoutTwin` list with indicative scores and no valuation. Each ranked candidate's valuation relies on a single peer, and large TVL differences limit comparability. [Scoring model review](scoring-model-review-notes.md)
+- Issuance schedules and individual eligibility and allocations remain unverified. Where peer FDV is available, the farming checklist illustrates a hypothetical aggregate distribution of **5–10%** of that FDV. [Farming checklists](src/farming.ts)
 
 ## Submission
 
-- [Dashboard overview](screenshots/dashboard-v1.png)
-- [Gauntlet protocol detail](screenshots/detail-v1.png)
-- [Scoring methodology](screenshots/methodology-v1.png)
-- [Codex task archive index](transcripts/README.md)
+- [Q14 home data stories](screenshots/data-stories-v2.png)
+- [Q10 protocol detail](screenshots/detail-q10.png)
+- [Q10 scoring methodology](screenshots/methodology-q10.png)
+- [Codex task archive](transcripts/README.md)
+- [Submission checklist](SUBMISSION-CHECKLIST.md)
+
+The Q10 detail and methodology captures predate the current pages. See the checklist for screenshot readiness and the filtered view required by make.fun.
+
+## Screenshot archive
+
+| Screenshot | Dimensions | Purpose |
+| --- | --- | --- |
+| [dashboard-v1.png](screenshots/dashboard-v1.png) | 1920 × 1080 | Original overview with summary metrics, leaderboard, and TVL and sector charts |
+| [data-stories-v2.png](screenshots/data-stories-v2.png) | 1920 × 1080 | Q14 homepage data stories with explicit comparison samples |
+| [data-stories-v1.png](screenshots/data-stories-v1.png) | 1920 × 1080 | First data story cards and sector heatmap |
+| [detail-q10.png](screenshots/detail-q10.png) | 1920 × 1080 | Q10 detail with score breakdown and source and coverage disclosures |
+| [detail-v1.png](screenshots/detail-v1.png) | 1920 × 1080 | Original Gauntlet detail with score, tokenized peer and TVL history |
+| [farming-q10.png](screenshots/farming-q10.png) | 1920 × 1080 | Q10 farming view archived for the first blind review |
+| [farming-v1.png](screenshots/farming-v1.png) | 1920 × 1080 | SyncSwap farming checklist with costs, verification and risks |
+| [home-q10.png](screenshots/home-q10.png) | 1920 × 1080 | Q10 first fold with a denser leaderboard and visible scoring context |
+| [home-q12.png](screenshots/home-q12.png) | 1920 × 1080 | Q12 first fold archived after the second blind-review fixes |
+| [home-q13.png](screenshots/home-q13.png) | 1920 × 1080 | Q13 first fold showing the weight used beside each score |
+| [home-v2.png](screenshots/home-v2.png) | 1920 × 1080 | Revised homepage with 30-day TVL trends and sector drilldown |
+| [methodology-q10.png](screenshots/methodology-q10.png) | 1920 × 1080 | Q10 methodology with expanded data gap and coverage disclosures |
+| [methodology-v1.png](screenshots/methodology-v1.png) | 1920 × 1080 | Original methodology covering data provenance, scoring, eligibility and valuation |
+
+[English README](README-EN.md)

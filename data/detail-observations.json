@@ -281,6 +281,306 @@
           "missingReason": "The requested date precedes the first TVL observation (2026-10-12 UTC)."
         }
       }
+    },
+    "wan-bridge": {
+      "source": "https://api.llama.fi/protocol/wan-bridge",
+      "retrievedAt": "2026-12-02T00:27:18.276317+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 5794113
+        }
+      }
+    },
+    "bitfi-basis": {
+      "source": "https://api.llama.fi/protocol/bitfi-basis",
+      "retrievedAt": "2026-12-02T00:27:16.724280+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 244264155
+        }
+      }
+    },
+    "yieldfi": {
+      "source": "https://api.llama.fi/protocol/yieldfi",
+      "retrievedAt": "2026-12-02T00:27:17.408296+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 11191748
+        }
+      }
+    },
+    "ember": {
+      "source": "https://api.llama.fi/protocol/ember",
+      "retrievedAt": "2026-12-02T00:27:17.624301+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 96804722
+        }
+      }
+    },
+    "mev-capital": {
+      "source": "https://api.llama.fi/protocol/mev-capital",
+      "retrievedAt": "2026-12-02T00:27:18.208315+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 9674664
+        }
+      }
+    },
+    "d2-finance": {
+      "source": "https://api.llama.fi/protocol/d2-finance",
+      "retrievedAt": "2026-12-02T00:27:16.760281+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 24544585
+        }
+      }
+    },
+    "noon": {
+      "source": "https://api.llama.fi/protocol/noon",
+      "retrievedAt": "2026-12-02T00:27:17.540300+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 37394359
+        }
+      }
+    },
+    "aera-v3": {
+      "source": "https://api.llama.fi/protocol/aera-v3",
+      "retrievedAt": "2026-12-02T00:27:17.604301+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 193235853
+        }
+      }
+    },
+    "usdd": {
+      "source": "https://api.llama.fi/protocol/usdd",
+      "retrievedAt": "2026-12-02T00:27:16.812282+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 1247261644
+        }
+      }
+    },
+    "mystic-finance-lending": {
+      "source": "https://api.llama.fi/protocol/mystic-finance-lending",
+      "retrievedAt": "2026-12-02T00:27:17.608301+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 31484561
+        }
+      }
+    },
+    "40-acres": {
+      "source": "https://api.llama.fi/protocol/40-acres",
+      "retrievedAt": "2026-12-02T00:27:17.576300+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 32189946
+        }
+      }
+    },
+    "ambient": {
+      "source": "https://api.llama.fi/protocol/ambient",
+      "retrievedAt": "2026-12-02T00:27:19.180339+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 1816975
+        }
+      }
+    },
+    "templar-lending": {
+      "source": "https://api.llama.fi/protocol/templar-lending",
+      "retrievedAt": "2026-12-02T00:27:19.040335+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 29627243
+        }
+      }
+    },
+    "capyfi": {
+      "source": "https://api.llama.fi/protocol/capyfi",
+      "retrievedAt": "2026-12-02T00:27:18.316318+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 6521868
+        }
+      }
+    },
+    "royco-v1": {
+      "source": "https://api.llama.fi/protocol/royco-v1",
+      "retrievedAt": "2026-12-02T00:27:19.064336+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 1533454
+        }
+      }
+    },
+    "aera-v2": {
+      "source": "https://api.llama.fi/protocol/aera-v2",
+      "retrievedAt": "2026-12-02T00:27:17.740304+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 44877571
+        }
+      }
+    },
+    "revert-lend": {
+      "source": "https://api.llama.fi/protocol/revert-lend",
+      "retrievedAt": "2026-12-02T00:27:18.000310+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 5953760
+        }
+      }
+    },
+    "extended-perps": {
+      "source": "https://api.llama.fi/protocol/extended-perps",
+      "retrievedAt": "2026-12-02T00:27:18.204315+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 108215161
+        }
+      }
+    },
+    "yuzu-money": {
+      "source": "https://api.llama.fi/protocol/yuzu-money",
+      "retrievedAt": "2026-12-02T00:27:18.836330+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 77041019
+        }
+      }
+    },
+    "tydro": {
+      "source": "https://api.llama.fi/protocol/tydro",
+      "retrievedAt": "2026-12-02T00:27:18.912332+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 126064761
+        }
+      }
+    },
+    "fstswap": {
+      "source": "https://api.llama.fi/protocol/fstswap",
+      "retrievedAt": "2026-12-02T00:27:19.284341+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 13536809
+        }
+      }
+    },
+    "agni-finance": {
+      "source": "https://api.llama.fi/protocol/agni-finance",
+      "retrievedAt": "2026-12-02T00:27:19.637594+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 15949872
+        }
+      }
+    },
+    "xrpl-dex": {
+      "source": "https://api.llama.fi/protocol/xrpl-dex",
+      "retrievedAt": "2026-12-02T00:27:18.772329+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 33564830
+        }
+      }
+    },
+    "katana-dex": {
+      "source": "https://api.llama.fi/protocol/katana-dex",
+      "retrievedAt": "2026-12-02T00:27:20.136363+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 8491585
+        }
+      }
+    },
+    "flux-finance": {
+      "source": "https://api.llama.fi/protocol/flux-finance",
+      "retrievedAt": "2026-12-02T00:27:19.972358+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 43700531
+        }
+      }
+    },
+    "9summits": {
+      "source": "https://api.llama.fi/protocol/9summits",
+      "retrievedAt": "2026-12-02T00:27:19.516347+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 19278033
+        }
+      }
+    },
+    "rocketswap-anubis-v2": {
+      "source": "https://api.llama.fi/protocol/rocketswap-anubis-v2",
+      "retrievedAt": "2026-12-02T00:27:19.756353+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 319058387
+        }
+      }
+    },
+    "arrakis-modular": {
+      "source": "https://api.llama.fi/protocol/arrakis-modular",
+      "retrievedAt": "2026-12-02T00:27:20.672376+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 55703541
+        }
+      }
+    },
+    "neutral-trade": {
+      "source": "https://api.llama.fi/protocol/neutral-trade",
+      "retrievedAt": "2026-12-02T00:27:19.780354+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 23179893
+        }
+      }
+    },
+    "project-x": {
+      "source": "https://api.llama.fi/protocol/project-x",
+      "retrievedAt": "2026-12-02T00:27:20.424370+00:00",
+      "points": {
+        "30": {
+          "date": "2026-11-01T00:00:00+00:00",
+          "tvl": 35798989
+        }
+      }
     }
   },
   "peerFdv": {
@@ -325,5 +625,73 @@
       "asOf": "2026-11-26T03:33:39.000Z"
     }
   },
-  "peerFdvSource": "https://api.coingecko.com/api/v3/coins/markets"
+  "peerFdvSource": "https://api.coingecko.com/api/v3/coins/markets",
+  "officialUrls": {
+    "mev-capital": {
+      "source": "https://api.llama.fi/protocol/mev-capital",
+      "retrievedAt": "2026-12-02T00:27:18.208315+00:00",
+      "url": "",
+      "missingReason": "DefiLlama returned an empty url field."
+    },
+    "fstswap": {
+      "source": "https://api.llama.fi/protocol/fstswap",
+      "retrievedAt": "2026-12-02T00:27:19.284341+00:00",
+      "url": "",
+      "missingReason": "DefiLlama returned an empty url field."
+    },
+    "rocketswap-anubis-v2": {
+      "source": "https://api.llama.fi/protocol/rocketswap-anubis-v2",
+      "retrievedAt": "2026-12-02T00:27:19.756353+00:00",
+      "url": "",
+      "missingReason": "DefiLlama returned an empty url field."
+    },
+    "azverse-perps": {
+      "source": "https://api.llama.fi/protocol/azverse-perps",
+      "retrievedAt": "2026-12-02T00:27:20.236365+00:00",
+      "url": "",
+      "missingReason": "DefiLlama returned an empty url field."
+    },
+    "fluxbeam": {
+      "source": "https://api.llama.fi/protocol/fluxbeam",
+      "retrievedAt": "2026-12-02T00:27:21.504396+00:00",
+      "url": "",
+      "missingReason": "DefiLlama returned an empty url field."
+    },
+    "vaulta-ram": {
+      "source": "https://api.llama.fi/protocol/vaulta-ram",
+      "retrievedAt": "2026-12-02T00:27:20.592374+00:00",
+      "url": "",
+      "missingReason": "DefiLlama returned an empty url field."
+    },
+    "flap-sh": {
+      "source": "https://api.llama.fi/protocol/flap-sh",
+      "retrievedAt": "2026-12-02T00:27:20.944383+00:00",
+      "url": "",
+      "missingReason": "DefiLlama returned an empty url field."
+    },
+    "communityv3": {
+      "source": "https://api.llama.fi/protocol/communityv3",
+      "retrievedAt": "2026-12-02T00:27:20.804379+00:00",
+      "url": "",
+      "missingReason": "DefiLlama returned an empty url field."
+    },
+    "diamond-finance": {
+      "source": "https://api.llama.fi/protocol/diamond-finance",
+      "retrievedAt": "2026-12-02T00:27:20.346570+00:00",
+      "url": "",
+      "missingReason": "DefiLlama returned an empty url field."
+    },
+    "origami-finance": {
+      "source": "https://api.llama.fi/protocol/origami-finance",
+      "retrievedAt": "2026-12-02T00:27:21.564398+00:00",
+      "url": "",
+      "missingReason": "DefiLlama returned an empty url field."
+    },
+    "hashport": {
+      "source": "https://api.llama.fi/protocol/hashport",
+      "retrievedAt": "2026-12-02T00:27:21.752402+00:00",
+      "url": "",
+      "missingReason": "DefiLlama returned an empty url field."
+    }
+  }
 }

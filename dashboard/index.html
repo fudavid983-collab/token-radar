@@ -8,15 +8,15 @@
   <script defer src="data.js"></script>
   <script defer src="story-data.js"></script>
   <!-- historical --><script defer src="growth.js"></script><!-- end historical -->
+  <script defer src="protocol-detail.js"></script>
   <script defer src="app.js"></script>
   <!-- historical --><script defer src="detail.js"></script><!-- end historical -->
   <style>
     #sealed-view label { display: inline-flex; align-items: center; gap: .5rem; margin: .8rem 1rem .3rem 0; }
     #sealed-view :is(input, select) { color-scheme: dark; font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: .4rem; padding: .4rem .6rem; }
     #sealed-results { color: var(--muted); }
-    #sealed-detail :is(h2, h3, ol) { margin: .8rem 0; }
-    #sealed-detail ol { padding-left: 1.5rem; max-width: 90ch; }
-    #sealed-detail li { margin: .6rem 0; }
+    #sealed-steps { padding: 0 1.5rem .8rem 3rem; max-width: 90ch; }
+    #sealed-steps li { margin: .6rem 0; }
   </style>
 </head>
 <body class="board-page">
@@ -161,30 +161,20 @@
             <h2 id="radar-heading">Five-dimensional score</h2>
             <p id="detail-weight"></p>
           </div>
-          <div class="score-layout">
-            <canvas id="detail-radar" width="540" height="510" role="img" aria-label="Radar of five scores on a 0–100 scale. Values are listed in the scoring table."></canvas>
-            <div class="table-wrap detail-table" tabindex="0" role="region" aria-label="Scoring inputs">
-              <table>
-                <thead><tr><th scope="col">Dimension and method</th><th scope="col">Raw input</th><th scope="col">Nominal weight</th><th scope="col">Effective weight</th><th scope="col">Score / 100</th></tr></thead>
-                <tbody id="detail-components"></tbody>
-              </table>
-            </div>
+          <canvas id="detail-radar" class="detail-radar" width="480" height="320" role="img"></canvas>
+          <div class="table-wrap detail-table" tabindex="0" role="region" aria-label="Scoring inputs">
+            <table>
+              <thead><tr><th scope="col">Dimension and method</th><th scope="col">Raw input</th><th scope="col">Nominal weight</th><th scope="col">Effective weight</th><th scope="col">Score / 100</th></tr></thead>
+              <tbody id="detail-components"></tbody>
+            </table>
           </div>
           <p class="table-note" id="score-method"></p>
         </section>
 
         <div class="detail-side">
           <section class="panel" aria-labelledby="peer-heading">
-            <div class="panel-heading"><h2 id="peer-heading">Tokenized peer</h2><p id="peer-selection"></p></div>
-            <div class="table-wrap detail-table" tabindex="0" role="region" aria-label="Peer valuation">
-              <table>
-                <thead><tr><th scope="col">Protocol</th><th scope="col">FDV</th><th scope="col">TVL</th><th scope="col">FDV / TVL (display)</th><th scope="col">Circulating market cap / TVL (valuation anchor)</th></tr></thead>
-                <tbody id="detail-peer"></tbody>
-              </table>
-            </div>
-            <p class="table-note" id="peer-method"></p>
-            <p class="table-note" id="peer-confidence"></p>
-            <p class="table-note detail-source" id="peer-source"></p>
+            <div class="panel-heading"><h2 id="peer-heading">Tokenized peer comparison</h2></div>
+            <div id="detail-peer" class="peer-card"></div>
           </section>
           <section class="panel" aria-labelledby="timeline-heading">
             <div class="panel-heading"><h2 id="timeline-heading">TVL timeline</h2><p id="timeline-method"></p></div>
@@ -222,11 +212,11 @@
         <div class="brand"><span aria-hidden="true" class="radar"></span>Token Radar</div>
         <div class="trust"><span><i></i>DefiLlama</span><time id="sealed-date"></time></div>
       </div>
-      <div class="intro"><h1>Pre-token valuation board</h1>
+      <div class="intro" id="sealed-intro"><h1>Pre-token valuation board</h1>
         <p>Protocols with no recorded token, ranked by their implied launch value in USD.</p>
       </div>
     </header>
-    <dl class="kpis">
+    <dl class="kpis" id="sealed-kpis">
       <div><dt>Ranked protocols</dt><dd id="sealed-count"></dd><small>Watchlist and early candidates</small></div>
       <div><dt>Watchlist coverage</dt><dd id="sealed-watch"></dd><small>Protocols from the sealed watchlist</small></div>
       <div><dt>Peer valuations</dt><dd id="sealed-peers"></dd><small>Anchored to circulating market cap / TVL</small></div>
@@ -237,12 +227,29 @@
       <p class="story-source"></p>
       <div class="story-grid"></div>
     </section>
-    <section class="panel" id="sealed-detail" hidden aria-labelledby="sealed-title">
-      <div class="panel-heading"><a href="#sealed-list">← Back to board</a>
-        <h2 id="sealed-title" tabindex="-1"></h2><p id="sealed-metrics"></p>
-        <p id="sealed-method"></p><h3>Farming checklist</h3><ol id="sealed-steps"></ol>
+    <article id="sealed-detail" hidden aria-labelledby="sealed-title">
+      <nav class="detail-nav" aria-label="Protocol details"><a href="#sealed-list">← Back to board</a></nav>
+      <header class="panel detail-hero">
+        <div><p id="sealed-category" class="detail-category"></p>
+          <h2 id="sealed-title" tabindex="-1"></h2><p id="sealed-metrics"></p>
+        </div>
+      </header>
+      <div class="detail-grid">
+        <section class="panel" aria-labelledby="sealed-radar-heading">
+          <div class="panel-heading"><h3 id="sealed-radar-heading">Five-dimensional score</h3><p id="sealed-score"></p></div>
+          <canvas id="sealed-radar" class="detail-radar" width="480" height="320" role="img"></canvas>
+          <p class="table-note">Scale uses TVL. Users uses the absolute seven-day TVL change. Category counts eligible same-category protocols. Readiness uses days since listing. Fees-adapter coverage is missing in this snapshot.</p>
+        </section>
+        <section class="panel" id="sealed-peer-panel" hidden aria-labelledby="sealed-peer-heading">
+          <div class="panel-heading"><h3 id="sealed-peer-heading">Tokenized peer comparison</h3></div>
+          <div id="sealed-peer" class="peer-card"></div>
+        </section>
       </div>
-    </section>
+      <section class="panel farming-panel" aria-labelledby="sealed-farming-heading">
+        <div class="panel-heading"><p id="sealed-method"></p><h3 id="sealed-farming-heading">Farming checklist</h3></div>
+        <ol id="sealed-steps"></ol>
+      </section>
+    </article>
     <section class="panel leaderboard" id="sealed-list" aria-labelledby="sealed-heading">
       <div class="panel-heading">
         <h2 id="sealed-heading">Valuation leaderboard</h2>

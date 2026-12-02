@@ -4,13 +4,13 @@ import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 import { buildDossier } from '../vendor/makefun-board.ts'
 import { buildSealedBoard, type SealedSnapshot } from './sealed-board.ts'
+import { categoryIsMissing } from './scoring.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 
 export function sealedStories({ as_of, rows }: ReturnType<typeof buildSealedBoard> = buildSealedBoard(
   JSON.parse(readFileSync(join(root, 'input/snapshot.json'), 'utf8')) as SealedSnapshot
 )) {
-  const missing = /^(?:\s*|-|n\/a|none|null|unknown|unclassified|未分类\/缺失)$/i
   const hasTvl = rows.filter(row => Number.isFinite(row.tvl_usd) && row.tvl_usd >= 0)
   const hasGrowth = rows.flatMap(({ slug, name, change_7d }) =>
     change_7d != null && Number.isFinite(change_7d) ? [{ slug, name, change: change_7d }] : [])
@@ -22,7 +22,7 @@ export function sealedStories({ as_of, rows }: ReturnType<typeof buildSealedBoar
   let missingSector = 0
   for (const row of hasTvl) {
     const category = row.category?.trim() ?? ''
-    if (missing.test(category)) {
+    if (categoryIsMissing(category)) {
       missingSector++
       continue
     }
@@ -75,15 +75,17 @@ export function writeSealedEntry(values: { input?: string; output?: string } = {
   mkdirSync(dashboard, { recursive: true })
   mkdirSync(shots, { recursive: true })
   writeFileSync(join(out, 'board.json'), data + '\n')
-  writeFileSync(join(out, 'data.js'), `globalThis.sealedRadar = ${data};\n`)
+  const script = `globalThis.sealedRadar = ${data};\n`
+  writeFileSync(join(out, 'data.js'), script)
+  writeFileSync(join(dashboard, 'view-data.js'), script)
 
   // The checkout also serves the historical score view. Only ship the sealed view to the judge.
   const html = readFileSync(join(root, 'dashboard/index.html'), 'utf8')
     .replace(/<!-- historical -->[\s\S]*?<!-- end historical -->/g, '')
-    .replace('src="data.js"', 'src="../data.js"')
+    .replace('src="data.js"', 'src="view-data.js"')
   writeFileSync(join(dashboard, 'index.html'), html)
   writeFileSync(join(dashboard, 'story-data.js'), sealedStoryScript(board))
-  for (const name of ['app.js', 'style.css']) {
+  for (const name of ['app.js', 'style.css', 'protocol-detail.js']) {
     writeFileSync(join(dashboard, name), readFileSync(join(root, 'dashboard', name)))
   }
   const submission = join(root, 'screenshots/submission')

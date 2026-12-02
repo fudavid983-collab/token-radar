@@ -357,7 +357,8 @@ if (globalThis.sealedRadarStories) {
 
 if (globalThis.sealedRadar) renderSealedBoard(globalThis.sealedRadar)
 
-function renderSealedBoard({ rows, as_of, watchlist_size }) {
+function renderSealedBoard({ rows, as_of, watchlist_size, weights }) {
+  const { missing, categoryLabel, drawRadar, renderPeer } = protocolDetail
   const id = name => document.getElementById('sealed-' + name)
   const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 2 })
   const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
@@ -386,7 +387,7 @@ function renderSealedBoard({ rows, as_of, watchlist_size }) {
       link.href = '#protocol/' + encodeURIComponent(row.slug)
       link.textContent = row.name
       tr.insertCell().append(link)
-      tr.insertCell().textContent = row.category ?? 'Unclassified'
+      tr.insertCell().textContent = categoryLabel(row.category)
       for (const value of [money.format(row.tvl_usd), change(row.change_7d), dollars.format(row.implied_value_usd)]) {
         const td = tr.insertCell()
         td.className = 'numeric'
@@ -400,8 +401,8 @@ function renderSealedBoard({ rows, as_of, watchlist_size }) {
     const row = rows.find(item => location.hash === '#protocol/' + encodeURIComponent(item.slug))
     const previous = id('detail').dataset.slug
     id('detail').hidden = !row
-    id('list').hidden = Boolean(row)
-    id('stories').hidden = Boolean(row)
+    for (const section of ['intro', 'kpis', 'stories', 'list']) id(section).hidden = Boolean(row)
+    document.title = row ? `${row.name} · Token Radar` : 'Token Radar · Protocol Dashboard'
     if (!row) {
       if (previous) id('rows').querySelector(`tr[data-slug="${CSS.escape(previous)}"] a`)?.focus()
       delete id('detail').dataset.slug
@@ -409,7 +410,14 @@ function renderSealedBoard({ rows, as_of, watchlist_size }) {
     }
     id('detail').dataset.slug = row.slug
     id('title').textContent = row.name
+    id('category').textContent = categoryLabel(row.category)
+    id('score').textContent = row.score == null ? `Total ${missing} · Outside the scoring cohort`
+      : `Total ${row.score.toFixed(2)} / 100 · Missing dimensions omitted`
+    drawRadar(id('radar'), row.radar, weights)
+    id('peer-panel').hidden = !row.valuation
+    if (row.valuation) renderPeer(id('peer'), row.valuation, row.tvl_usd)
     id('metrics').textContent = `Rank #${row.rank} · Implied value ${dollars.format(row.implied_value_usd)} · TVL ${dollars.format(row.tvl_usd)} · 7-day TVL ${change(row.change_7d)} · Listed ${row.listed_at ?? 'date unreported'}`
+    id('method').hidden = Boolean(row.valuation?.peer)
     id('method').textContent = row.peer
       ? `Valuation uses ${row.peer.slug}, the same-sector peer closest in log TVL. Multiply candidate TVL by its circulating market cap (${dollars.format(row.peer.mcap)}) divided by its TVL (${dollars.format(row.peer.tvl)}). The sealed snapshot provides no FDV.`
       : 'No eligible peer anchor. The kit’s radar-1 fallback multiplies TVL by 0.25, a growth factor (1 + seven-day percentage clamped to −60…120 ÷ 200), and a maturity factor (0.6 + 0.4 × days listed, capped at 1,095, ÷ 1,095). Missing inputs use 0% growth and 365 days.'
@@ -418,7 +426,8 @@ function renderSealedBoard({ rows, as_of, watchlist_size }) {
       li.textContent = text
       return li
     }))
-    id('title').focus()
+    id('title').focus({ preventScroll: true })
+    window.scrollTo(0, 0)
   }
   filter.addEventListener('input', showRows)
   sort.addEventListener('change', showRows)

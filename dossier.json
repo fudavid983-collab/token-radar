@@ -21,7 +21,7 @@
         "rule": "Absolute value of snapshot change_7d as a TVL activity proxy"
       },
       "category": {
-        "label": "Sector",
+        "label": "Category",
         "rawUnit": "protocols",
         "rule": "Same-category count after TVL, status and category filters, including tokenized peers"
       },

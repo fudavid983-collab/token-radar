@@ -6,6 +6,7 @@ import { readSnapshot, source, writeAtomic } from './src/data.ts'
 import { sealedStories, sealedStoryScript, writeSealedEntry } from './src/dossier.ts'
 import { farmingPlan, farmingTiers } from './src/farming.ts'
 import { rank, weights } from './src/ranking.ts'
+import { categoryIsMissing, dimensions, scoreCandidates, snapshotActivity } from './src/scoring.ts'
 
 type HistoryPoint = { date: string, tvl: number | null, missingReason?: string }
 type HistoryObservation = {
@@ -23,48 +24,11 @@ type DetailObservations = {
   peerFdvSource: string
 }
 
-const dimensions = Object.keys(weights) as (keyof typeof weights)[]
-type Ranking = ReturnType<typeof rank>
-type Row = Ranking['ranked'][number] | Ranking['withoutTwin'][number]
-
-function scoreRows({ ranked, withoutTwin }: Ranking, activity: Map<string, number>) {
-  const inputs = new Map([...ranked, ...withoutTwin].map(({ slug, components }) => [slug, {
-    scale: components.scale.raw,
-    monetization: components.monetization.raw,
-    users: activity.get(slug) ?? null,
-    category: components.category.raw,
-    readiness: components.readiness.raw
-  }]))
-  const bounds = Object.fromEntries(dimensions.map(key => {
-    const values = [...inputs.values()].flatMap(input => input[key] === null ? [] : [input[key]])
-    return [key, { min: values.length ? Math.min(...values) : null,
-      max: values.length ? Math.max(...values) : null }]
-  })) as Record<keyof typeof weights, { min: number | null, max: number | null }>
-
-  function scoreFor(row: Row) {
-    const input = inputs.get(row.slug)!
-    let weightedScore = 0
-    let weightUsed = 0
-    const missingDimensions = dimensions.filter(key => input[key] === null)
-    const components = Object.fromEntries(dimensions.map(key => {
-      const raw = input[key]
-      const weight = weights[key]
-      const { min, max } = bounds[key]
-      if (raw === null || min === null || max === null) {
-        return [key, { raw, score: null, normalized: null, weight }]
-      }
-      const score = min === max ? 50 :
-        100 * (Math.log1p(raw) - Math.log1p(min)) / (Math.log1p(max) - Math.log1p(min))
-      weightedScore += score * weight
-      weightUsed += weight
-      // The dashboard radar reads normalized fractions. Score exposes the same result on a 0–100 scale.
-      return [key, { raw, score, normalized: score / 100, weight }]
-    }))
-    return { score: Math.round(100 * weightedScore / weightUsed) / 100, weightUsed, components, missingDimensions }
-  }
-
+function scoreRows(base: ReturnType<typeof rank>, activity: Map<string, number>) {
+  const { ranked, withoutTwin } = base
+  const { bounds, bySlug } = scoreCandidates(base, activity)
   const scored = ranked.map(row => {
-    const { missingDimensions, ...scores } = scoreFor(row)
+    const { missingDimensions, ...scores } = bySlug.get(row.slug)!
     const anchor = row.tvl * row.twinDetails.mcap / row.twinDetails.tvl
     return { ...row, ...scores, fdvMid: Math.round(2 * anchor),
       signals: { ...row.signals, missingDimensions } }
@@ -73,7 +37,7 @@ function scoreRows({ ranked, withoutTwin }: Ranking, activity: Map<string, numbe
   return {
     bounds,
     ranked: scored.map((row, index) => ({ ...row, rank: index + 1 })),
-    withoutTwin: withoutTwin.map(row => ({ ...row, ...scoreFor(row),
+    withoutTwin: withoutTwin.map(row => ({ ...row, ...bySlug.get(row.slug)!,
       airdropScenario: { low: null, high: null, reason: '暂无对标，无法估算' } }))
   }
 }
@@ -81,11 +45,7 @@ function scoreRows({ ranked, withoutTwin }: Ranking, activity: Map<string, numbe
 async function writeScoringBoard() {
   const { fetchedAt, protocols } = await readSnapshot()
   const base = rank(protocols, fetchedAt)
-  const activity = new Map(protocols.flatMap(protocol => {
-    const change = 'change_7d' in protocol ? protocol.change_7d : undefined
-    return typeof change === 'number' && Number.isFinite(change) ? [[protocol.slug, Math.abs(change)] as const] : []
-  }))
-  const { ranked, withoutTwin, bounds } = scoreRows(base, activity)
+  const { ranked, withoutTwin, bounds } = scoreRows(base, snapshotActivity(protocols))
   const { exclusions } = base
   const board = ranked.slice(0, 150)
   const observations: DetailObservations = JSON.parse(
@@ -98,7 +58,7 @@ async function writeScoringBoard() {
       scale: { label: 'Scale', rawUnit: 'USD', rule: 'Reported protocol TVL' },
       monetization: { label: 'Monetization', proxy: '费用适配器覆盖', rawUnit: 'adapter flag', rule: '1 if a fees adapter is recorded; revenue amounts are unavailable' },
       users: { label: 'Users', proxy: '七日 TVL 变动幅度', rawUnit: 'percentage points', rule: 'Absolute value of snapshot change_7d as a TVL activity proxy' },
-      category: { label: 'Sector', rawUnit: 'protocols', rule: 'Same-category count after TVL, status and category filters, including tokenized peers' },
+      category: { label: 'Category', rawUnit: 'protocols', rule: 'Same-category count after TVL, status and category filters, including tokenized peers' },
       readiness: { label: 'Readiness', rawUnit: 'days', rule: 'Whole days since DefiLlama listing, used as a maturity proxy' }
     },
     weights,
@@ -154,14 +114,9 @@ async function writeScoringBoard() {
     return { ...resolved, tvlGrowth30d: { baselineDate: growth.date, baselineTvl: growth.tvl, changeFraction: growth.changeFraction } }
   })
 
-  function categoryMissing(category: string | null) {
-    const value = category?.trim()
-    return !value || /^(?:-|n\/a|unknown|unclassified)$/i.test(value)
-  }
-
   const sectors = new Map<string | null, { category: string | null; slugs: string[]; tvl: number; scoreSum: number }>()
   for (const { category, slug, tvl, score } of boardWithGrowth) {
-    const track = categoryMissing(category) ? null : category
+    const track = categoryIsMissing(category) ? null : category
     const sector = sectors.get(track) ?? { category: track, slugs: [], tvl: 0, scoreSum: 0 }
     sector.slugs.push(slug)
     sector.tvl += tvl
@@ -280,14 +235,14 @@ async function writeScoringBoard() {
       boardFields: missingBoardFields,
       exclusionFields: allExclusions.flatMap(({ slug, category, tvl }) => {
         const fields = []
-        if (categoryMissing(category)) fields.push('category')
+        if (categoryIsMissing(category)) fields.push('category')
         if (tvl == null) fields.push('tvl')
         return fields.length ? [{ slug, fields }] : []
       }),
       withoutTwinFields: withoutTwin.map(({ slug, missingDimensions, category }) => ({
         slug,
         fields: ['valuation', ...missingDimensions.map(key => `components.${key}`),
-          ...(categoryMissing(category) ? ['category'] : [])]
+          ...(categoryIsMissing(category) ? ['category'] : [])]
       }))
     },
     missingOfficialUrls: boardWithGrowth.filter(row => !row.url?.trim())

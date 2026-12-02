@@ -7,7 +7,7 @@ import { buildSealedBoard, type SealedSnapshot } from './sealed-board.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 
-export function sealedStoryScript({ as_of, rows }: ReturnType<typeof buildSealedBoard> = buildSealedBoard(
+export function sealedStories({ as_of, rows }: ReturnType<typeof buildSealedBoard> = buildSealedBoard(
   JSON.parse(readFileSync(join(root, 'input/snapshot.json'), 'utf8')) as SealedSnapshot
 )) {
   const missing = /^(?:\s*|-|n\/a|none|null|unknown|unclassified|未分类\/缺失)$/i
@@ -30,7 +30,7 @@ export function sealedStoryScript({ as_of, rows }: ReturnType<typeof buildSealed
   }
   const sectorTop = [...sectors].sort(([aName, aTvl], [bName, bTvl]) => bTvl - aTvl || aName.localeCompare(bName, 'en')).slice(0, 10)
   const share = (tvl: number) => totalTvl > 0 ? tvl / totalTvl : null
-  const stories = {
+  return {
     asOf: as_of,
     candidates: rows.length,
     missingTvl: rows.length - hasTvl.length,
@@ -56,7 +56,10 @@ export function sealedStoryScript({ as_of, rows }: ReturnType<typeof buildSealed
       missing: missingSector
     }
   }
-  return `globalThis.sealedRadarStories = ${JSON.stringify(stories)};\n`
+}
+
+export function sealedStoryScript(board?: ReturnType<typeof buildSealedBoard>) {
+  return `globalThis.sealedRadarStories = ${JSON.stringify(sealedStories(board))};\n`
 }
 
 export function writeSealedEntry(values: { input?: string; output?: string } = {}) {

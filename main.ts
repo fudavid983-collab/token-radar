@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 import { readSnapshot, source, writeAtomic } from './src/data.ts'
-import { sealedStoryScript, writeSealedEntry } from './src/dossier.ts'
+import { sealedStories, sealedStoryScript, writeSealedEntry } from './src/dossier.ts'
 import { farmingPlan, farmingTiers } from './src/farming.ts'
 import { rank, weights } from './src/ranking.ts'
 
@@ -154,9 +154,14 @@ async function writeScoringBoard() {
     return { ...resolved, tvlGrowth30d: { baselineDate: growth.date, baselineTvl: growth.tvl, changeFraction: growth.changeFraction } }
   })
 
+  function categoryMissing(category: string | null) {
+    const value = category?.trim()
+    return !value || /^(?:-|n\/a|unknown|unclassified)$/i.test(value)
+  }
+
   const sectors = new Map<string | null, { category: string | null; slugs: string[]; tvl: number; scoreSum: number }>()
   for (const { category, slug, tvl, score } of boardWithGrowth) {
-    const track = !category?.trim() || /^(?:-|n\/a|unknown|unclassified)$/i.test(category.trim()) ? null : category
+    const track = categoryMissing(category) ? null : category
     const sector = sectors.get(track) ?? { category: track, slugs: [], tvl: 0, scoreSum: 0 }
     sector.slugs.push(slug)
     sector.tvl += tvl
@@ -225,13 +230,67 @@ async function writeScoringBoard() {
     }
   })
 
+  const missingLabel = '未分类/缺失'
+  const missingSectorSlugs = new Set(heatmap.find(sector => sector.category === null)?.slugs)
+  const detailsBySlug = new Map(details.map(row => [row.slug, row]))
+  const missingBoardFields = boardWithGrowth.flatMap(row => {
+    const fields = row.signals.missingDimensions.map(key => `components.${key}`)
+    if (missingSectorSlugs.has(row.slug)) fields.push('category')
+    if (!row.chain?.trim()) fields.push('chain')
+    if (!row.url?.trim()) fields.push('url')
+    const growth = growthBySlug.get(row.slug)
+    if (growth && growth.changeFraction == null) fields.push('tvlGrowth30d.changeFraction')
+    const detail = detailsBySlug.get(row.slug)
+    if (detail) {
+      if (detail.valuation.peer.fdv == null) fields.push('valuation.peer.fdv')
+      if (detail.valuation.peer.fdvAsOf == null) fields.push('valuation.peer.fdvAsOf')
+      if (detail.valuation.peer.coinGeckoId == null) fields.push('valuation.peer.coinGeckoId')
+      for (const change of detail.timeline.changes) {
+        if (change.changeFraction == null) fields.push(`timeline.changes[${change.days}d].changeFraction`)
+      }
+      if (detail.farming.steps == null) fields.push('farming.steps')
+      if (detail.farming.airdropScenario.low == null) fields.push('farming.airdropScenario.low', 'farming.airdropScenario.high')
+    }
+    return fields.length ? [{ slug: row.slug, fields }] : []
+  })
+  const allExclusions = [
+    ...exclusions,
+    ...ranked.slice(board.length).map(({ slug, name, category, tvl, rank }) =>
+      ({ slug, name, category, tvl, rank, reasons: ['board_cutoff'] }))
+  ]
   const dossier = {
     source, fetchedAt, scoring,
     counts: {
       scanned: protocols.length, excludedByFilter: exclusions.length,
       withoutTwin: withoutTwin.length, ranked: ranked.length, board: board.length, detailed: details.length
     },
-    missingOfficialUrls: board.filter(row => row.url === '' && !verifiedUrls.has(row.slug))
+    heatmapCoverage: {
+      protocols: boardWithGrowth.length,
+      sectors: heatmap.filter(sector => sector.category !== null).length,
+      missingSector: missingSectorSlugs.size
+    },
+    heatmap,
+    homepageStories: {
+      snapshot: 'input/snapshot.json',
+      scope: 'Sealed homepage board. Growth uses positive seven-day TVL changes in percentage points. TVL and sector shares use total observed TVL.',
+      ...sealedStories()
+    },
+    missingData: {
+      label: missingLabel,
+      boardFields: missingBoardFields,
+      exclusionFields: allExclusions.flatMap(({ slug, category, tvl }) => {
+        const fields = []
+        if (categoryMissing(category)) fields.push('category')
+        if (tvl == null) fields.push('tvl')
+        return fields.length ? [{ slug, fields }] : []
+      }),
+      withoutTwinFields: withoutTwin.map(({ slug, missingDimensions, category }) => ({
+        slug,
+        fields: ['valuation', ...missingDimensions.map(key => `components.${key}`),
+          ...(categoryMissing(category) ? ['category'] : [])]
+      }))
+    },
+    missingOfficialUrls: boardWithGrowth.filter(row => !row.url?.trim())
       .map(({ slug, name }) => ({ slug, name })),
     officialUrlChecks,
     tvlGrowth30d,
@@ -240,14 +299,10 @@ async function writeScoringBoard() {
       tvl_below_minimum: 'Reported TVL below $1M.',
       inactive: 'Flagged as deprecated, rugged or dead.',
       excluded_category_or_wrapper: 'Wrapping, staking (including restaking), centralized exchange / Anchor BTC category, or known wrapper name or description.',
-      token_signal: 'Token metadata or positive circulating market cap on the protocol or a linked protocol.',
+      token_signal: 'Evidence of an issued token from snapshot token metadata or positive circulating market cap on the protocol or a linked protocol.',
       board_cutoff: 'Passed the filters and has a peer, but ranked below the first 150 entries.'
     },
-    exclusions: [
-      ...exclusions,
-      ...ranked.slice(150).map(({ slug, name, category, tvl, rank }) =>
-        ({ slug, name, category, tvl, rank, reasons: ['board_cutoff'] }))
-    ],
+    exclusions: allExclusions,
     withoutTwin,
     entries: details
   }

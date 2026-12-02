@@ -11,11 +11,11 @@
   })) byId(id).textContent = integer.format(count)
 
   for (const [key, weight] of Object.entries(scoring.weights)) {
-    const { label, rule } = scoring.dimensions[key]
+    const { label, rule, proxy } = scoring.dimensions[key]
     const row = byId('weights').insertRow()
     const heading = document.createElement('th')
     heading.scope = 'row'
-    heading.textContent = label
+    heading.textContent = proxy ? `${label} · ${proxy}` : label
     row.append(heading)
     row.insertCell().textContent = rule
     row.insertCell().textContent = `${weight}%`
@@ -32,6 +32,9 @@
     byId('unmatched-protocols').append(item)
   }
 
+  const { boardSummary, detailSummary } = globalThis.tokenRadarGrowth
+  byId('board-growth').textContent = boardSummary
+  byId('detail-growth').textContent = detailSummary
   byId('normalization').textContent = scoring.normalization
   byId('aggregation').textContent = scoring.aggregation
 }

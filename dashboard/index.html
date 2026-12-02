@@ -6,6 +6,7 @@
   <title>Token Radar · Protocol Dashboard</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="data.js"></script>
+  <script defer src="growth.js"></script>
   <script defer src="app.js"></script>
   <script defer src="detail.js"></script>
 </head>
@@ -37,7 +38,7 @@
     <section class="panel tvl-trends" id="board-trends" aria-labelledby="trend-heading">
       <div class="panel-heading">
         <h2 id="trend-heading">30-day TVL trends</h2>
-        <p>Top 5 by board TVL · Two observed endpoints per line · 30-day baselines available for 20 dossiers</p>
+        <p>Top 5 by board TVL · Two observed endpoints per line · Frozen 30-day TVL observations</p>
       </div>
       <ul id="trend-cards"></ul>
     </section>
@@ -58,7 +59,7 @@
                 <th scope="col" class="numeric"><button data-key="tvl">TVL</button></th>
                 <th scope="col" class="numeric">30-day TVL change</th>
                 <th scope="col" class="numeric">Revenue</th>
-                <th scope="col" class="numeric"><button data-key="score">Score</button></th>
+                <th scope="col" class="numeric"><button data-key="score">Score</button> / Weight used</th>
                 <th scope="col" class="numeric"><button data-key="fdvLow">Potential FDV</button></th>
               </tr>
             </thead>
@@ -145,7 +146,7 @@
             <canvas id="detail-radar" width="540" height="510" role="img" aria-label="Radar of five scores on a 0–100 scale. Values are listed in the scoring table."></canvas>
             <div class="table-wrap detail-table" tabindex="0" role="region" aria-label="Scoring inputs">
               <table>
-                <thead><tr><th scope="col">Dimension and method</th><th scope="col">Raw input</th><th scope="col">Nominal weight</th><th scope="col">Score / 100</th></tr></thead>
+                <thead><tr><th scope="col">Dimension and method</th><th scope="col">Raw input</th><th scope="col">Nominal weight</th><th scope="col">Effective weight</th><th scope="col">Score / 100</th></tr></thead>
                 <tbody id="detail-components"></tbody>
               </table>
             </div>
@@ -158,11 +159,12 @@
             <div class="panel-heading"><h2 id="peer-heading">Tokenized peer</h2><p id="peer-selection"></p></div>
             <div class="table-wrap detail-table" tabindex="0" role="region" aria-label="Peer valuation">
               <table>
-                <thead><tr><th scope="col">Protocol</th><th scope="col">FDV</th><th scope="col">TVL</th><th scope="col">FDV / TVL (display ratio)</th></tr></thead>
+                <thead><tr><th scope="col">Protocol</th><th scope="col">FDV</th><th scope="col">TVL</th><th scope="col">FDV / TVL (display)</th><th scope="col">Circulating market cap / TVL (valuation anchor)</th></tr></thead>
                 <tbody id="detail-peer"></tbody>
               </table>
             </div>
             <p class="table-note" id="peer-method"></p>
+            <p class="table-note" id="peer-confidence"></p>
             <p class="table-note detail-source" id="peer-source"></p>
           </section>
           <section class="panel" aria-labelledby="timeline-heading">

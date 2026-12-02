@@ -50,16 +50,8 @@ if (snapshot) {
       money.format(largest.tvl), 'board.json · TVL and score rank')
   }
 
-  const historyBySlug = new Map(snapshot.details.map(row => [
-    row.slug, row.timeline.changes.find(point => point.days === 30)
-  ]))
-  const growth = snapshot.details.map(row => ({ row, point: historyBySlug.get(row.slug) }))
-    .filter(({ point }) => Number.isFinite(point?.changeFraction))
-    .sort((a, b) => b.point.changeFraction - a.point.changeFraction || a.row.rank - b.row.rank)
-  const fastest = growth[0]
-  const growthPercent = new Intl.NumberFormat('en-US', {
-    style: 'percent', signDisplay: 'exceptZero', maximumFractionDigits: 2
-  })
+  const { boardChange, detailPoints: historyBySlug, format: growthPercent, boardSummary, detailSummary } =
+    globalThis.tokenRadarGrowth
 
   const trendLeaders = tvlLeaders.slice(0, 5)
   const largestChange = Math.max(0, ...trendLeaders.map(row =>
@@ -109,14 +101,8 @@ if (snapshot) {
     byId('trend-cards').append(item)
   }
 
-  if (fastest) {
-    addStory(`${fastest.row.name} leads 30-day TVL growth`,
-      `Fastest of ${growth.length} tracked dossiers · Revenue unavailable in snapshot`,
-      growthPercent.format(fastest.point.changeFraction), 'board.json · TVL and 30-day growth · dossier.json · History')
-  } else {
-    addStory('Fastest-growing protocol', '30-day TVL growth across tracked dossiers',
-      'Snapshot unavailable', 'dossier.json · 30-day TVL history')
-  }
+  addStory('30-day TVL growth leaders', boardSummary, detailSummary,
+    'board.json · data/detail-observations.json')
 
   const midpoint = (byTvl.length - 1) / 2
   const medianTvl = (byTvl[Math.floor(midpoint)]?.tvl + byTvl[Math.ceil(midpoint)]?.tvl) / 2
@@ -260,7 +246,7 @@ if (snapshot) {
       })
       tr.append(name)
 
-      const change = historyBySlug.get(row.slug)?.changeFraction
+      const change = boardChange(row)
       const values = [money.format(row.tvl), Number.isFinite(change) ? growthPercent.format(change) : '—',
         '—', row.score.toFixed(2), fdvRange(row.fdvLow, row.fdvHigh)]
       for (const [index, value] of values.entries()) {
@@ -269,6 +255,9 @@ if (snapshot) {
         cell.className = 'numeric'
         if (index === 1) {
           cell.classList.add(change > 0 ? 'score' : change < 0 ? 'negative' : 'muted')
+          if (!Number.isFinite(change)) {
+            cell.title = row.rank <= 50 ? 'No valid frozen TVL baseline' : 'Outside the top-50 baseline sample'
+          }
         }
         if (index === 2) {
           cell.classList.add('muted')
@@ -276,6 +265,10 @@ if (snapshot) {
         }
         if (index === 3) {
           cell.classList.add('score')
+          const weight = document.createElement('small')
+          weight.className = 'score-weight muted'
+          weight.textContent = ` · ${row.weightUsed}%`
+          cell.append(weight)
           cell.title = `Observed dimensions cover ${row.weightUsed}% of scoring weight`
           if (row.missingDimensions.length) cell.title += `. Missing: ${row.missingDimensions.join(', ')}`
         }

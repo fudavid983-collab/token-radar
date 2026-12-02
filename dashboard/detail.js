@@ -10,6 +10,8 @@
   const percent = new Intl.NumberFormat('en-US', {
     style: 'percent', maximumFractionDigits: 2, signDisplay: 'exceptZero'
   })
+  const effectiveWeight = new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 2 })
+  const ratio = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 5 })
   const time = date => new Date(date).toISOString().slice(0, 16).replace('T', ' ')
   const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
   const keys = Object.keys(data?.scoring.dimensions ?? {})
@@ -121,24 +123,47 @@
     drawRadar(components)
 
     byId('detail-components').replaceChildren(...keys.map(key => {
-      const { label, rule, rawUnit } = dimensions[key]
+      const { label, rule, rawUnit, proxy } = dimensions[key]
       const { raw, normalized, weight } = components[key]
       const rawValue = raw == null ? 'Unavailable' : rawUnit === 'USD' ? dollars.format(raw) :
         key === 'monetization' ? `${raw} · ${rowData.signals.feesAdapter}` : `${number.format(raw)} ${rawUnit}`
       const dimension = node('span', label, 'dimension-label')
-      if (key === 'monetization') dimension.append(node('span', 'Fees adapter proxy', 'dimension-proxy'))
-      if (key === 'users') dimension.append(node('span', 'Positive-TVL chain count proxy', 'dimension-proxy'))
-      const tr = row(dimension, rawValue, `${weight}%`, normalized == null ? '—' : (normalized * 100).toFixed(2))
+      if (proxy) {
+        const proxyLabel = node('span', proxy, 'dimension-proxy')
+        proxyLabel.lang = 'zh-CN'
+        dimension.append(proxyLabel)
+      }
+      const effective = normalized == null ? 0 : weight / weightUsed
+      const tr = row(dimension, rawValue, `${weight}%`, effectiveWeight.format(effective),
+        normalized == null ? '—' : (normalized * 100).toFixed(2))
       tr.firstElementChild.append(node('small', `${rule}. Max ${number.format(maxima[key])}.`))
       return tr
     }))
 
     setText('peer-selection', valuation.peerSelection)
-    const candidateRow = row(rowData.name, `${compact.format(rowData.fdvLow)} – ${compact.format(rowData.fdvHigh)} (est.)`, compact.format(rowData.tvl), '—')
-    const peerRow = row(peer.name, peer.fdv == null ? 'Unavailable' : compact.format(peer.fdv),
-      compact.format(peer.tvl), peer.fdvToTvl == null ? '—' : `${peer.fdvToTvl.toFixed(2)}×`)
+    const distance = Math.max(rowData.tvl, peer.tvl) / Math.min(rowData.tvl, peer.tvl)
+    const largerSide = rowData.tvl >= peer.tvl ? 'Candidate / peer' : 'Peer / candidate'
+    const quoteTime = date => `${time(date)} UTC`
+    const metric = (value, context) => {
+      const cell = node('span', value)
+      if (context) cell.append(node('small', context))
+      return cell
+    }
+    const candidateRow = row(rowData.name,
+      `${compact.format(rowData.fdvLow)} – ${compact.format(rowData.fdvHigh)} (est.)`,
+      metric(compact.format(rowData.tvl), `${quoteTime(snapshot.date)} · ${largerSide} ${ratio.format(distance)}×`),
+      '—', '—')
+    const peerRow = row(peer.name,
+      peer.fdv == null ? 'Unavailable' : metric(compact.format(peer.fdv), peer.fdvAsOf ? quoteTime(peer.fdvAsOf) : 'Quote time unavailable'),
+      metric(compact.format(peer.tvl), quoteTime(peer.tvlAsOf)),
+      peer.fdvToTvl == null ? '—' : `${ratio.format(peer.fdvToTvl)}×`,
+      metric(`${ratio.format(peer.marketCapToTvl)}×`, `${compact.format(peer.mcap)} cap · ${quoteTime(peer.tvlAsOf)}`))
     byId('detail-peer').replaceChildren(peerRow, candidateRow)
-    setText('peer-method', `Board anchor (valuation ratio: circulating market cap / TVL): ${compact.format(rowData.tvl)} × ${compact.format(peer.mcap)} circulating market cap ÷ ${compact.format(peer.tvl)} = ${compact.format(valuation.anchor)}. Potential FDV is 1–3× that anchor.`)
+    setText('peer-method', `Board anchor = candidate TVL × (peer circulating market cap / peer TVL) = ${compact.format(valuation.anchor)}. Potential FDV is 1–3× that anchor.`)
+    const confidence = ['One matched peer supplies the valuation anchor, so the range has limited confidence.']
+    if (distance >= 10) confidence.push('The TVLs differ by at least 10×, further limiting comparability.')
+    if (peer.fdv == null) confidence.push('The frozen peer FDV quote is unavailable.')
+    setText('peer-confidence', confidence.join(' '))
     byId('peer-source').replaceChildren(
       link('DefiLlama TVL and circulating market cap', peer.tvlSource), ` · ${time(peer.tvlAsOf)} UTC. `,
       link('CoinGecko peer FDV', peer.coinGeckoId ? `https://www.coingecko.com/en/coins/${encodeURIComponent(peer.coinGeckoId)}` : peer.fdvSource),

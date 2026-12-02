@@ -46,22 +46,22 @@ A tokenized peer must share the DefiLlama category, have at least **$1 million**
 
 ## Submission
 
-- [Q14 home data stories](screenshots/data-stories-v2.png)
-- [Q10 protocol detail](screenshots/detail-q10.png)
-- [Q10 scoring methodology](screenshots/methodology-q10.png)
-- [Codex task archive](transcripts/README.md)
+- [P6 homepage](screenshots/data-stories-v2.png)
+- [P6 Gauntlet protocol detail](screenshots/detail-q10.png)
+- [P6 scoring methodology](screenshots/methodology-q10.png)
+- [Codex task archive](transcripts/README.md) and [Q17–Q20 delivery evidence](transcripts/q17-q20.md)
 - [Submission checklist](SUBMISSION-CHECKLIST.md)
 
-The Q10 detail and methodology captures predate the current pages. See the checklist for screenshot readiness and the filtered view required by make.fun.
+The three P6 captures use the Q19 baseline and predate Q20. The competition-sized board, detail and filtered-view captures are in [screenshots/submission/](screenshots/submission/).
 
 ## Screenshot archive
 
 | Screenshot | Dimensions | Purpose |
 | --- | --- | --- |
 | [dashboard-v1.png](screenshots/dashboard-v1.png) | 1920 × 1080 | Original overview with summary metrics, leaderboard, and TVL and sector charts |
-| [data-stories-v2.png](screenshots/data-stories-v2.png) | 1920 × 1080 | Q14 homepage data stories with explicit comparison samples |
+| [data-stories-v2.png](screenshots/data-stories-v2.png) | 1920 × 1080 | P6 homepage with leaderboard and sector heatmap |
 | [data-stories-v1.png](screenshots/data-stories-v1.png) | 1920 × 1080 | First data story cards and sector heatmap |
-| [detail-q10.png](screenshots/detail-q10.png) | 1920 × 1080 | Q10 detail with score breakdown and source and coverage disclosures |
+| [detail-q10.png](screenshots/detail-q10.png) | 1920 × 1080 | P6 Gauntlet detail with score breakdown, peer valuation and TVL history |
 | [detail-v1.png](screenshots/detail-v1.png) | 1920 × 1080 | Original Gauntlet detail with score, tokenized peer and TVL history |
 | [farming-q10.png](screenshots/farming-q10.png) | 1920 × 1080 | Q10 farming view archived for the first blind review |
 | [farming-v1.png](screenshots/farming-v1.png) | 1920 × 1080 | SyncSwap farming checklist with costs, verification and risks |
@@ -69,7 +69,7 @@ The Q10 detail and methodology captures predate the current pages. See the check
 | [home-q12.png](screenshots/home-q12.png) | 1920 × 1080 | Q12 first fold archived after the second blind-review fixes |
 | [home-q13.png](screenshots/home-q13.png) | 1920 × 1080 | Q13 first fold showing the weight used beside each score |
 | [home-v2.png](screenshots/home-v2.png) | 1920 × 1080 | Revised homepage with 30-day TVL trends and sector drilldown |
-| [methodology-q10.png](screenshots/methodology-q10.png) | 1920 × 1080 | Q10 methodology with expanded data gap and coverage disclosures |
+| [methodology-q10.png](screenshots/methodology-q10.png) | 1920 × 1080 | P6 scoring methodology with weights, observed ranges and data coverage |
 | [methodology-v1.png](screenshots/methodology-v1.png) | 1920 × 1080 | Original methodology covering data provenance, scoring, eligibility and valuation |
 
 [English README](README-EN.md)

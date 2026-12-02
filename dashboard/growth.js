@@ -20,7 +20,7 @@
   const board = summarize(entries, boardChange)
   const detail = summarize(details, row => detailPoints.get(row.slug)?.changeFraction)
   globalThis.tokenRadarGrowth = {
-    boardChange, detailPoints, format,
+    boardChange, detailPoints, format, board, detail,
     boardSummary: `榜单基准 ${board.coverage} · ${board.leader}`,
     detailSummary: `详情比较 ${detail.coverage} · ${detail.leader}`
   }

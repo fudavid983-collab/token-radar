@@ -86,5 +86,8 @@ For the competition's 1440 × 810 board, detail and filtered-view captures, see 
 | [home-v2.png](screenshots/home-v2.png) | 1920 × 1080 | Revised homepage with 30-day TVL trends and sector drilldown |
 | [methodology-q10.png](screenshots/methodology-q10.png) | 1920 × 1080 | Current scoring methodology with weights, sensitivity analysis and data coverage |
 | [methodology-v1.png](screenshots/methodology-v1.png) | 1920 × 1080 | Original methodology covering data provenance, scoring, eligibility and valuation |
+| [1-board.png](screenshots/submission/1-board.png) | 1440 × 810 | Competition leaderboard |
+| [2-detail.png](screenshots/submission/2-detail.png) | 1440 × 810 | Competition protocol detail |
+| [3-filtered.png](screenshots/submission/3-filtered.png) | 1440 × 810 | Competition filtered leaderboard |
 
 [Repository README](README.md)

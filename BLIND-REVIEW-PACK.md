@@ -1,5 +1,7 @@
 # Token Radar blind review pack
 
+See [Q10 internal review #1](blind-review-1-notes.md) for the A/B findings and screenshot comparisons.
+
 ## Screenshots
 
 - [dashboard-v1.png](screenshots/dashboard-v1.png) shows the original leaderboard overview with summary metrics and TVL and sector charts.

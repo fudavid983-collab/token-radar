@@ -54,6 +54,52 @@
     "board": 150,
     "detailed": 20
   },
+  "missingOfficialUrls": [
+    {
+      "slug": "mev-capital",
+      "name": "MEV Capital"
+    },
+    {
+      "slug": "fstswap",
+      "name": "FstSwap"
+    },
+    {
+      "slug": "rocketswap-anubis-v2",
+      "name": "RocketSwap Anubis V2"
+    },
+    {
+      "slug": "azverse-perps",
+      "name": "AZverse Perps"
+    },
+    {
+      "slug": "fluxbeam",
+      "name": "FluxBeam"
+    },
+    {
+      "slug": "vaulta-ram",
+      "name": "Vaulta RAM"
+    },
+    {
+      "slug": "flap-sh",
+      "name": "Flap sh"
+    },
+    {
+      "slug": "communityv3",
+      "name": "CommunityV3"
+    },
+    {
+      "slug": "diamond-finance",
+      "name": "Diamond Finance"
+    },
+    {
+      "slug": "origami-finance",
+      "name": "Origami Finance"
+    },
+    {
+      "slug": "hashport",
+      "name": "Hashport"
+    }
+  ],
   "exclusionRules": {
     "tvl_missing": "No TVL observation in the snapshot.",
     "tvl_below_minimum": "Reported TVL below $1M.",

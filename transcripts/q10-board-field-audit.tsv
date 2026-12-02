@@ -1,0 +1,174 @@
+rank	protocol	field	value state
+21	Wan Bridge	components.monetization.raw	null
+21	Wan Bridge	components.monetization.normalized	null
+21	Wan Bridge	signals.feesAdapter	null
+21	Wan Bridge	tvlGrowth30d	missing key
+22	BitFi Basis	tvlGrowth30d	missing key
+23	YieldFi	tvlGrowth30d	missing key
+24	Ember	tvlGrowth30d	missing key
+25	MEV Capital	url	empty string
+25	MEV Capital	tvlGrowth30d	missing key
+26	D2 Finance	tvlGrowth30d	missing key
+27	Noon	tvlGrowth30d	missing key
+28	Aera V3	tvlGrowth30d	missing key
+29	USDD	tvlGrowth30d	missing key
+30	Mystic Finance Lending	tvlGrowth30d	missing key
+31	40 Acres	tvlGrowth30d	missing key
+32	Ambient	tvlGrowth30d	missing key
+33	Templar Lending	components.monetization.raw	null
+33	Templar Lending	components.monetization.normalized	null
+33	Templar Lending	signals.feesAdapter	null
+33	Templar Lending	tvlGrowth30d	missing key
+34	Capyfi	tvlGrowth30d	missing key
+35	Royco V1	tvlGrowth30d	missing key
+36	Aera V2	tvlGrowth30d	missing key
+37	Revert Lend	tvlGrowth30d	missing key
+38	Extended Perps	tvlGrowth30d	missing key
+39	Yuzu Money	tvlGrowth30d	missing key
+40	Tydro	tvlGrowth30d	missing key
+41	FstSwap	url	empty string
+41	FstSwap	tvlGrowth30d	missing key
+42	Agni Finance	tvlGrowth30d	missing key
+43	XRPL DEX	tvlGrowth30d	missing key
+44	Katana DEX	tvlGrowth30d	missing key
+45	Flux Finance	tvlGrowth30d	missing key
+46	9Summits	tvlGrowth30d	missing key
+47	RocketSwap Anubis V2	url	empty string
+47	RocketSwap Anubis V2	tvlGrowth30d	missing key
+48	Arrakis Modular	tvlGrowth30d	missing key
+49	Neutral Trade	tvlGrowth30d	missing key
+50	Project X	tvlGrowth30d	missing key
+51	alphagrowth	tvlGrowth30d	missing key
+52	Block Analitica	tvlGrowth30d	missing key
+53	AZverse Perps	url	empty string
+53	AZverse Perps	tvlGrowth30d	missing key
+54	Galaxy Curation	tvlGrowth30d	missing key
+55	Nado Spot	tvlGrowth30d	missing key
+56	Charm Finance V2	tvlGrowth30d	missing key
+57	Dano Finance	tvlGrowth30d	missing key
+58	Curvance	tvlGrowth30d	missing key
+59	PotatoSwap V2	tvlGrowth30d	missing key
+60	Manifest Trade	tvlGrowth30d	missing key
+61	BulbaSwap V3	tvlGrowth30d	missing key
+62	Feather	tvlGrowth30d	missing key
+63	TAU Labs	tvlGrowth30d	missing key
+64	FluxBeam	url	empty string
+64	FluxBeam	tvlGrowth30d	missing key
+65	Loopscale Lending	tvlGrowth30d	missing key
+66	OmniBTC	components.monetization.raw	null
+66	OmniBTC	components.monetization.normalized	null
+66	OmniBTC	signals.feesAdapter	null
+66	OmniBTC	tvlGrowth30d	missing key
+67	Bitflow	tvlGrowth30d	missing key
+68	Byreal	tvlGrowth30d	missing key
+69	Exponent Yield Exchange	tvlGrowth30d	missing key
+70	OnRe	tvlGrowth30d	missing key
+71	Verus Market	tvlGrowth30d	missing key
+72	Vectis Finance	tvlGrowth30d	missing key
+73	Vaulta RAM	url	empty string
+73	Vaulta RAM	tvlGrowth30d	missing key
+74	Beam Swap	tvlGrowth30d	missing key
+75	Project 0 Lending	tvlGrowth30d	missing key
+76	Armitage by Wintermute	tvlGrowth30d	missing key
+77	Zoo Finance	components.monetization.raw	null
+77	Zoo Finance	components.monetization.normalized	null
+77	Zoo Finance	signals.feesAdapter	null
+77	Zoo Finance	tvlGrowth30d	missing key
+78	DragonSwap V3 Kaia	tvlGrowth30d	missing key
+79	Odyssey Finance	tvlGrowth30d	missing key
+80	InitiaDEX	tvlGrowth30d	missing key
+81	Fluxion Network	tvlGrowth30d	missing key
+82	Current	tvlGrowth30d	missing key
+83	ElfomoFi	components.readiness.raw	null
+83	ElfomoFi	components.readiness.normalized	null
+83	ElfomoFi	tvlGrowth30d	missing key
+84	Flap sh	url	empty string
+84	Flap sh	tvlGrowth30d	missing key
+85	Magma	tvlGrowth30d	missing key
+86	Makina	tvlGrowth30d	missing key
+87	Aegis YUSD	tvlGrowth30d	missing key
+88	Fira	tvlGrowth30d	missing key
+89	SakuraSwap AMM	tvlGrowth30d	missing key
+90	TermFinance Lend	components.monetization.raw	null
+90	TermFinance Lend	components.monetization.normalized	null
+90	TermFinance Lend	signals.feesAdapter	null
+90	TermFinance Lend	tvlGrowth30d	missing key
+91	Gala Swap	tvlGrowth30d	missing key
+92	BDEX V3	tvlGrowth30d	missing key
+93	MORE Markets	tvlGrowth30d	missing key
+94	O2 Exchange	tvlGrowth30d	missing key
+95	Zircuit Staking	tvlGrowth30d	missing key
+96	HypurrFi Pooled	tvlGrowth30d	missing key
+97	Avant avUSD	tvlGrowth30d	missing key
+98	Katana DEX V3	tvlGrowth30d	missing key
+99	BEND	tvlGrowth30d	missing key
+100	Takara Lend	tvlGrowth30d	missing key
+101	OroSwap	tvlGrowth30d	missing key
+102	Dswap	tvlGrowth30d	missing key
+103	Angstrom	tvlGrowth30d	missing key
+104	Keyrock	tvlGrowth30d	missing key
+105	RockSolid Network	tvlGrowth30d	missing key
+106	Polymarket International	tvlGrowth30d	missing key
+107	Kuru CLOB	tvlGrowth30d	missing key
+108	Kumbaya	tvlGrowth30d	missing key
+109	TurboFlow Perps	tvlGrowth30d	missing key
+110	Strata Markets	tvlGrowth30d	missing key
+111	Binaryx Platform	tvlGrowth30d	missing key
+112	Gami Labs	components.monetization.raw	null
+112	Gami Labs	components.monetization.normalized	null
+112	Gami Labs	signals.feesAdapter	null
+112	Gami Labs	tvlGrowth30d	missing key
+113	Temple	tvlGrowth30d	missing key
+114	Hakutora	tvlGrowth30d	missing key
+115	Lulo	tvlGrowth30d	missing key
+116	Mellow Core	components.monetization.raw	null
+116	Mellow Core	components.monetization.normalized	null
+116	Mellow Core	signals.feesAdapter	null
+116	Mellow Core	tvlGrowth30d	missing key
+117	CommunityV3	url	empty string
+117	CommunityV3	tvlGrowth30d	missing key
+118	SharpByte Capital	tvlGrowth30d	missing key
+119	Felix Vaults	tvlGrowth30d	missing key
+120	Nami	tvlGrowth30d	missing key
+121	NOXA Fun	tvlGrowth30d	missing key
+122	Accountable	tvlGrowth30d	missing key
+123	DOOAR V2	components.monetization.raw	null
+123	DOOAR V2	components.monetization.normalized	null
+123	DOOAR V2	signals.feesAdapter	null
+123	DOOAR V2	tvlGrowth30d	missing key
+124	Plasma Saving Vaults	tvlGrowth30d	missing key
+125	Felix CDP	tvlGrowth30d	missing key
+126	August Digital	tvlGrowth30d	missing key
+127	Ouroboros Capital	tvlGrowth30d	missing key
+128	Diamond Finance	url	empty string
+128	Diamond Finance	tvlGrowth30d	missing key
+129	up v3	tvlGrowth30d	missing key
+130	Stable Swap V3	tvlGrowth30d	missing key
+131	Bucket Protocol V2	tvlGrowth30d	missing key
+132	Decibel	tvlGrowth30d	missing key
+133	USDT0	components.monetization.raw	null
+133	USDT0	components.monetization.normalized	null
+133	USDT0	signals.feesAdapter	null
+133	USDT0	tvlGrowth30d	missing key
+134	Avant avETH	tvlGrowth30d	missing key
+135	Vena Finance	tvlGrowth30d	missing key
+136	BDEX V2	tvlGrowth30d	missing key
+137	Phoenix Perp	tvlGrowth30d	missing key
+138	T3tris Finance	tvlGrowth30d	missing key
+139	Origami Finance	url	empty string
+139	Origami Finance	tvlGrowth30d	missing key
+140	Arcus Perps	tvlGrowth30d	missing key
+141	UltraYield Vaults	tvlGrowth30d	missing key
+142	Permapod	tvlGrowth30d	missing key
+143	Hashport	url	empty string
+143	Hashport	components.monetization.raw	null
+143	Hashport	components.monetization.normalized	null
+143	Hashport	signals.feesAdapter	null
+143	Hashport	tvlGrowth30d	missing key
+144	Antarctic	tvlGrowth30d	missing key
+145	Flex	tvlGrowth30d	missing key
+146	Shield Swap	tvlGrowth30d	missing key
+147	Snuggle	tvlGrowth30d	missing key
+148	RISEx	tvlGrowth30d	missing key
+149	Ostium	tvlGrowth30d	missing key
+150	Privacy Pools V1	tvlGrowth30d	missing key

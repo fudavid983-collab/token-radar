@@ -103,7 +103,7 @@ if (snapshot) {
       }
       item.append(chart)
     } else {
-      value.textContent = '暂无历史'
+      value.textContent = 'History unavailable'
       value.lang = 'zh-CN'
     }
     byId('trend-cards').append(item)

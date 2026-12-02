@@ -307,3 +307,74 @@ if (snapshot) {
   }
   render()
 }
+
+if (globalThis.sealedRadar) renderSealedBoard(globalThis.sealedRadar)
+
+function renderSealedBoard({ rows, as_of, watchlist_size }) {
+  const id = name => document.getElementById('sealed-' + name)
+  const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 2 })
+  const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
+  const change = value => value == null ? 'Unreported' : `${value > 0 ? '+' : ''}${value.toFixed(2)}%`
+  const filter = id('filter')
+  const sort = id('sort')
+  id('view').hidden = false
+  id('date').dateTime = as_of
+  id('date').textContent = `Sealed snapshot · ${as_of} UTC`
+  id('count').textContent = rows.length
+  id('watch').textContent = `${rows.filter(row => row.watchlist).length} / ${watchlist_size}`
+  id('peers').textContent = rows.filter(row => row.peer).length
+  id('peak').textContent = money.format(rows[0].implied_value_usd)
+  id('leader').textContent = rows[0].name
+
+  function showRows() {
+    const term = filter.value.trim().toLowerCase()
+    const visible = rows.filter(row => [row.name, row.slug, row.category].some(value => value?.toLowerCase().includes(term)))
+    if (sort.value !== 'rank') visible.sort((a, b) => (b[sort.value] ?? -Infinity) - (a[sort.value] ?? -Infinity) || a.rank - b.rank)
+    id('results').textContent = `${visible.length} of ${rows.length} protocols`
+    id('rows').replaceChildren(...visible.map(row => {
+      const tr = document.createElement('tr')
+      tr.dataset.slug = row.slug
+      tr.insertCell().textContent = row.rank
+      const link = document.createElement('a')
+      link.href = '#protocol/' + encodeURIComponent(row.slug)
+      link.textContent = row.name
+      tr.insertCell().append(link)
+      tr.insertCell().textContent = row.category ?? 'Unclassified'
+      for (const value of [money.format(row.tvl_usd), change(row.change_7d), dollars.format(row.implied_value_usd)]) {
+        const td = tr.insertCell()
+        td.className = 'numeric'
+        td.textContent = value
+      }
+      return tr
+    }))
+  }
+
+  function showDetail() {
+    const row = rows.find(item => location.hash === '#protocol/' + encodeURIComponent(item.slug))
+    const previous = id('detail').dataset.slug
+    id('detail').hidden = !row
+    id('list').hidden = Boolean(row)
+    if (!row) {
+      if (previous) id('rows').querySelector(`tr[data-slug="${CSS.escape(previous)}"] a`)?.focus()
+      delete id('detail').dataset.slug
+      return
+    }
+    id('detail').dataset.slug = row.slug
+    id('title').textContent = row.name
+    id('metrics').textContent = `Rank #${row.rank} · Implied value ${dollars.format(row.implied_value_usd)} · TVL ${dollars.format(row.tvl_usd)} · 7-day TVL ${change(row.change_7d)} · Listed ${row.listed_at ?? 'date unreported'}`
+    id('method').textContent = row.peer
+      ? `Valuation uses ${row.peer.slug}, the same-sector peer closest in log TVL. Multiply candidate TVL by its circulating market cap (${dollars.format(row.peer.mcap)}) divided by its TVL (${dollars.format(row.peer.tvl)}). The sealed snapshot provides no FDV.`
+      : 'No eligible peer anchor. The kit’s radar-1 fallback multiplies TVL by 0.25, a growth factor (1 + seven-day percentage clamped to −60…120 ÷ 200), and a maturity factor (0.6 + 0.4 × days listed, capped at 1,095, ÷ 1,095). Missing inputs use 0% growth and 365 days.'
+    id('steps').replaceChildren(...row.farm_steps.map(text => {
+      const li = document.createElement('li')
+      li.textContent = text
+      return li
+    }))
+    id('title').focus()
+  }
+  filter.addEventListener('input', showRows)
+  sort.addEventListener('change', showRows)
+  window.addEventListener('hashchange', showDetail)
+  showRows()
+  showDetail()
+}

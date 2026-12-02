@@ -44,15 +44,37 @@
       <div><dt>Top 10 TVL share</dt><dd id="share">—</dd><small>TVL of the 10 largest protocols ÷ total board TVL</small></div>
     </dl>
 
-    <section class="panel tvl-trends" id="board-trends" aria-labelledby="trend-heading">
-      <div class="panel-heading">
-        <h2 id="trend-heading">30-day TVL trends</h2>
-        <p>Top 5 by board TVL · Two observed endpoints per line · Frozen 30-day TVL observations</p>
-      </div>
-      <ul id="trend-cards"></ul>
-    </section>
-
     <div class="dashboard" id="board-panels">
+      <section class="panel heatmap" aria-labelledby="heatmap-heading">
+        <div class="panel-heading">
+          <h2 id="heatmap-heading">Sector heatmap</h2>
+          <p id="heatmap-coverage"></p>
+        </div>
+        <div id="heatmap-sectors" role="group" aria-label="Sectors sized by total TVL"></div>
+        <div class="heatmap-legend">
+          <span>Area · Total TVL</span>
+          <span class="heatmap-scale">
+            Color · Mean score <span id="heatmap-score-low" class="numeric"></span>
+            <i aria-hidden="true"></i><span id="heatmap-score-high" class="numeric"></span>
+          </span>
+        </div>
+        <div class="sector-inspector">
+          <div>
+            <label for="heatmap-sector">Inspect a sector</label>
+            <select id="heatmap-sector" aria-controls="sector-stats sector-leaders"></select>
+          </div>
+          <dl id="sector-stats" aria-live="polite">
+            <div><dt>Protocols</dt><dd id="sector-count"></dd></div>
+            <div><dt>Total TVL</dt><dd id="sector-tvl"></dd></div>
+            <div><dt>Mean score</dt><dd id="sector-score"></dd></div>
+          </dl>
+          <details id="sector-leaders">
+            <summary>Top protocols by TVL</summary>
+            <ol id="sector-leaders-list"></ol>
+          </details>
+        </div>
+      </section>
+
       <section class="panel leaderboard" aria-labelledby="leaderboard">
         <div class="panel-heading">
           <h2 id="leaderboard">Top 20 leaderboard</h2>
@@ -78,47 +100,34 @@
         <p class="table-note">Revenue is unavailable in this snapshot. FDV reflects twin-based valuation scenarios.</p>
       </section>
 
-      <section class="panel heatmap" aria-labelledby="heatmap-heading">
+      <section class="panel tvl-trends" id="board-trends" aria-labelledby="trend-heading">
         <div class="panel-heading">
-          <h2 id="heatmap-heading">Sector heatmap</h2>
-          <p>board.json · Brighter tiles mean higher total TVL. Unweighted mean score. Hover or select a sector for its top protocols by TVL.</p>
+          <h2 id="trend-heading">30-day TVL trends</h2>
+          <p>Top 5 by board TVL · Two observed endpoints per line · Frozen 30-day TVL observations</p>
         </div>
-        <ul id="heatmap-sectors"></ul>
-        <template id="heatmap-tile">
-          <li>
-            <button type="button" aria-controls="sector-leaders" aria-pressed="false"></button>
-            <h3></h3>
-            <dl>
-              <div><dt>Protocols</dt><dd></dd></div>
-              <div><dt>Total TVL</dt><dd></dd></div>
-              <div><dt>Avg. score</dt><dd></dd></div>
-            </dl>
-          </li>
-        </template>
-        <section id="sector-leaders" aria-live="polite" aria-labelledby="sector-leaders-heading" hidden>
-          <h3 id="sector-leaders-heading"></h3>
-          <ol id="sector-leaders-list"></ol>
+        <ul id="trend-cards"></ul>
+      </section>
+
+      <div class="board-breakdowns">
+        <section class="panel tvl-chart" aria-labelledby="tvl-heading">
+          <div class="panel-heading">
+            <h2 id="tvl-heading">TVL Top 10</h2>
+            <p>Highest reported TVL on the board · USD</p>
+          </div>
+          <ol id="bars"></ol>
         </section>
-      </section>
 
-      <section class="panel tvl-chart" aria-labelledby="tvl-heading">
-        <div class="panel-heading">
-          <h2 id="tvl-heading">TVL Top 10</h2>
-          <p>Highest reported TVL on the board · USD</p>
-        </div>
-        <ol id="bars"></ol>
-      </section>
-
-      <section class="panel sectors" aria-labelledby="sector-heading">
-        <div class="panel-heading">
-          <h2 id="sector-heading">Sector distribution</h2>
-          <p>Share of board entries by sector</p>
-        </div>
-        <div class="sector-chart">
-          <div class="donut" id="donut" aria-hidden="true"><div><strong id="donut-count"></strong><span>protocols</span></div></div>
-          <ul id="legend"></ul>
-        </div>
-      </section>
+        <section class="panel sectors" aria-labelledby="sector-heading">
+          <div class="panel-heading">
+            <h2 id="sector-heading">Sector distribution</h2>
+            <p>Share of board entries by sector</p>
+          </div>
+          <div class="sector-chart">
+            <div class="donut" id="donut" aria-hidden="true"><div><strong id="donut-count"></strong><span>protocols</span></div></div>
+            <ul id="legend"></ul>
+          </div>
+        </section>
+      </div>
     </div>
 
     <section class="data-stories" id="board-stories" aria-labelledby="stories-heading">

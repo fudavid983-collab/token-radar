@@ -154,6 +154,19 @@ async function writeScoringBoard() {
     return { ...resolved, tvlGrowth30d: { baselineDate: growth.date, baselineTvl: growth.tvl, changeFraction: growth.changeFraction } }
   })
 
+  const sectors = new Map<string | null, { category: string | null; slugs: string[]; tvl: number; scoreSum: number }>()
+  for (const { category, slug, tvl, score } of boardWithGrowth) {
+    const track = !category?.trim() || /^(?:-|n\/a|unknown|unclassified)$/i.test(category.trim()) ? null : category
+    const sector = sectors.get(track) ?? { category: track, slugs: [], tvl: 0, scoreSum: 0 }
+    sector.slugs.push(slug)
+    sector.tvl += tvl
+    sector.scoreSum += score
+    sectors.set(track, sector)
+  }
+  const heatmap = [...sectors.values()]
+    .map(({ scoreSum, ...sector }) => ({ ...sector, meanScore: scoreSum / sector.slugs.length }))
+    .sort((a, b) => b.tvl - a.tvl || (a.category ?? '').localeCompare(b.category ?? '', 'en'))
+
   const details = boardWithGrowth.slice(0, 20).map(row => {
     const protocol = protocolsBySlug.get(row.slug)
     const peerId = protocolsBySlug.get(row.twinDetails.slug)?.gecko_id
@@ -247,6 +260,7 @@ async function writeScoringBoard() {
     withoutTwin: withoutTwin.length,
     unmatched: withoutTwin.map(({ name, airdropScenario }) => ({ name, reason: airdropScenario.reason })),
     boardCount: board.length,
+    heatmap,
     entries: boardWithGrowth.map(row => {
       const { rank, slug, name, tvl, category, score, weightUsed, fdvLow, fdvMid, fdvHigh, twin, signals } = row
       const tvlGrowth30d = 'tvlGrowth30d' in row ? row.tvlGrowth30d : undefined

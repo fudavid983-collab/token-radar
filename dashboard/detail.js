@@ -17,7 +17,7 @@
   const keys = Object.keys(data?.scoring.dimensions ?? {})
   const details = new Map(data?.details.map(row => [encodeURIComponent(row.slug), row]))
   const detail = byId('detail')
-  const board = ['board-intro', 'board-kpis', 'board-trends', 'board-stories', 'board-panels'].map(byId)
+  const board = ['board-intro', 'board-kpis', 'board-stories', 'board-panels'].map(byId)
   let selected
 
   function node(tag, value, className) {

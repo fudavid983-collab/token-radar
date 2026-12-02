@@ -40,24 +40,13 @@
         </div>
         <div class="table-wrap detail-table">
           <table>
-            <thead><tr><th scope="col">Dimension</th><th scope="col">Observed input</th><th scope="col">Nominal weight</th></tr></thead>
+            <thead><tr><th scope="col">Dimension</th><th scope="col">Observed input</th><th scope="col">Nominal weight</th><th scope="col">Observed min–max</th></tr></thead>
             <tbody id="weights"></tbody>
           </table>
         </div>
         <div class="method-copy">
           <p id="normalization"></p>
           <p id="aggregation"></p>
-          <h3>D2 sensitivity analysis</h3>
-          <p>Each scenario removes one dimension and reranks the 354 matched candidates from the D2 snapshot using the original maxima and tie-break rules. The counts show how many protocols stay in their original top group.</p>
-          <div class="table-wrap detail-table" tabindex="0" role="region" aria-label="D2 score sensitivity">
-            <table>
-              <thead><tr><th scope="col">Dimension removed</th><th scope="col">Original top 20 retained</th><th scope="col">Original top 150 retained</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Monetization</th><td>18/20</td><td>103/150</td></tr>
-                <tr><th scope="row">Users</th><td>5/20</td><td>130/150</td></tr>
-              </tbody>
-            </table>
-          </div>
         </div>
       </section>
 
@@ -68,12 +57,10 @@
         <p>Filters exclude missing TVL, TVL below $1M, inactive protocols, centralized exchanges, staking or restaking, wrappers and pegged assets, and token signals on the protocol or its linked group. Token signals include symbols, token addresses, asset tokens, CoinGecko or CoinMarketCap IDs, and positive circulating market caps. A record can meet several exclusion rules.</p>
 
         <h2>Peer valuation</h2>
-        <p>An eligible twin has the same DefiLlama category, passes the status and category filters, has at least $1M in TVL and has a positive circulating market cap. The matcher minimizes |ln(twin TVL ÷ candidate TVL)|, breaking ties by slug. The anchor is candidate TVL × twin circulating market cap ÷ twin TVL. The potential FDV endpoints are 1× and 3× the anchor, each rounded to the nearest USD.</p>
+        <p>An eligible twin has the same DefiLlama category, passes the status and category filters, has at least $1M in TVL and has a positive circulating market cap. The matcher minimizes |ln(twin TVL ÷ candidate TVL)|, breaking ties by slug. The anchor is candidate TVL × twin circulating market cap ÷ twin TVL. The low, mid and high potential FDV scenarios use 1×, 2× and 3× the unrounded anchor, each rounded to the nearest USD.</p>
 
         <h2>Data gaps</h2>
-        <p>Revenue amounts and actual user counts are unavailable in this snapshot. The table lists the snapshot proxies used for monetization and Users. Users is missing if there are no finite TVL observations for reported chains. Missing inputs stay unavailable and are never imputed.</p>
-        <p>The board contains 32 explicit nulls. Ten board protocols lack a recorded fees adapter, leaving the two monetization values and adapter field unavailable for each. One protocol lacks a readiness observation, leaving its two readiness values unavailable. Scoring uses only observed inputs and adjusts the denominator to their combined weight.</p>
-        <p>Eleven official websites were unlisted in the frozen snapshot for MEV Capital, FstSwap, RocketSwap Anubis V2, AZverse Perps, FluxBeam, Vaulta RAM, Flap sh, CommunityV3, Diamond Finance, Origami Finance, Hashport.</p>
+        <p>Revenue amounts and actual user counts are unavailable in this snapshot. A recorded fees adapter establishes coverage. The Users proxy measures the magnitude of reported seven-day TVL movement in either direction. An absent or non-finite change leaves Users unavailable. A reported zero stays an observed zero.</p>
         <h3>30-day TVL growth coverage</h3>
         <ul>
           <li id="board-growth"></li>
@@ -83,6 +70,18 @@
         <p>Frozen daily TVL observations come from DefiLlama and peer FDV quotes come from CoinGecko. Observation dates and original sources are recorded in the <a href="../dossier.json">protocol dossier ↗</a>.</p>
       </section>
     </div>
+    <section class="panel" aria-labelledby="valuation-heading">
+      <div class="panel-heading">
+        <h2 id="valuation-heading">Top 20 potential FDV scenarios</h2>
+        <p>Protocol details show the underlying snapshot evidence. The dossier records the exact TVLs, circulating market cap and unrounded anchor for each estimate.</p>
+      </div>
+      <div class="table-wrap detail-table" tabindex="0" role="region" aria-labelledby="valuation-heading">
+        <table>
+          <thead><tr><th scope="col">Protocol</th><th scope="col">Tokenized peer</th><th scope="col">Low · 1×</th><th scope="col">Mid · 2×</th><th scope="col">High · 3×</th></tr></thead>
+          <tbody id="valuation-scenarios"></tbody>
+        </table>
+      </div>
+    </section>
     <section class="panel" aria-labelledby="unmatched-heading">
       <div class="panel-heading">
         <h2 id="unmatched-heading">Protocols without a twin</h2>

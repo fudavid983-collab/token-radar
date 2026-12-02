@@ -36,6 +36,7 @@ Q15 缺口核验基线为 PR #19 合入后的 `main`（`664629d`）。Q23 对照
 ## Q23 复现与验证
 
 - `928ed91` 的本地入口从 `data/snapshot.json` 写出历史评分榜单和首页数据，密封入口从 `input/snapshot.json` 通过 `buildSealedBoard` 生成估值榜单。Q23 让两个入口共用密封榜单和页面数据的序列化。历史评分视图可从默认首页进入。
+- 合入前以 PR #32 更新后的 `cdd3180` 复跑。默认生成只写榜单和 dashboard 数据，根目录的 P9 dossier 保留，正式组包由密封入口生成。
 - Node 22.23.5 禁用网络套接字后，执行 `node main.ts`、`npm run start`（含 TypeScript 检查）和 `node main.ts --input input/snapshot.json --output "$OUT"` 均成功。根 [`board.json`](board.json) 与密封输出逐字节一致，SHA-256 为 `d480cc01870aa41b131ba749e01a9f2a670cccbbfb5c8a01f9091f909debd3c1`。两处 [`dashboard/view-data.js`](dashboard/view-data.js) 也逐字节一致，解析后的数据与榜单一致。
 - 使用官方 kit 的 `input/snapshot.json` 与 `RULES.txt` 对照测试前四项。官方 CLI `grade-local --kit . --bot /path/to/main.ts` 返回 scorer 与 reference 仅在服务端发布，完整服务端 gate 未取得结果。
 - Playwright Chromium 158.0.8127.0 在离线上下文中从磁盘加载两套首页、筛选和 150/150 详情，主页各显示 40/40。两套均为 0 个外部请求、0 个页面或控制台错误、0 个资源加载失败。

@@ -12,7 +12,7 @@ export function readSealedBoard(file = join(root, 'input/snapshot.json')) {
   return buildSealedBoard(JSON.parse(readFileSync(file, 'utf8')) as SealedSnapshot)
 }
 
-export function sealedStories({ as_of, rows }: ReturnType<typeof buildSealedBoard>) {
+function sealedStories({ as_of, rows }: ReturnType<typeof buildSealedBoard>) {
   const hasTvl = rows.filter(row => Number.isFinite(row.tvl_usd) && row.tvl_usd >= 0)
   const hasGrowth = rows.flatMap(({ slug, name, change_7d }) =>
     change_7d != null && Number.isFinite(change_7d) ? [{ slug, name, change: change_7d }] : [])
@@ -60,12 +60,12 @@ export function sealedStories({ as_of, rows }: ReturnType<typeof buildSealedBoar
   }
 }
 
-export function sealedBoardFiles(board: ReturnType<typeof buildSealedBoard>, stories = sealedStories(board)) {
+export function sealedBoardFiles(board: ReturnType<typeof buildSealedBoard>) {
   const data = JSON.stringify(board)
   return {
     'board.json': data + '\n',
     'dashboard/view-data.js': `globalThis.sealedRadar = ${data};\n`,
-    'dashboard/story-data.js': `globalThis.sealedRadarStories = ${JSON.stringify(stories)};\n`
+    'dashboard/story-data.js': `globalThis.sealedRadarStories = ${JSON.stringify(sealedStories(board))};\n`
   }
 }
 

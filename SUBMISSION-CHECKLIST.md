@@ -21,7 +21,7 @@
 | --- | --- | --- |
 | 公开仓库、创建日期、根目录入口 | **通过** | [仓库元数据](https://api.github.com/repos/fudavid983-collab/token-radar)显示仓库公开，创建于 2026-12-01 14:30:29 UTC，晚于比赛开放时间 2026-11-14 10:00 UTC。根目录有 [main.ts](main.ts)，Node 22.23.5 已验证。 |
 | OSI 许可证 | **未通过** | `ba30154` 根目录无许可证文件，GitHub 仓库许可证元数据为空。需由仓库所有者选择许可证。 |
-| 官方密封输入、输出路径和 dossier | **通过（Q23 本地生成）** | [入口](main.ts)接受密封挂载或显式输入输出路径，由 [`writeSealedEntry`](src/dossier.ts)生成同一份榜单和页面数据，并调用官方 kit 的 `buildDossier`。本地密封 dossier 为 588,274 字节。完整服务端验证结果未取得。 |
+| 官方密封输入、输出路径和 dossier | **通过（Q23 本地生成）** | [入口](main.ts)接受密封挂载或显式输入输出路径，由 [`writeSealedEntry`](src/dossier.ts)生成同一份榜单和页面数据，并调用官方 kit 的 `buildDossier`。在 PR #32 合入后的 `cdd3180` 上重跑，密封 dossier 为 578,858 字节，默认生成保留 P9 根目录 dossier。完整服务端验证结果未取得。 |
 | `board_file` | **通过（Q23 本地）** | [根榜单](board.json)和密封输出逐字节一致，231,828 字节、150 行、150 个唯一 slug、0 个快照外 slug（基线为 35）。每行有非空名称、正整数排名、合法美元估值及步骤数组。 |
 | `coverage` | **通过（Q23 本地）** | [官方快照](input/snapshot.json)包含 758 个协议及 40 个 watchlist slug。根榜单及默认首页从 `928ed91` 的 27/40 到 40/40，补齐的 13 个 slug 见[适配计划](KIT-ADAPTATION-PLAN.md#密封-watchlist)。 |
 | `sorted_by_value` | **通过（Q23 本地）** | 估值字段由 0/150 到 150/150。150 个不同的估值从高到低排列，排名连续且唯一，为 1–150。 |

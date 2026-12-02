@@ -33,7 +33,8 @@
 
   function row(label, ...values) {
     const tr = node('tr')
-    const th = node('th', label)
+    const th = node('th')
+    th.append(label)
     th.scope = 'row'
     tr.append(th, ...values.map(value => {
       const td = node('td')
@@ -124,7 +125,10 @@
       const { raw, normalized, weight } = components[key]
       const rawValue = raw == null ? 'Unavailable' : rawUnit === 'USD' ? dollars.format(raw) :
         key === 'monetization' ? `${raw} · ${rowData.signals.feesAdapter}` : `${number.format(raw)} ${rawUnit}`
-      const tr = row(label, rawValue, `${weight}%`, normalized == null ? '—' : (normalized * 100).toFixed(2))
+      const dimension = node('span', label, 'dimension-label')
+      if (key === 'monetization') dimension.append(node('span', 'Fees adapter proxy', 'dimension-proxy'))
+      if (key === 'users') dimension.append(node('span', 'Positive-TVL chain count proxy', 'dimension-proxy'))
+      const tr = row(dimension, rawValue, `${weight}%`, normalized == null ? '—' : (normalized * 100).toFixed(2))
       tr.firstElementChild.append(node('small', `${rule}. Max ${number.format(maxima[key])}.`))
       return tr
     }))
@@ -134,7 +138,7 @@
     const peerRow = row(peer.name, peer.fdv == null ? 'Unavailable' : compact.format(peer.fdv),
       compact.format(peer.tvl), peer.fdvToTvl == null ? '—' : `${peer.fdvToTvl.toFixed(2)}×`)
     byId('detail-peer').replaceChildren(peerRow, candidateRow)
-    setText('peer-method', `Board anchor: ${compact.format(rowData.tvl)} × ${compact.format(peer.mcap)} circulating market cap ÷ ${compact.format(peer.tvl)} = ${compact.format(valuation.anchor)}. Potential FDV is 1–3× that anchor.`)
+    setText('peer-method', `Board anchor (valuation ratio: circulating market cap / TVL): ${compact.format(rowData.tvl)} × ${compact.format(peer.mcap)} circulating market cap ÷ ${compact.format(peer.tvl)} = ${compact.format(valuation.anchor)}. Potential FDV is 1–3× that anchor.`)
     byId('peer-source').replaceChildren(
       link('DefiLlama TVL and circulating market cap', peer.tvlSource), ` · ${time(peer.tvlAsOf)} UTC. `,
       link('CoinGecko peer FDV', peer.coinGeckoId ? `https://www.coingecko.com/en/coins/${encodeURIComponent(peer.coinGeckoId)}` : peer.fdvSource),
@@ -160,7 +164,7 @@
     const allocation = fractions.map(value => `${value * 100}`).join('–') + '%'
     setText('farming-heading', `${rowData.name} · Farming checklist`)
     setText('airdrop-scenario', low == null ? '对标 FDV 未公开/待核实，无法估算'
-      : `若按对标 FDV 的 ${allocation} 空投，潜在价值 ${usd.format(low)}–${usd.format(high)}`)
+      : `${usd.format(low)}–${usd.format(high)}`)
     const basis = peerFdv == null ? 'Uses the matched peer’s frozen FDV when available.'
       : `Calculation: ${peer.name} FDV ${usd.format(peerFdv)} × ${allocation}, rounded to USD cents.`
     setText('airdrop-scope', `${basis} ${scope}`)
@@ -174,8 +178,17 @@
       for (const step of farming.steps.filter(step => step.tier === tier)) {
         const item = node('li')
         const facts = node('dl')
-        for (const [fieldLabel, field] of [['Action', 'action'], ['Cost', 'cost'], ['Verify', 'verification'], ['Risk', 'risk']]) {
-          facts.append(node('dt', fieldLabel), node('dd', step[field]))
+        const fields = step.optionalAction ? [
+          ['Unsigned preview', `${step.action} You can stop here before signing or committing funds.`],
+          ['Optional submission', step.optionalAction],
+          ['Cost if signed', step.cost],
+          ['Verify if submitted', step.verification],
+          ['Risk', step.risk]
+        ] : [
+          ['Action', step.action], ['Cost', step.cost], ['Verify', step.verification], ['Risk', step.risk]
+        ]
+        for (const [label, value] of fields) {
+          facts.append(node('dt', label), node('dd', value))
         }
         item.append(facts)
         list.append(item)

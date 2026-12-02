@@ -4,24 +4,39 @@ Token Radar is an offline dashboard for make.fun's **token-radar-01** competitio
 
 ## Run locally
 
-Use Node.js 22.18 or later in the Node.js 22 series and run these commands from the repository root.
+Use Node.js 22.18 or later in the Node.js 22 series. From the repository root, run:
 
 ```sh
-npm ci
-npm run start
+node main.ts
 ```
 
-Run `node main.ts` to regenerate `board.json`, `dossier.json` and `dashboard/data.js` directly from the checked-in snapshot and supplemental observations. The start script type-checks the project before running the same generator. Open [dashboard/index.html](dashboard/index.html) from disk. The checked-in dashboard, detail pages and [methodology](dashboard/methodology.html) work offline without a server. Installing dependencies requires npm registry access or a populated cache.
+The generator reads the checked-in snapshot and supplemental observations and regenerates `board.json`, `dossier.json` and `dashboard/data.js`. It runs offline with no dependency installation. To type-check before generating, run `npm ci` followed by `npm run start`. Installing the development dependencies requires npm registry access or a populated cache.
 
-To refresh the source snapshot, run `npm run fetch-data` with `curl` and network access. Review the supplemental observations and farming coverage before regenerating.
+Open [dashboard/index.html](dashboard/index.html) from disk in a browser that permits local files. The leaderboard, protocol details, sector heatmap and [scoring methodology](dashboard/methodology.html) use local assets and work without a server.
+
+To fetch a fresh DefiLlama snapshot, run `npm run fetch-data` with `curl` and network access. Review the supplemental observations and farming coverage before regenerating.
+
+## Repository layout
+
+| Path | Contents |
+| --- | --- |
+| [main.ts](main.ts) and [src/](src/) | Local generator, snapshot handling, ranking, valuation and farming logic |
+| [data/](data/) | Frozen DefiLlama snapshot and supplemental observations |
+| [board.json](board.json) and [dossier.json](dossier.json) | Generated rankings, protocol details and coverage records |
+| [dashboard/](dashboard/) | Offline HTML, CSS, JavaScript and generated dashboard data |
+| [screenshots/](screenshots/) | Dashboard captures and the make.fun screenshot set |
+| [transcripts/](transcripts/) | Codex task archive index and Q10 board-field audit |
+| [vendor/](vendor/) | Official make.fun kit library for the planned sealed-input adaptation |
 
 ## Data sources and coverage
 
-- The [DefiLlama protocols snapshot](data/snapshot.json) contains **9,142 records** fetched at **2026-12-01 17:10:48 UTC**. Of **354 ranked candidates** with a valid peer, the top **150** appear in [board.json](board.json). The dashboard shows the score Top 20, the TVL Top 10, and sector shares by count across all 150 rows. The TVL Top 10 share divides their combined TVL by total board TVL.
-- [Supplemental observations](data/detail-observations.json) record DefiLlama daily TVL and CoinGecko peer FDV quotes. The 30- and 90-day comparisons use the frozen snapshot TVL and exact UTC baseline dates.
+- The [protocols snapshot](data/snapshot.json) from the [DefiLlama API](https://api.llama.fi/protocols) contains **9,142 records** fetched at **2026-12-01 17:10:48.815 UTC**. Of **354 ranked candidates** with a valid peer, the top **150** appear in [board.json](board.json). The dashboard shows the score Top 20, the TVL Top 10, and sector shares by count across all 150 rows. The TVL Top 10 share divides their combined TVL by total board TVL.
+- [Supplemental observations](data/detail-observations.json) record DefiLlama daily TVL and CoinGecko peer FDV quotes. The observation file records source endpoints and quote times. The 30- and 90-day comparisons use the frozen snapshot TVL and exact UTC baseline dates.
 - The 30-day TVL benchmark covers the top **50 of 150** ranked rows. Its largest increase is Tydro at **301.27%**. The dashboard also compares the **20 of 150** protocols with dossiers, where Metric V1 leads at **102.42%**.
 
 ## Scoring methodology
+
+The [offline methodology page](dashboard/methodology.html) covers eligibility, score weights, sensitivity analysis, peer valuation and data gaps.
 
 Eligibility requires reported TVL of at least **$1 million** and no detected token signal in the linked protocol group. Token signals include symbols, token addresses, asset tokens, CoinGecko and CoinMarketCap IDs, and positive market capitalization. The filter excludes inactive entries, centralized exchanges, staking and restaking, and known wrapped or pegged assets. [Ranking implementation](src/ranking.ts)
 
@@ -46,22 +61,22 @@ A tokenized peer must share the DefiLlama category, have at least **$1 million**
 
 ## Submission
 
-- [Q14 home data stories](screenshots/data-stories-v2.png)
-- [Q10 protocol detail](screenshots/detail-q10.png)
-- [Q10 scoring methodology](screenshots/methodology-q10.png)
-- [Codex task archive](transcripts/README.md)
-- [Submission checklist](SUBMISSION-CHECKLIST.md)
+These 1920 × 1080 captures show the dashboard from main at `1fb2673` (PR #20).
 
-The Q10 detail and methodology captures predate the current pages. See the checklist for screenshot readiness and the filtered view required by make.fun.
+- [Opening view with leaderboard and sector heatmap](screenshots/data-stories-v2.png)
+- [Gauntlet protocol detail](screenshots/detail-q10.png)
+- [Scoring methodology](screenshots/methodology-q10.png)
+
+For the competition's 1440 × 810 board, detail and filtered-view captures, see [screenshots/submission/](screenshots/submission/). The [submission checklist](SUBMISSION-CHECKLIST.md), [kit adaptation plan](KIT-ADAPTATION-PLAN.md) and [Codex task archive](transcripts/README.md) document the submission evidence and remaining requirements.
 
 ## Screenshot archive
 
 | Screenshot | Dimensions | Purpose |
 | --- | --- | --- |
 | [dashboard-v1.png](screenshots/dashboard-v1.png) | 1920 × 1080 | Original overview with summary metrics, leaderboard, and TVL and sector charts |
-| [data-stories-v2.png](screenshots/data-stories-v2.png) | 1920 × 1080 | Q14 homepage data stories with explicit comparison samples |
+| [data-stories-v2.png](screenshots/data-stories-v2.png) | 1920 × 1080 | Current opening view with the leaderboard and sector heatmap |
 | [data-stories-v1.png](screenshots/data-stories-v1.png) | 1920 × 1080 | First data story cards and sector heatmap |
-| [detail-q10.png](screenshots/detail-q10.png) | 1920 × 1080 | Q10 detail with score breakdown and source and coverage disclosures |
+| [detail-q10.png](screenshots/detail-q10.png) | 1920 × 1080 | Current Gauntlet detail with score breakdown, peer valuation and TVL history |
 | [detail-v1.png](screenshots/detail-v1.png) | 1920 × 1080 | Original Gauntlet detail with score, tokenized peer and TVL history |
 | [farming-q10.png](screenshots/farming-q10.png) | 1920 × 1080 | Q10 farming view archived for the first blind review |
 | [farming-v1.png](screenshots/farming-v1.png) | 1920 × 1080 | SyncSwap farming checklist with costs, verification and risks |
@@ -69,7 +84,7 @@ The Q10 detail and methodology captures predate the current pages. See the check
 | [home-q12.png](screenshots/home-q12.png) | 1920 × 1080 | Q12 first fold archived after the second blind-review fixes |
 | [home-q13.png](screenshots/home-q13.png) | 1920 × 1080 | Q13 first fold showing the weight used beside each score |
 | [home-v2.png](screenshots/home-v2.png) | 1920 × 1080 | Revised homepage with 30-day TVL trends and sector drilldown |
-| [methodology-q10.png](screenshots/methodology-q10.png) | 1920 × 1080 | Q10 methodology with expanded data gap and coverage disclosures |
+| [methodology-q10.png](screenshots/methodology-q10.png) | 1920 × 1080 | Current scoring methodology with weights, sensitivity analysis and data coverage |
 | [methodology-v1.png](screenshots/methodology-v1.png) | 1920 × 1080 | Original methodology covering data provenance, scoring, eligibility and valuation |
 
 [Repository README](README.md)

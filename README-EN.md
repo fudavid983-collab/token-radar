@@ -61,7 +61,7 @@ A tokenized peer must share the DefiLlama category, have at least **$1 million**
 
 ## Submission
 
-These 1920 × 1080 captures show the dashboard from main at `1fb2673` (PR #20).
+The P6 captures show the dashboard after the Q19 scoring and valuation recalculation. Each PNG is 1920 × 1080 and was captured from [main at `1ee3272`](https://github.com/fudavid983-collab/token-radar/commit/1ee327291fc5a1f822ecfd80dcb809dc47f08440).
 
 - [Opening view with leaderboard and sector heatmap](screenshots/data-stories-v2.png)
 - [Gauntlet protocol detail](screenshots/detail-q10.png)
@@ -74,9 +74,9 @@ For the competition's 1440 × 810 board, detail and filtered-view captures, see 
 | Screenshot | Dimensions | Purpose |
 | --- | --- | --- |
 | [dashboard-v1.png](screenshots/dashboard-v1.png) | 1920 × 1080 | Original overview with summary metrics, leaderboard, and TVL and sector charts |
-| [data-stories-v2.png](screenshots/data-stories-v2.png) | 1920 × 1080 | Current opening view with the leaderboard and sector heatmap |
+| [data-stories-v2.png](screenshots/data-stories-v2.png) | 1920 × 1080 | P6 homepage with the leaderboard and sector heatmap |
 | [data-stories-v1.png](screenshots/data-stories-v1.png) | 1920 × 1080 | First data story cards and sector heatmap |
-| [detail-q10.png](screenshots/detail-q10.png) | 1920 × 1080 | Current Gauntlet detail with score breakdown, peer valuation and TVL history |
+| [detail-q10.png](screenshots/detail-q10.png) | 1920 × 1080 | P6 Gauntlet detail with score breakdown, peer valuation and TVL history |
 | [detail-v1.png](screenshots/detail-v1.png) | 1920 × 1080 | Original Gauntlet detail with score, tokenized peer and TVL history |
 | [farming-q10.png](screenshots/farming-q10.png) | 1920 × 1080 | Q10 farming view archived for the first blind review |
 | [farming-v1.png](screenshots/farming-v1.png) | 1920 × 1080 | SyncSwap farming checklist with costs, verification and risks |
@@ -84,7 +84,7 @@ For the competition's 1440 × 810 board, detail and filtered-view captures, see 
 | [home-q12.png](screenshots/home-q12.png) | 1920 × 1080 | Q12 first fold archived after the second blind-review fixes |
 | [home-q13.png](screenshots/home-q13.png) | 1920 × 1080 | Q13 first fold showing the weight used beside each score |
 | [home-v2.png](screenshots/home-v2.png) | 1920 × 1080 | Revised homepage with 30-day TVL trends and sector drilldown |
-| [methodology-q10.png](screenshots/methodology-q10.png) | 1920 × 1080 | Current scoring methodology with weights, sensitivity analysis and data coverage |
+| [methodology-q10.png](screenshots/methodology-q10.png) | 1920 × 1080 | P6 scoring methodology with weights, observed ranges and data coverage |
 | [methodology-v1.png](screenshots/methodology-v1.png) | 1920 × 1080 | Original methodology covering data provenance, scoring, eligibility and valuation |
 | [1-board.png](screenshots/submission/1-board.png) | 1440 × 810 | Competition leaderboard |
 | [2-detail.png](screenshots/submission/2-detail.png) | 1440 × 810 | Competition protocol detail |

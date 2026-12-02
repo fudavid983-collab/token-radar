@@ -24,7 +24,12 @@ The dates below are the GitHub delivery dates in UTC+08. The linked pull request
 | [Q18](q17-q20.md#q18) | 未公开、不可核实 | Unverified | No attributable GitHub delivery found. |
 | [Q19](q17-q20.md#q19--five-dimensional-scoring-and-fdv-scenarios) | 未公开、不可核实 | 2026-12-02 | Recalculated scores and valuation scenarios for all 150 board rows. [PR #24](https://github.com/fudavid983-collab/token-radar/pull/24) |
 | [Q20](q17-q20.md#q20--sector-heatmap) | 未公开、不可核实 | 2026-12-02 | Added the TVL-weighted sector heatmap and sector inspection. [PR #27](https://github.com/fudavid983-collab/token-radar/pull/27) |
-| P6 | [Screenshot list](../README-EN.md#submission) | 2026-12-02 | Refreshed the [homepage](../screenshots/data-stories-v2.png), [Gauntlet detail](../screenshots/detail-q10.png) and [scoring methodology](../screenshots/methodology-q10.png) from [main at `1ee3272`](https://github.com/fudavid983-collab/token-radar/commit/1ee327291fc5a1f822ecfd80dcb809dc47f08440). Each PNG is 1920 × 1080. `npm run start` regenerated `board.json`, `dossier.json` and `dashboard/data.js` byte-for-byte against the capture baseline. |
+| P6 | [Screenshot list](../README-EN.md#p6-captures) | 2026-12-02 | Refreshed the [homepage](../screenshots/data-stories-v2.png), [Gauntlet detail](../screenshots/detail-q10.png) and [scoring methodology](../screenshots/methodology-q10.png) from [main at `1ee3272`](https://github.com/fudavid983-collab/token-radar/commit/1ee327291fc5a1f822ecfd80dcb809dc47f08440). Each PNG is 1920 × 1080. `npm run start` regenerated `board.json`, `dossier.json` and `dashboard/data.js` byte-for-byte against the capture baseline. |
+| [Q21](q21-data-stories.md) | 未公开、不可核实 | 2026-12-02 | Added three sealed-snapshot data stories to both homepages. [PR #29](https://github.com/fudavid983-collab/token-radar/pull/29) |
+| [P8](p8-dossier-depth.md) | 未公开、不可核实 | 2026-12-02 | Expanded dossier scoring, coverage and missing-data evidence. [PR #30](https://github.com/fudavid983-collab/token-radar/pull/30) |
+| [Q22](q22-detail-radar.md) | 未公开、不可核实 | 2026-12-02 | Added five-axis radar charts and peer valuation cards. [PR #31](https://github.com/fudavid983-collab/token-radar/pull/31) |
+| [P9](p9-screenshots-refresh.md) | 未公开、不可核实 | 2026-12-02 | Refreshed three competition captures and the official sealed dossier. [PR #32](https://github.com/fudavid983-collab/token-radar/pull/32) |
+| [Q23](q23-watchlist-40.md) | 未公开、不可核实 | 2026-12-02 | Aligned the root board and default dashboard with the sealed board and its 40/40 watchlist coverage. [PR #33](https://github.com/fudavid983-collab/token-radar/pull/33) |
 
 ## Q9 pre-submission self-check
 

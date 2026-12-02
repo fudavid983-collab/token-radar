@@ -12,6 +12,7 @@ The dates below are the GitHub delivery dates in UTC+08. The linked pull request
 | Q6 | [Codex task](https://chatgpt.com/local/6b0f3042-0b30-83ea-ae40-6dbc80ab4038) | 2026-12-02 | Data stories v1 and sector heatmap, with the [data stories screenshot](../screenshots/data-stories-v1.png). Branch `q6-data-stories`, commit `08dcfd6`, [PR #6](https://github.com/fudavid983-collab/token-radar/pull/6). |
 | Q7 | Unavailable | 2026-12-02 | First-screen visual v2 with 30-day TVL trends and sector drilldown, with the [home screenshot](../screenshots/home-v2.png). Branch `q7-home-v2`, commit `8eaf09a`, [PR #7](https://github.com/fudavid983-collab/token-radar/pull/7). |
 | Q8 | [Codex task](https://chatgpt.com/local/6b0f4cd7-421c-83ea-ab7e-26528f8f101b) | 2026-12-02 | Farming depth for all 20 dossiers, with 100 checklist steps, peer-based airdrop scenarios and the [farming screenshot](../screenshots/farming-v1.png). Branch `q8-farming-depth`, commit `93e0f66`, [PR #8](https://github.com/fudavid983-collab/token-radar/pull/8). |
+| Q9 | [Codex task](https://chatgpt.com/local/6b0f5aa5-177c-83e8-9c30-484da0c9a03b) | 2026-12-02 | Methodology transparency audit and submission self-check. Branch `q9-methodology-audit`, commit `c96b8f7`, [PR #9](https://github.com/fudavid983-collab/token-radar/pull/9). |
 
 ## Q9 pre-submission self-check
 

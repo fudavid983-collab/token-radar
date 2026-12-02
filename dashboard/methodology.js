@@ -1,7 +1,9 @@
 {
-  const { fetchedAt, snapshotCount, rankedCount, boardCount, withoutTwin, unmatched, scoring } = globalThis.tokenRadar
+  const { fetchedAt, snapshotCount, rankedCount, boardCount, withoutTwin, unmatched, scoring, details } = globalThis.tokenRadar
   const byId = id => document.getElementById(id)
   const integer = new Intl.NumberFormat('en-US')
+  const number = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 16 })
+  const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
   const snapshot = byId('snapshot')
   snapshot.dateTime = fetchedAt
   snapshot.textContent = `${fetchedAt.replace('T', ' ').replace(/Z$/, '')} UTC`
@@ -19,6 +21,23 @@
     row.append(heading)
     row.insertCell().textContent = rule
     row.insertCell().textContent = `${weight}%`
+    const { min, max } = scoring.bounds[key]
+    row.insertCell().textContent = min === null ? 'Unavailable' : `${number.format(min)} – ${number.format(max)}`
+  }
+
+  for (const { slug, name, valuation } of details) {
+    const row = byId('valuation-scenarios').insertRow()
+    const heading = document.createElement('th')
+    heading.scope = 'row'
+    const protocol = document.createElement('a')
+    protocol.href = `index.html#protocol/${encodeURIComponent(slug)}`
+    protocol.textContent = name
+    heading.append(protocol)
+    row.append(heading)
+    row.insertCell().textContent = valuation.peer.name
+    for (const scenario of ['low', 'mid', 'high']) {
+      row.insertCell().textContent = dollars.format(valuation.potentialFdvUsd[scenario])
+    }
   }
 
   for (const { name, reason } of unmatched) {

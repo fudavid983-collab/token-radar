@@ -111,6 +111,7 @@ const dossier = {
     scanned: protocols.length, excludedByFilter: exclusions.length,
     withoutTwin: withoutTwin.length, ranked: ranked.length, board: board.length, detailed: details.length
   },
+  missingOfficialUrls: board.filter(row => row.url === '').map(({ slug, name }) => ({ slug, name })),
   exclusionRules: {
     tvl_missing: 'No TVL observation in the snapshot.',
     tvl_below_minimum: 'Reported TVL below $1M.',

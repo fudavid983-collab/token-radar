@@ -26,37 +26,7 @@ if (snapshot) {
   setText('share', percent.format(share))
   setText('donut-count', integer.format(entries.length))
 
-  function addStory(headline, metrics, source) {
-    const card = document.createElement('article')
-    card.className = 'panel story-card'
-    const title = document.createElement('h3')
-    title.textContent = headline
-    const comparison = document.createElement('dl')
-    comparison.className = 'story-metrics'
-    for (const { label, value } of metrics) {
-      const group = document.createElement('div')
-      const scope = document.createElement('dt')
-      scope.textContent = label
-      const number = document.createElement('dd')
-      number.className = 'story-number'
-      number.textContent = value
-      group.append(scope, number)
-      comparison.append(group)
-    }
-    const provenance = document.createElement('small')
-    provenance.textContent = source
-    card.append(title, comparison, provenance)
-    byId('story-cards').append(card)
-  }
-
-  const largest = byTvl[0]
-  if (largest) {
-    addStory(`${largest.name} is the largest tokenless protocol`, [
-      { label: `TVL rank #1 of ${entries.length} board entries`, value: money.format(largest.tvl) }
-    ], `board.json · Overall score rank #${largest.rank}`)
-  }
-
-  const { boardChange, detailPoints: historyBySlug, format: growthPercent, board, detail } =
+  const { boardChange, detailPoints: historyBySlug, format: growthPercent } =
     globalThis.tokenRadarGrowth
 
   const trendLeaders = tvlLeaders.slice(0, 5)
@@ -107,22 +77,6 @@ if (snapshot) {
     byId('trend-cards').append(item)
   }
 
-  addStory('30-day TVL growth leaders', [
-    { label: `Board baseline · ${board.coverage} · Growth rank #1`, value: board.leader },
-    { label: `Detail comparison · ${detail.coverage} · Growth rank #1`, value: detail.leader }
-  ], 'board.json · data/detail-observations.json')
-
-  const midpoint = (byTvl.length - 1) / 2
-  const medianTvl = (byTvl[Math.floor(midpoint)]?.tvl + byTvl[Math.ceil(midpoint)]?.tvl) / 2
-  const belowMedian = entries.filter(row => row.tvl < medianTvl)
-  const [overlooked] = belowMedian
-  if (overlooked) {
-    addStory(`${overlooked.name} is the most overlooked`, [
-      { label: `Score rank #1 among ${belowMedian.length}/${entries.length} entries below median TVL`,
-        value: `${overlooked.score.toFixed(2)} / 100` }
-    ], `board.json · Overall score rank #${overlooked.rank} · ${money.format(overlooked.tvl)} TVL vs ${money.format(medianTvl)} median`)
-  }
-
   for (const row of tvlLeaders) {
     const item = document.createElement('li')
     const name = document.createElement('span')
@@ -156,11 +110,6 @@ if (snapshot) {
   let selectedIndex = 0
 
   setText('heatmap-coverage', `${integer.format(entries.length)} protocols · ${integer.format(classified.length)} sectors · ${integer.format(missing?.slugs.length ?? 0)} with missing sector · Frozen snapshot`)
-  if (classified.length) {
-    const [largestSector] = classified
-    setText('story', `${largestSector.category} holds the most TVL of any sector on the board: ${money.format(largestSector.tvl)}, or ${percent.format(largestSector.tvl / totalTvl)} of the board total.`)
-  }
-
   function inspectSector(index) {
     const sector = heatmap[index]
     tiles[selectedIndex].setAttribute('aria-pressed', 'false')
@@ -354,6 +303,58 @@ if (snapshot) {
   render()
 }
 
+if (globalThis.sealedRadarStories) {
+  const { asOf, candidates, missingTvl, totalTvl, tvl, growth, sectors } = globalThis.sealedRadarStories
+  const missing = '未分类/缺失'
+  const moneyFormat = new Intl.NumberFormat('en-US', {
+    style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 2
+  })
+  const percent = new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 1 })
+  const growthPercent = new Intl.NumberFormat('en-US', {
+    style: 'percent', signDisplay: 'exceptZero', maximumFractionDigits: 2
+  })
+  const money = value => value == null ? missing : moneyFormat.format(value)
+  const share = value => value == null ? missing : percent.format(value)
+  const change = value => value == null ? missing : growthPercent.format(value / 100)
+  const cards = [
+    {
+      label: 'Protocol TVL',
+      count: tvl.count,
+      headline: tvl.leader ? `${tvl.leader} leads protocol TVL at ${money(tvl.leaderTvl)}.` : missing,
+      subtitle: `Total pre-token board TVL ${money(totalTvl)} · Top ${tvl.count} share ${share(tvl.share)}`
+    },
+    {
+      label: '7-day TVL growth',
+      count: growth.count,
+      headline: growth.leader ? `${growth.leader} leads weekly TVL gains at ${change(growth.change)}.` : missing,
+      subtitle: `Top ${growth.count} threshold ${change(growth.lastChange)} · Growth ${missing} ${growth.missing}`
+    },
+    {
+      label: 'Sector TVL',
+      count: sectors.count,
+      headline: sectors.leader ? `${sectors.leader} leads sector TVL at ${money(sectors.leaderTvl)}.` : missing,
+      subtitle: `Top ${sectors.count} share of board TVL ${share(sectors.share)} · Sector ${missing} ${sectors.missing}`
+    }
+  ]
+  for (const section of document.querySelectorAll('.sealed-stories')) {
+    section.querySelector('.story-source').textContent =
+      `Sealed snapshot · ${asOf} UTC · ${candidates} pre-token board entries · TVL ${missing} ${missingTvl}`
+    section.querySelector('.story-grid').replaceChildren(...cards.map(({ label, count, headline, subtitle }) => {
+      const card = document.createElement('article')
+      card.className = 'panel story-card'
+      const title = document.createElement('h3')
+      title.textContent = count ? `${label} · Top ${count}` : label
+      const hook = document.createElement('p')
+      hook.className = 'story-hook'
+      hook.textContent = headline
+      const caption = document.createElement('small')
+      caption.textContent = subtitle
+      card.append(title, hook, caption)
+      return card
+    }))
+  }
+}
+
 if (globalThis.sealedRadar) renderSealedBoard(globalThis.sealedRadar)
 
 function renderSealedBoard({ rows, as_of, watchlist_size }) {
@@ -400,6 +401,7 @@ function renderSealedBoard({ rows, as_of, watchlist_size }) {
     const previous = id('detail').dataset.slug
     id('detail').hidden = !row
     id('list').hidden = Boolean(row)
+    id('stories').hidden = Boolean(row)
     if (!row) {
       if (previous) id('rows').querySelector(`tr[data-slug="${CSS.escape(previous)}"] a`)?.focus()
       delete id('detail').dataset.slug

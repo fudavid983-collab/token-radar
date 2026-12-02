@@ -7,6 +7,58 @@ import { buildSealedBoard, type SealedSnapshot } from './sealed-board.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 
+export function sealedStoryScript({ as_of, rows }: ReturnType<typeof buildSealedBoard> = buildSealedBoard(
+  JSON.parse(readFileSync(join(root, 'input/snapshot.json'), 'utf8')) as SealedSnapshot
+)) {
+  const missing = /^(?:\s*|-|n\/a|none|null|unknown|unclassified|未分类\/缺失)$/i
+  const hasTvl = rows.filter(row => Number.isFinite(row.tvl_usd) && row.tvl_usd >= 0)
+  const hasGrowth = rows.flatMap(({ slug, name, change_7d }) =>
+    change_7d != null && Number.isFinite(change_7d) ? [{ slug, name, change: change_7d }] : [])
+  const totalTvl = hasTvl.reduce((sum, row) => sum + row.tvl_usd, 0)
+  const tvlTop = [...hasTvl].sort((a, b) => b.tvl_usd - a.tvl_usd || a.slug.localeCompare(b.slug, 'en')).slice(0, 10)
+  const growthTop = hasGrowth.filter(row => row.change > 0)
+    .sort((a, b) => b.change - a.change || a.slug.localeCompare(b.slug, 'en')).slice(0, 10)
+  const sectors = new Map<string, number>()
+  let missingSector = 0
+  for (const row of hasTvl) {
+    const category = row.category?.trim() ?? ''
+    if (missing.test(category)) {
+      missingSector++
+      continue
+    }
+    sectors.set(category, (sectors.get(category) ?? 0) + row.tvl_usd)
+  }
+  const sectorTop = [...sectors].sort(([aName, aTvl], [bName, bTvl]) => bTvl - aTvl || aName.localeCompare(bName, 'en')).slice(0, 10)
+  const share = (tvl: number) => totalTvl > 0 ? tvl / totalTvl : null
+  const stories = {
+    asOf: as_of,
+    candidates: rows.length,
+    missingTvl: rows.length - hasTvl.length,
+    totalTvl: hasTvl.length ? totalTvl : null,
+    tvl: {
+      count: tvlTop.length,
+      leader: tvlTop[0]?.name ?? null,
+      leaderTvl: tvlTop[0]?.tvl_usd ?? null,
+      share: share(tvlTop.reduce((sum, row) => sum + row.tvl_usd, 0))
+    },
+    growth: {
+      count: growthTop.length,
+      leader: growthTop[0]?.name ?? null,
+      change: growthTop[0]?.change ?? null,
+      lastChange: growthTop.at(-1)?.change ?? null,
+      missing: rows.length - hasGrowth.length
+    },
+    sectors: {
+      count: sectorTop.length,
+      leader: sectorTop[0]?.[0] ?? null,
+      leaderTvl: sectorTop[0]?.[1] ?? null,
+      share: share(sectorTop.reduce((sum, [, tvl]) => sum + tvl, 0)),
+      missing: missingSector
+    }
+  }
+  return `globalThis.sealedRadarStories = ${JSON.stringify(stories)};\n`
+}
+
 export function writeSealedEntry(values: { input?: string; output?: string } = {}) {
   const input = values.input ?? (existsSync('/input/snapshot.json') ? '/input' : join(root, 'input'))
   const file = statSync(input).isDirectory() ? join(input, 'snapshot.json') : input
@@ -27,6 +79,7 @@ export function writeSealedEntry(values: { input?: string; output?: string } = {
     .replace(/<!-- historical -->[\s\S]*?<!-- end historical -->/g, '')
     .replace('src="data.js"', 'src="../data.js"')
   writeFileSync(join(dashboard, 'index.html'), html)
+  writeFileSync(join(dashboard, 'story-data.js'), sealedStoryScript(board))
   for (const name of ['app.js', 'style.css']) {
     writeFileSync(join(dashboard, name), readFileSync(join(root, 'dashboard', name)))
   }

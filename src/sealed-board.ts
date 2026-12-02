@@ -1,5 +1,6 @@
 import { farmingPlan } from './farming.ts'
-import { rank } from './ranking.ts'
+import { rank, weights } from './ranking.ts'
+import { categoryIsMissing, scoreCandidates, snapshotActivity } from './scoring.ts'
 
 type SealedProtocol = {
   slug: string
@@ -50,11 +51,12 @@ export function buildSealedBoard(snapshot: SealedSnapshot) {
     if (!protocols.has(slug)) throw new Error(`Watchlist slug missing from snapshot: ${slug}`)
   }
 
-  // Absent fees adapters and chain TVLs remain unobserved in the original five-factor score.
-  const { ranked } = rank(snapshot.protocols.map(p => ({
+  const ranking = rank(snapshot.protocols.map(p => ({
     ...p, tvl: p.tvl_usd, mcap: p.mcap_usd, category: p.category ?? 'Unclassified',
     listedAt: p.listed_at ? Date.parse(p.listed_at) / 1000 : undefined
   })), snapshot.as_of)
+  const { ranked } = ranking
+  const scores = scoreCandidates(ranking, snapshotActivity(snapshot.protocols)).bySlug
   const bySlug = new Map(ranked.map(row => [row.slug, row]))
   const selected = new Set(watchlist)
   // Keep the project's 150-row target. Fill optional seats in the existing score order.
@@ -72,10 +74,32 @@ export function buildSealedBoard(snapshot: SealedSnapshot) {
     const maturity = 0.6 + Math.min(age ?? 365, 1095) / 1095 * 0.4
     const implied = match?.fdvLow ?? Math.round(p.tvl_usd * 0.25 * (1 + growth / 200) * maturity)
     return {
-      ...p, watchlist: watchlist.has(slug), age_days: age, score: match?.score ?? null,
+      ...p, watchlist: watchlist.has(slug), age_days: age,
+      score: scores.get(slug)?.score ?? null,
       peer: match?.twinDetails ?? null, implied_value_usd: Math.max(1, implied), farm_steps: stepsFor(p)
     }
   })
   rows.sort((a, b) => b.implied_value_usd - a.implied_value_usd || a.slug.localeCompare(b.slug, 'en'))
-  return { as_of: snapshot.as_of, source: snapshot.source, watchlist_size: watchlist.size, rows: rows.map((row, i) => ({ rank: i + 1, ...row })) }
+  return {
+    as_of: snapshot.as_of, source: snapshot.source, watchlist_size: watchlist.size, weights,
+    rows: rows.map((row, i) => {
+      const { peer, slug, category } = row
+      const comparable = peer && !categoryIsMissing(category)
+      const anchor = comparable ? row.tvl_usd * peer.mcap / peer.tvl : null
+      return {
+        rank: i + 1, ...row,
+        radar: scores.get(slug)?.components ?? null,
+        valuation: i < 20 ? {
+          peer: comparable ? {
+            ...peer, name: protocols.get(peer.slug)!.name,
+            fdv: null, fdvToTvl: null, marketCapToTvl: peer.mcap / peer.tvl
+          } : null,
+          anchor,
+          potentialFdvUsd: anchor === null ? null : {
+            low: Math.round(anchor), mid: Math.round(2 * anchor), high: Math.round(3 * anchor)
+          }
+        } : undefined
+      }
+    })
+  }
 }

@@ -136,15 +136,17 @@ td.numeric { font-size: 13px; }
 .farming-panel .panel-heading { padding: 22px 22px 18px; }
 .farming-panel .panel-heading h2 { font-size: clamp(22px, 3vw, 36px); }
 .airdrop-label { margin: 18px 0 3px; color: var(--muted); font: 600 13px var(--mono); }
-.airdrop-amount-line {
+.farming-panel .airdrop-amount-line {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 4px 14px;
-  color: var(--gold);
-  font: 650 clamp(15px, 1.7vw, 21px)/1.45 var(--mono);
+  color: var(--muted);
+  font: 500 13px/1.45 var(--mono);
 }
-.airdrop-eligibility { color: var(--text); }
+.airdrop-amount-line strong, .airdrop-eligibility { color: var(--text); }
+.score-weight { font-size: inherit; }
+#detail-peer small { display: block; margin-top: 4px; color: var(--muted); white-space: normal; }
 .dimension-label { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
 .dimension-proxy { color: var(--muted); font-size: 12px; }
 #farming-guide { margin-top: 9px; }

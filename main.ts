@@ -35,8 +35,8 @@ const protocolsBySlug = new Map(protocols.map(protocol => [protocol.slug, protoc
 const scoring = {
   dimensions: {
     scale: { label: 'Scale', rawUnit: 'USD', rule: 'Reported protocol TVL' },
-    monetization: { label: 'Monetization', rawUnit: 'adapter flag', rule: '1 if a fees adapter is recorded; revenue amounts are unavailable' },
-    users: { label: 'Users', rawUnit: 'chains', rule: 'Number of reported chains with positive TVL, used as a reach proxy' },
+    monetization: { label: 'Monetization', proxy: '费用适配器覆盖', rawUnit: 'adapter flag', rule: '1 if a fees adapter is recorded; revenue amounts are unavailable' },
+    users: { label: 'Users', proxy: '正 TVL 链数', rawUnit: 'chains', rule: 'Number of reported chains with positive TVL, used as a reach proxy' },
     category: { label: 'Sector', rawUnit: 'protocols', rule: 'Same-category count after TVL, status and category filters, including tokenized peers' },
     readiness: { label: 'Readiness', rawUnit: 'days', rule: 'Whole days since DefiLlama listing, used as a maturity proxy' }
   },
@@ -168,6 +168,13 @@ const dossier = {
   entries: details.map(detail => ({ ...detail, url: verifiedUrls.get(detail.slug) ?? detail.url }))
 }
 
+const growthBySlug = new Map(tvlGrowth30d.map(growth => [growth.slug, growth]))
+const boardWithGrowth = board.map(row => {
+  const growth = growthBySlug.get(row.slug)
+  if (growth?.changeFraction == null) return row
+  return { ...row, tvlGrowth30d: { baselineDate: growth.date, baselineTvl: growth.tvl, changeFraction: growth.changeFraction } }
+})
+
 const dashboard = {
   source,
   fetchedAt,
@@ -176,21 +183,15 @@ const dashboard = {
   withoutTwin: withoutTwin.length,
   unmatched: withoutTwin.map(({ name, airdropScenario }) => ({ name, reason: airdropScenario.reason })),
   boardCount: board.length,
-  entries: board.map(row => {
+  entries: boardWithGrowth.map(row => {
     const { rank, slug, name, tvl, category, score, weightUsed, fdvLow, fdvHigh, twin, signals } = row
+    const tvlGrowth30d = 'tvlGrowth30d' in row ? row.tvlGrowth30d : undefined
     return { rank, slug, name, tvl, category, score, weightUsed, fdvLow, fdvHigh, twin,
-      missingDimensions: signals.missingDimensions }
+      missingDimensions: signals.missingDimensions, tvlGrowth30d }
   }),
   details,
   scoring
 }
-
-const growthBySlug = new Map(tvlGrowth30d.map(growth => [growth.slug, growth]))
-const boardWithGrowth = board.map(row => {
-  const growth = growthBySlug.get(row.slug)
-  if (growth?.changeFraction == null) return row
-  return { ...row, tvlGrowth30d: { baselineDate: growth.date, baselineTvl: growth.tvl, changeFraction: growth.changeFraction } }
-})
 
 const outputs = {
   'board.json': JSON.stringify(boardWithGrowth, null, 2) + '\n',

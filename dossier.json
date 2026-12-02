@@ -10,11 +10,13 @@
       },
       "monetization": {
         "label": "Monetization",
+        "proxy": "费用适配器覆盖",
         "rawUnit": "adapter flag",
         "rule": "1 if a fees adapter is recorded; revenue amounts are unavailable"
       },
       "users": {
         "label": "Users",
+        "proxy": "正 TVL 链数",
         "rawUnit": "chains",
         "rule": "Number of reported chains with positive TVL, used as a reach proxy"
       },

@@ -5,9 +5,17 @@ import { farmingPlan, farmingTiers } from './src/farming.ts'
 import { rank, weights } from './src/ranking.ts'
 
 type HistoryPoint = { date: string, tvl: number | null, missingReason?: string }
+type HistoryObservation = {
+  source: string
+  retrievedAt?: string
+  points: Record<string, HistoryPoint>
+  missingReason?: string
+}
+type OfficialUrlObservation = { source: string, retrievedAt: string, url: string, missingReason?: string }
 type DetailObservations = {
   snapshotAt: string
-  history: Record<string, { source: string, retrievedAt?: string, points: Record<string, HistoryPoint>, missingReason?: string }>
+  history: Record<string, HistoryObservation>
+  officialUrls?: Record<string, OfficialUrlObservation>
   peerFdv: Record<string, { fdv: number | null, asOf: string }>
   peerFdvSource: string
 }
@@ -38,6 +46,27 @@ const scoring = {
   aggregation: 'Total = sum of normalized scores × nominal weights × 100 / sum of observed nominal weights. Missing dimensions are omitted.'
 }
 
+function tvlChange(snapshotTvl: number, history: HistoryObservation | undefined, days: number) {
+  const point = history?.points[days]
+  const tvl = point?.tvl ?? null
+  return {
+    days, date: point?.date ?? null, tvl,
+    changeUsd: tvl == null ? null : snapshotTvl - tvl,
+    changeFraction: tvl == null || tvl <= 0 ? null : snapshotTvl / tvl - 1,
+    missingReason: tvl == null ? point?.missingReason ?? history?.missingReason ??
+      'No frozen daily observation for this date and board snapshot.' :
+      tvl <= 0 ? 'Baseline TVL must be positive to calculate a percentage change.' : null
+  }
+}
+
+function historyFor(slug: string) {
+  return observationsMatch ? observations.history[slug] : undefined
+}
+
+function protocolSource(slug: string) {
+  return `https://api.llama.fi/protocol/${encodeURIComponent(slug)}`
+}
+
 const details = board.slice(0, 20).map(row => {
   const protocol = protocolsBySlug.get(row.slug)
   const peerId = protocolsBySlug.get(row.twinDetails.slug)?.gecko_id
@@ -45,7 +74,7 @@ const details = board.slice(0, 20).map(row => {
   const peerFdv = quote?.fdv ?? null
   const marketCapToTvl = row.twinDetails.mcap / row.twinDetails.tvl
   const anchor = row.tvl * marketCapToTvl
-  const history = observationsMatch ? observations.history[row.slug] : undefined
+  const history = historyFor(row.slug)
   const plan = farmingPlan(row.slug)
   const fractions = [0.05, 0.10]
   const [low, high] = fractions.map(fraction =>
@@ -75,20 +104,10 @@ const details = board.slice(0, 20).map(row => {
     },
     timeline: {
       snapshot: { date: fetchedAt, tvl: row.tvl, source },
-      source: history?.source ?? `https://api.llama.fi/protocol/${encodeURIComponent(row.slug)}`,
+      source: history?.source ?? protocolSource(row.slug),
       retrievedAt: history?.retrievedAt ?? null,
       method: 'Compare the board snapshot with the daily series at midnight UTC 30 or 90 calendar days before the snapshot date.',
-      changes: [30, 90].map(days => {
-        const point = history?.points[days]
-        const tvl = point?.tvl ?? null
-        return {
-          days, date: point?.date ?? null, tvl,
-          changeUsd: tvl == null ? null : row.tvl - tvl,
-          changeFraction: tvl == null || tvl <= 0 ? null : row.tvl / tvl - 1,
-          missingReason: tvl == null ? point?.missingReason ?? history?.missingReason ??
-            'No frozen daily observation for this date and board snapshot.' : null
-        }
-      })
+      changes: [30, 90].map(days => tvlChange(row.tvl, history, days))
     },
     farming: {
       status: plan ? 'conditional_checklist' : 'checklist_unavailable',
@@ -105,13 +124,33 @@ const details = board.slice(0, 20).map(row => {
   }
 })
 
+const officialUrlChecks = board.filter(row => row.url === '').flatMap(({ slug, name }) => {
+  const observation = observationsMatch ? observations.officialUrls?.[slug] : undefined
+  return observation ? [{ slug, name, ...observation }] : []
+})
+const verifiedUrls = new Map(officialUrlChecks.filter(check => check.url && !check.missingReason)
+  .map(({ slug, url }) => [slug, url]))
+const tvlGrowth30d = board.slice(0, 50).map(({ slug, tvl }) => {
+  const history = historyFor(slug)
+  return {
+    slug,
+    source: history?.source ?? protocolSource(slug),
+    retrievedAt: history?.retrievedAt ?? null,
+    snapshotTvl: tvl,
+    ...tvlChange(tvl, history, 30)
+  }
+})
+
 const dossier = {
   source, fetchedAt, scoring,
   counts: {
     scanned: protocols.length, excludedByFilter: exclusions.length,
     withoutTwin: withoutTwin.length, ranked: ranked.length, board: board.length, detailed: details.length
   },
-  missingOfficialUrls: board.filter(row => row.url === '').map(({ slug, name }) => ({ slug, name })),
+  missingOfficialUrls: board.filter(row => row.url === '' && !verifiedUrls.has(row.slug))
+    .map(({ slug, name }) => ({ slug, name })),
+  officialUrlChecks,
+  tvlGrowth30d,
   exclusionRules: {
     tvl_missing: 'No TVL observation in the snapshot.',
     tvl_below_minimum: 'Reported TVL below $1M.',
@@ -126,7 +165,7 @@ const dossier = {
       ({ slug, name, category, tvl, rank, reasons: ['board_cutoff'] }))
   ],
   withoutTwin,
-  entries: details
+  entries: details.map(detail => ({ ...detail, url: verifiedUrls.get(detail.slug) ?? detail.url }))
 }
 
 const dashboard = {
@@ -146,10 +185,7 @@ const dashboard = {
   scoring
 }
 
-// Expose the same frozen comparison used by the dashboard in the machine-readable board.
-const growthBySlug = new Map(details.map(detail => [
-  detail.slug, detail.timeline.changes.find(point => point.days === 30)
-]))
+const growthBySlug = new Map(tvlGrowth30d.map(growth => [growth.slug, growth]))
 const boardWithGrowth = board.map(row => {
   const growth = growthBySlug.get(row.slug)
   if (growth?.changeFraction == null) return row

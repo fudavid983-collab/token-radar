@@ -72,15 +72,15 @@
 
         <h2>Data gaps</h2>
         <p>Revenue amounts and actual user counts are unavailable in this snapshot. The table lists the snapshot proxies used for monetization and Users. Users is missing if there are no finite TVL observations for reported chains. Missing inputs stay unavailable and are never imputed.</p>
-        <p>Ten board protocols lack a recorded fees adapter, leaving the two monetization values and adapter field unavailable for each. One protocol lacks a readiness observation, leaving its two readiness values unavailable. Scoring uses only observed inputs and adjusts the denominator to their combined weight.</p>
-        <p>Official websites were unlisted in the frozen snapshot for MEV Capital, FstSwap, RocketSwap Anubis V2, AZverse Perps, FluxBeam, Vaulta RAM, Flap sh, CommunityV3, Diamond Finance, Origami Finance, Hashport.</p>
+        <p>The board contains 32 explicit nulls. Ten board protocols lack a recorded fees adapter, leaving the two monetization values and adapter field unavailable for each. One protocol lacks a readiness observation, leaving its two readiness values unavailable. Scoring uses only observed inputs and adjusts the denominator to their combined weight.</p>
+        <p>Eleven official websites were unlisted in the frozen snapshot for MEV Capital, FstSwap, RocketSwap Anubis V2, AZverse Perps, FluxBeam, Vaulta RAM, Flap sh, CommunityV3, Diamond Finance, Origami Finance, Hashport.</p>
         <h3>30-day TVL growth coverage</h3>
         <ul>
           <li id="board-growth"></li>
           <li id="detail-growth"></li>
         </ul>
-        <p>The board baseline sample is selected from the top 50 by score. The detail comparison uses the top 20 dossiers. Each count includes only rows with a valid frozen baseline. Ranks beyond 50 are outside the baseline sample.</p>
-        <p><a href="../dossier.json">Open the protocol dossier ↗</a></p>
+        <p>The board baseline sample is selected from the top 50 by score. The detail comparison uses the top 20 dossiers. Each count includes only rows with a valid frozen baseline. Growth divides snapshot TVL by the positive TVL baseline at midnight UTC 30 calendar days earlier, then subtracts one. Ranks beyond 50 are outside the baseline sample.</p>
+        <p>Frozen daily TVL observations come from DefiLlama and peer FDV quotes come from CoinGecko. Observation dates and original sources are recorded in the <a href="../dossier.json">protocol dossier ↗</a>.</p>
       </section>
     </div>
     <section class="panel" aria-labelledby="unmatched-heading">

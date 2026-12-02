@@ -6,6 +6,7 @@
   <title>Token Radar · Protocol Dashboard</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="data.js"></script>
+  <script defer src="story-data.js"></script>
   <!-- historical --><script defer src="growth.js"></script><!-- end historical -->
   <script defer src="app.js"></script>
   <!-- historical --><script defer src="detail.js"></script><!-- end historical -->
@@ -43,6 +44,12 @@
       <div><dt>Total potential FDV</dt><dd id="fdv">—</dd><small>Sum of peer-based 1×–3× valuation scenarios</small></div>
       <div><dt>Top 10 TVL share</dt><dd id="share">—</dd><small>TVL of the 10 largest protocols ÷ total board TVL</small></div>
     </dl>
+
+    <section class="data-stories sealed-stories" id="board-stories" aria-labelledby="stories-heading">
+      <h2 id="stories-heading">Data stories</h2>
+      <p class="story-source"></p>
+      <div class="story-grid"></div>
+    </section>
 
     <div class="dashboard" id="board-panels">
       <section class="panel heatmap" aria-labelledby="heatmap-heading">
@@ -129,12 +136,6 @@
         </section>
       </div>
     </div>
-
-    <section class="data-stories" id="board-stories" aria-labelledby="stories-heading">
-      <h2 id="stories-heading">Data stories</h2>
-      <p id="story"></p>
-      <div class="story-grid" id="story-cards"></div>
-    </section>
 
     <article id="detail" hidden>
       <nav class="detail-nav" aria-label="Protocol details">
@@ -231,6 +232,11 @@
       <div><dt>Peer valuations</dt><dd id="sealed-peers"></dd><small>Anchored to circulating market cap / TVL</small></div>
       <div><dt>Highest implied value</dt><dd id="sealed-peak"></dd><small id="sealed-leader"></small></div>
     </dl>
+    <section class="data-stories sealed-stories" id="sealed-stories" aria-labelledby="sealed-stories-heading">
+      <h2 id="sealed-stories-heading">Data stories</h2>
+      <p class="story-source"></p>
+      <div class="story-grid"></div>
+    </section>
     <section class="panel" id="sealed-detail" hidden aria-labelledby="sealed-title">
       <div class="panel-heading"><a href="#sealed-list">← Back to board</a>
         <h2 id="sealed-title" tabindex="-1"></h2><p id="sealed-metrics"></p>

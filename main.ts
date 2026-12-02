@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 import { readSnapshot, source, writeAtomic } from './src/data.ts'
-import { writeSealedEntry } from './src/dossier.ts'
+import { sealedStoryScript, writeSealedEntry } from './src/dossier.ts'
 import { farmingPlan, farmingTiers } from './src/farming.ts'
 import { rank, weights } from './src/ranking.ts'
 
@@ -274,7 +274,8 @@ async function writeScoringBoard() {
   const outputs = {
     'board.json': JSON.stringify(boardWithGrowth, null, 2) + '\n',
     'dossier.json': JSON.stringify(dossier, null, 2) + '\n',
-    'dashboard/data.js': `globalThis.tokenRadar = ${JSON.stringify(dashboard)};\n`
+    'dashboard/data.js': `globalThis.tokenRadar = ${JSON.stringify(dashboard)};\n`,
+    'dashboard/story-data.js': sealedStoryScript()
   }
   await Promise.all(Object.entries(outputs).map(([path, content]) =>
     writeAtomic(fileURLToPath(new URL(path, import.meta.url)), content)

@@ -25,7 +25,6 @@ if (snapshot) {
   setText('fdv', fdvRange(sum(entries, 'fdvLow'), sum(entries, 'fdvHigh')))
   setText('share', percent.format(share))
   setText('donut-count', integer.format(entries.length))
-  setText('story', `The top 10 protocols by TVL account for ${percent.format(share)} of the ${money.format(totalTvl)} tracked on the board.`)
 
   function addStory(headline, metrics, source) {
     const card = document.createElement('article')
@@ -142,74 +141,121 @@ if (snapshot) {
     byId('bars').append(item)
   }
 
-  const sectorTotals = new Map()
-  for (const { category, tvl, score } of entries) {
-    const sector = sectorTotals.get(category) ?? { category, count: 0, tvl: 0, score: 0 }
-    sector.count += 1
-    sector.tvl += tvl
-    sector.score += score
-    sectorTotals.set(category, sector)
+  const { heatmap } = snapshot
+  const sectorName = sector => sector.category ?? '未分类/缺失'
+  const missing = heatmap.find(sector => sector.category === null)
+  const classified = heatmap.filter(sector => sector.category !== null)
+  const scores = heatmap.map(sector => sector.meanScore)
+  const scoreLow = Math.min(...scores)
+  const scoreHigh = Math.max(...scores)
+  const map = byId('heatmap-sectors')
+  const select = byId('heatmap-sector')
+  const tiles = []
+  const bySlug = new Map(entries.map(row => [row.slug, row]))
+  const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
+  let selectedIndex = 0
+
+  setText('heatmap-coverage', `${integer.format(entries.length)} protocols · ${integer.format(classified.length)} sectors · ${integer.format(missing?.slugs.length ?? 0)} with missing sector · Frozen snapshot`)
+  if (classified.length) {
+    const [largestSector] = classified
+    setText('story', `${largestSector.category} holds the most TVL of any sector on the board: ${money.format(largestSector.tvl)}, or ${percent.format(largestSector.tvl / totalTvl)} of the board total.`)
   }
 
-  const sectorsByTvl = [...sectorTotals.values()]
-    .sort((a, b) => b.tvl - a.tvl || a.category.localeCompare(b.category, 'en'))
-  const tileTemplate = byId('heatmap-tile')
-  const sectorLeaders = byId('sector-leaders')
-  let selectedSector
-  let selectedButton
-  function showSector(sector, tile) {
-    sectorLeaders.hidden = !sector
-    if (!sector) return
-    setText('sector-leaders-heading', `${sector.category} · Top 5 by TVL`)
-    byId('sector-leaders-list').replaceChildren(...byTvl
-      .filter(row => row.category === sector.category).slice(0, 5).map(row => {
-        const item = document.createElement('li')
-        const amount = document.createElement('span')
-        amount.className = 'numeric'
-        amount.textContent = money.format(row.tvl)
-        item.append(row.name, amount)
-        return item
-      }))
-    const heatmapTop = sectorLeaders.parentElement.getBoundingClientRect().top
-    const tileTop = tile.getBoundingClientRect().top
-    const top = Math.min(tileTop, window.innerHeight - sectorLeaders.offsetHeight - 12)
-    sectorLeaders.style.top = `${Math.max(0, top - heatmapTop)}px`
+  function inspectSector(index) {
+    const sector = heatmap[index]
+    tiles[selectedIndex].setAttribute('aria-pressed', 'false')
+    tiles[index].setAttribute('aria-pressed', 'true')
+    selectedIndex = index
+    select.value = index
+    setText('sector-count', integer.format(sector.slugs.length))
+    setText('sector-tvl', usd.format(sector.tvl))
+    setText('sector-score', `${sector.meanScore.toFixed(2)} / 100`)
+    const leaders = sector.slugs.map(slug => bySlug.get(slug))
+      .sort((a, b) => b.tvl - a.tvl || a.rank - b.rank).slice(0, 5)
+    byId('sector-leaders-list').replaceChildren(...leaders.map(row => {
+      const item = document.createElement('li')
+      const amount = document.createElement('span')
+      amount.className = 'numeric'
+      amount.textContent = usd.format(row.tvl)
+      item.append(row.name, amount)
+      return item
+    }))
   }
 
-  for (const sector of sectorsByTvl) {
-    const tile = tileTemplate.content.firstElementChild.cloneNode(true)
-    const intensity = sectorsByTvl[0].tvl ? Math.sqrt(sector.tvl / sectorsByTvl[0].tvl) : 0
-    tile.style.setProperty('--heat', intensity)
-    tile.querySelector('h3').textContent = sector.category
-    const values = [integer.format(sector.count), money.format(sector.tvl), (sector.score / sector.count).toFixed(2)]
-    tile.querySelectorAll('dd').forEach((cell, index) => { cell.textContent = values[index] })
-    const button = tile.querySelector('button')
-    button.setAttribute('aria-label', `${sector.category} top protocols by TVL`)
-    tile.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'mouse') showSector(sector, tile)
-    })
-    tile.addEventListener('pointerleave', event => {
-      if (event.pointerType === 'mouse') showSector(selectedSector, selectedButton?.parentElement)
-    })
-    button.addEventListener('click', () => {
-      selectedButton?.setAttribute('aria-pressed', 'false')
-      selectedSector = selectedSector === sector ? undefined : sector
-      selectedButton = selectedSector ? button : undefined
-      selectedButton?.setAttribute('aria-pressed', 'true')
-      showSector(selectedSector, selectedButton?.parentElement)
-    })
-    byId('heatmap-sectors').append(tile)
+  for (const [index, sector] of heatmap.entries()) {
+    const name = sectorName(sector)
+    const option = new Option(name, index)
+    const tile = document.createElement('button')
+    tile.type = 'button'
+    tile.className = 'heatmap-tile'
+    tile.setAttribute('aria-pressed', 'false')
+    tile.setAttribute('aria-controls', 'sector-stats sector-leaders')
+    const protocolCount = `${sector.slugs.length} ${sector.slugs.length === 1 ? 'protocol' : 'protocols'}`
+    tile.title = `${name} · ${protocolCount} · ${usd.format(sector.tvl)} TVL · Mean score ${sector.meanScore.toFixed(2)}`
+    tile.setAttribute('aria-label', tile.title)
+    const shade = scoreHigh === scoreLow ? 0.5 : (sector.meanScore - scoreLow) / (scoreHigh - scoreLow)
+    tile.style.setProperty('--shade', `${shade * 100}%`)
+    const label = document.createElement('span')
+    const amount = document.createElement('span')
+    label.className = 'heatmap-tile-name'
+    amount.className = 'heatmap-tile-tvl'
+    label.textContent = name
+    amount.textContent = money.format(sector.tvl)
+    tile.append(label, amount)
+    tile.addEventListener('click', () => inspectSector(index))
+    select.add(option)
+    tiles.push(tile)
+    map.append(tile)
   }
 
-  const sectors = [...sectorTotals.values()].map(({ category, count }) => [category, count])
+  // Split the longer side near the midpoint of cumulative TVL. Each split preserves area ratios.
+  const mapWidth = 2.2
+  function layoutSectors(start, end, tvl, x, y, width, height) {
+    if (end - start === 1) {
+      const tile = tiles[start]
+      tile.style.left = `${100 * x / mapWidth}%`
+      tile.style.top = `${100 * y}%`
+      tile.style.width = `${100 * width / mapWidth}%`
+      tile.style.height = `${100 * height}%`
+      return
+    }
+    let split = start + 1
+    let firstTvl = heatmap[start].tvl
+    while (split < end - 1 && firstTvl + heatmap[split].tvl / 2 < tvl / 2) {
+      firstTvl += heatmap[split].tvl
+      split += 1
+    }
+    const share = firstTvl / tvl
+    if (width >= height) {
+      const cut = width * share
+      layoutSectors(start, split, firstTvl, x, y, cut, height)
+      layoutSectors(split, end, tvl - firstTvl, x + cut, y, width - cut, height)
+    } else {
+      const cut = height * share
+      layoutSectors(start, split, firstTvl, x, y, width, cut)
+      layoutSectors(split, end, tvl - firstTvl, x, y + cut, width, height - cut)
+    }
+  }
+
+  if (heatmap.length) {
+    setText('heatmap-score-low', scoreLow.toFixed(2))
+    setText('heatmap-score-high', scoreHigh.toFixed(2))
+    layoutSectors(0, heatmap.length, sum(heatmap, 'tvl'), 0, 0, mapWidth, 1)
+    inspectSector(0)
+    select.addEventListener('change', () => inspectSector(Number(select.value)))
+  }
+  select.disabled = !heatmap.length
+
+  const sectors = classified.map(sector => [sectorName(sector), sector.slugs.length])
     .sort(([a, countA], [b, countB]) => countB - countA || a.localeCompare(b, 'en'))
   const leadingSectors = sectors.slice(0, 6)
   const otherCount = sectors.slice(6).reduce((total, [, count]) => total + count, 0)
   if (otherCount) leadingSectors.push(['Other sectors', otherCount])
-  const colors = ['#00D1A9', '#FFB800', '#5B91FF', '#AF8FFF', '#4CD4EA', '#EB82A3', '#66758B']
+  if (missing) leadingSectors.push([sectorName(missing), missing.slugs.length])
+  const colors = ['#00D1A9', '#FFB800', '#5B91FF', '#AF8FFF', '#4CD4EA', '#EB82A3', '#66758B', '#BAC7D8']
   let offset = 0
   const stops = leadingSectors.map(([category, count], index) => {
-    const color = colors[index]
+    const color = missing && index === leadingSectors.length - 1 ? colors.at(-1) : colors[index]
     const start = offset
     offset += count
     const item = document.createElement('li')

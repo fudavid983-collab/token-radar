@@ -1,6 +1,6 @@
 # Q26 提交前终审
 
-评审对象为 `fudavid983-collab/token-radar` 的 `main`，完整提交为 `2bf7598a741546d5fcb6ddc019f9c5d3eaed2f9b`。远端 `main` 与本地检出的提交一致。该提交已合入 Q25（#39）。开工时 #40、#38、#37、#36、#25、#10 均为 Open。本评审分支从该 SHA 新建。
+评审对象为 `fudavid983-collab/token-radar` 的 `main`，完整提交为 `2bf7598a741546d5fcb6ddc019f9c5d3eaed2f9b`。远端 `main` 与本地检出的提交一致。该提交已合入 Q25（#39）。开工时 #40、#38、#37、#36、#25、#10 均为 Open。本轮续做前通过 `git ls-remote` 确认 `main` 仍指向上述 SHA，已有 `q26-final-review` 指向初版 `5956f9fa1c00eb95036ad4015701b1b2e679c8b3`。分支与 `main` 的差异仅为本笔记。
 
 ## 1. 默认首页、详情和方法页是否使用同一口径
 

@@ -59,11 +59,12 @@ export function buildSealedBoard(snapshot: SealedSnapshot) {
   const scores = scoreCandidates(ranking, snapshotActivity(snapshot.protocols)).bySlug
   const bySlug = new Map(ranked.map(row => [row.slug, row]))
   const selected = new Set(watchlist)
-  // Keep the project's 150-row target. Fill optional seats in the existing score order.
-  for (const row of ranked) {
-    if (selected.size >= 150) break
-    if (row.tvl < snapshot.floor_usd && !/\s(?:v\d+(?:\.\d+)?|\d+\.\d+)$/i.test(row.name)) selected.add(row.slug)
-  }
+  // Optional seats use the same five-dimensional scores as the dashboard radar.
+  const optional = ranked.filter(row => !watchlist.has(row.slug) && row.tvl < snapshot.floor_usd &&
+    !/\s(?:v\d+(?:\.\d+)?|\d+\.\d+)$/i.test(row.name))
+    .sort((a, b) => scores.get(b.slug)!.score - scores.get(a.slug)!.score ||
+      b.tvl - a.tvl || a.slug.localeCompare(b.slug, 'en'))
+  for (const { slug } of optional.slice(0, Math.max(0, 150 - selected.size))) selected.add(slug)
 
   const rows = [...selected].map(slug => {
     const p = protocols.get(slug)!

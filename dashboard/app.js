@@ -250,6 +250,12 @@ if (snapshot) {
       link.href = `#protocol/${encodeURIComponent(row.slug)}`
       link.textContent = row.name
       name.append(link)
+      if (snapshot.verifiedTokenProducts?.[row.slug]) {
+        const status = document.createElement('small')
+        status.className = 'score-weight muted'
+        status.textContent = ' · Verified token product'
+        name.append(status)
+      }
       tr.addEventListener('click', event => {
         if (!event.target.closest('a') && !window.getSelection()?.toString()) location.hash = link.hash
       })

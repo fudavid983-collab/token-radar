@@ -1,5 +1,5 @@
 {
-  const { fetchedAt, snapshotCount, rankedCount, boardCount, withoutTwin, unmatched, scoring, details } = globalThis.tokenRadar
+  const { fetchedAt, snapshotCount, rankedCount, boardCount, withoutTwin, unmatched, scoring, details, verifiedTokenProducts } = globalThis.tokenRadar
   const byId = id => document.getElementById(id)
   const integer = new Intl.NumberFormat('en-US')
   const number = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 16 })
@@ -30,9 +30,15 @@
     const heading = document.createElement('th')
     heading.scope = 'row'
     const protocol = document.createElement('a')
-    protocol.href = `index.html#protocol/${encodeURIComponent(slug)}`
+    protocol.href = `index.html?view=score#protocol/${encodeURIComponent(slug)}`
     protocol.textContent = name
     heading.append(protocol)
+    if (verifiedTokenProducts?.[slug]) {
+      const evidence = document.createElement('a')
+      evidence.href = verifiedTokenProducts[slug].source
+      evidence.textContent = 'Verified token product ↗'
+      heading.append(document.createElement('br'), evidence)
+    }
     row.append(heading)
     row.insertCell().textContent = valuation.peer.name
     for (const scenario of ['low', 'mid', 'high']) {
@@ -45,7 +51,6 @@
     const protocol = document.createElement('strong')
     protocol.textContent = name
     const status = document.createElement('span')
-    status.lang = 'zh-CN'
     status.textContent = reason
     item.append(protocol, document.createElement('br'), status)
     byId('unmatched-protocols').append(item)

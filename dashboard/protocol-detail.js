@@ -94,7 +94,11 @@ const protocolDetail = (() => {
     list.append(group)
   }
 
-  function renderPeer(card, valuation, candidateTvl) {
+  function formatValuationFactors({ growth, maturity }) {
+    return `G (seven-day TVL growth) = ${growth.toFixed(4)} and M (maturity discount) = ${maturity.toFixed(4)}`
+  }
+
+  function renderPeer(card, valuation, candidateTvl, factors) {
     const { peer, anchor, potentialFdvUsd } = valuation
     const name = textElement('h3', peer?.name ?? missing, 'peer-name')
     const category = textElement('p', peer ? categoryLabel(peer.category) : 'No eligible same-category tokenized peer in this snapshot.', 'peer-category')
@@ -118,7 +122,9 @@ const protocolDetail = (() => {
     card.replaceChildren(name, category, facts, heading, scenarios)
     if (!peer) return
     const distance = Math.max(candidateTvl, peer.tvl) / Math.min(candidateTvl, peer.tvl)
-    const method = `Candidate TVL × peer circulating market cap / TVL = ${dollars.format(anchor)} at 1×. The estimates use one same-category peer, selected by nearest log TVL.`
+    const method = factors
+      ? `A ≈ ${dollars.format(anchor)} from candidate TVL × peer circulating market cap ÷ peer TVL. ${formatValuationFactors(factors)}. Scenarios use 1×, 2× and 3× unrounded A × G × M, each rounded to whole USD with a $1 floor.`
+      : `Candidate TVL × peer circulating market cap / TVL = ${dollars.format(anchor)} at 1×. The estimates use one same-category peer, selected by nearest log TVL.`
     const confidence = distance >= 10 ? ` Candidate and peer TVL differ by ${ratio.format(distance)}×.` : ''
     card.append(textElement('p', method + confidence, 'peer-note'))
 
@@ -133,5 +139,5 @@ const protocolDetail = (() => {
     }
   }
 
-  return { missing, categoryLabel, drawRadar, renderPeer }
+  return { missing, categoryLabel, drawRadar, renderPeer, formatValuationFactors }
 })()

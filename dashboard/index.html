@@ -232,7 +232,7 @@
       <dl class="kpis" id="sealed-kpis">
         <div><dt>Ranked protocols</dt><dd id="sealed-count"></dd><small>Watchlist and early candidates</small></div>
         <div><dt>Watchlist coverage</dt><dd id="sealed-watch"></dd><small>Protocols from the sealed watchlist</small></div>
-        <div><dt>Peer valuations</dt><dd id="sealed-peers"></dd><small>Anchored to circulating market cap / TVL</small></div>
+        <div><dt>Peer valuations</dt><dd id="sealed-peers"></dd><small>Peer anchor × growth × maturity</small></div>
         <div><dt>Highest implied value</dt><dd id="sealed-peak"></dd><small id="sealed-leader"></small></div>
       </dl>
       <section id="sealed-trends" aria-labelledby="sealed-trends-heading">
@@ -264,20 +264,20 @@
           <details class="table-note">
             <summary>Sealed selection, valuation and scoring</summary>
             <p>All 40 watchlist protocols are guaranteed seats. The other 110 require a same-category tokenized peer, TVL below the kit ceiling and no version suffix. They are selected by the same five-dimensional score shown in the radar, then by higher TVL and slug. Board ranks follow implied value.</p>
-            <p>First use the peer anchor when available (143 rows). Implied USD value is candidate TVL × peer circulating market cap ÷ peer TVL, rounded to the nearest dollar with a $1 floor. Eligible peers share the candidate’s category, pass the ranker’s TVL and category filters, and have positive circulating market cap. The ranker minimizes the absolute log TVL ratio and breaks ties by slug. The top-20 detail scenarios use 1×, 2× and 3× the unrounded anchor, each rounded separately.</p>
-            <p>Otherwise, use the kit’s radar-1 formula for the mandatory watchlist row: TVL × 0.25 × (1 + g ÷ 200) × (0.6 + 0.4 × min(d, 1,095) ÷ 1,095), rounded with the same $1 floor. Clamp signed seven-day TVL growth g to −60…120 percentage points (default 0). Count whole days d from DefiLlama listing to the snapshot as a proxy for time without a token (floor 0, default 365).</p>
-            <p>Seven rows use this shared fallback, listed here in board order. The ranker excludes Restaking, Stablecoin Wrapper and Staking Pool before matching. The other four categories have no eligible peer in the snapshot.</p>
-            <ol>
-              <li>Symbiotic (#34) — no eligible Collateral Markets peer.</li>
-              <li>b14g (#44) — Restaking is filtered out.</li>
-              <li>Saturn (#56) — Stablecoin Wrapper is filtered out.</li>
-              <li>Doppler Finance (#67) — no eligible CeDeFi peer.</li>
-              <li>Reti Pooling (#72) — Staking Pool is filtered out.</li>
-              <li>Firelight (#90) — no eligible Insurance peer.</li>
-              <li>Mezo Earn (#91) — no eligible Governance Incentives peer.</li>
+            <p>For 143 peer rows, implied USD value is A × G × M, rounded to the nearest dollar with a $1 floor. A is candidate TVL × peer circulating market cap ÷ peer TVL. Eligible peers share the candidate’s category, pass the ranker’s TVL and category filters, and have positive circulating market cap. Matching minimizes absolute log TVL distance and breaks ties by slug. The top-20 peer details show 1×, 2× and 3× the unrounded A × G × M, each rounded with the same floor.</p>
+            <p>G = 1 + g ÷ 200, with signed seven-day TVL growth g clamped to −60…120 percentage points (default 0). M = 0.6 + 0.4 × min(d, 1,095) ÷ 1,095. Whole days d since DefiLlama listing proxy time without a token (floor 0, default 365). M is a maturity discount capped at 1. Ranks use whole USD in descending order, then slug ascending.</p>
+            <p>Seven mandatory rows use the kit’s radar-1 fallback, TVL × 0.25 × G × M, with the same rounding and floor. Their reasons are listed in current board order.</p>
+            <ol id="sealed-fallbacks">
+              <li data-slug="symbiotic">No eligible Collateral Markets peer.</li>
+              <li data-slug="b14g">Restaking is filtered out.</li>
+              <li data-slug="saturn">Stablecoin Wrapper is filtered out.</li>
+              <li data-slug="doppler-finance">No eligible CeDeFi peer.</li>
+              <li data-slug="reti-pooling">Staking Pool is filtered out.</li>
+              <li data-slug="firelight">No eligible Insurance peer.</li>
+              <li data-slug="mezo-earn">No eligible Governance Incentives peer.</li>
             </ol>
             <p>Score inputs are TVL, fees-adapter coverage, the magnitude of 7-day TVL movement, same-category protocol count and days since listing. Each observed input is mapped to 0–100 between the minimum and maximum of its log(1 + x) across eligible candidates, including those without a peer. Constant dimensions score 50. Missing dimensions contribute neither points nor weight to the weighted mean.</p>
-            <p>The radar explains the five-dimensional score used to select optional seats. Neither the score nor its components enter either valuation formula. The fallback uses signed growth and raw listing age. The four eligible rows without a peer retain their radar scores. b14g, Saturn and Reti Pooling are outside the scoring cohort and have no score or radar.</p>
+            <p>The radar explains the five-dimensional score used to select optional seats. Neither the score nor its components enter either valuation formula. Both valuations use signed growth and listing age from the snapshot. The four eligible rows without a peer retain their radar scores. b14g, Saturn and Reti Pooling are outside the scoring cohort and have no score or radar.</p>
           </details>
         </section>
       </div>

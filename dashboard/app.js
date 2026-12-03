@@ -430,7 +430,7 @@ function renderSealedTrends({ start, protocols }, end, money, percent) {
 if (globalThis.sealedRadar && !snapshot) renderSealedBoard(globalThis.sealedRadar)
 
 function renderSealedBoard({ rows, as_of, watchlist_size, weights }) {
-  const { missing, categoryLabel, drawRadar, renderPeer } = protocolDetail
+  const { missing, categoryLabel, drawRadar, renderPeer, formatValuationFactors } = protocolDetail
   const id = name => document.getElementById('sealed-' + name)
   const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 2 })
   const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
@@ -445,6 +445,13 @@ function renderSealedBoard({ rows, as_of, watchlist_size, weights }) {
   id('peers').textContent = rows.filter(row => row.peer).length
   id('peak').textContent = rows.length ? money.format(rows[0].implied_value_usd) : '—'
   id('leader').textContent = rows[0]?.name ?? ''
+  const fallbackReasons = new Map([...id('fallbacks').children].map(item => [item.dataset.slug, item.textContent]))
+  id('fallbacks').replaceChildren(...rows.filter(row => !row.peer).map(row => {
+    const item = document.createElement('li')
+    const reason = fallbackReasons.get(row.slug) ?? 'No eligible peer match.'
+    item.textContent = `${row.name} (#${row.rank}) — ${reason}`
+    return item
+  }))
 
   function showRows() {
     const term = filter.value.trim().toLowerCase()
@@ -487,12 +494,13 @@ function renderSealedBoard({ rows, as_of, watchlist_size, weights }) {
       : `Total ${row.score.toFixed(2)} / 100 · Missing dimensions omitted`
     drawRadar(id('radar'), row.radar, weights)
     id('peer-panel').hidden = !row.valuation
-    if (row.valuation) renderPeer(id('peer'), row.valuation, row.tvl_usd)
+    if (row.valuation) renderPeer(id('peer'), row.valuation, row.tvl_usd, row.valuation_factors)
     id('metrics').textContent = `Rank #${row.rank} · Implied value ${dollars.format(row.implied_value_usd)} · TVL ${dollars.format(row.tvl_usd)} · 7-day TVL ${change(row.change_7d)} · Listed ${row.listed_at ?? 'date unreported'}`
     id('method').hidden = Boolean(row.valuation?.peer)
+    const factors = formatValuationFactors(row.valuation_factors)
     id('method').textContent = row.peer
-      ? `Valuation uses ${row.peer.slug}, the same-sector peer closest in log TVL. Multiply candidate TVL by its circulating market cap (${dollars.format(row.peer.mcap)}) divided by its TVL (${dollars.format(row.peer.tvl)}). The sealed snapshot provides no FDV.`
-      : 'The kit’s radar-1 fallback uses TVL × 0.25 × (1 + g ÷ 200) × (0.6 + 0.4 × min(d, 1,095) ÷ 1,095). The result is rounded to whole USD with a $1 floor. Signed seven-day growth g is clamped to −60…120 percentage points, and d is whole days since listing. Missing inputs use 0% growth and 365 days.'
+      ? `Candidate TVL × peer circulating market cap ÷ peer TVL × G × M. The same-sector peer ${row.peer.slug} was selected by nearest log TVL. ${factors}. Implied value is rounded to whole USD with a $1 floor.`
+      : `The kit’s radar-1 fallback uses TVL × 0.25 × G × M. ${factors}. Signed seven-day growth is clamped to −60…120 percentage points. Listing age is capped at 1,095 days. Missing inputs use 0% growth and 365 days. Implied value is rounded to whole USD with a $1 floor.`
     id('steps').replaceChildren(...row.farm_steps.map(text => {
       const li = document.createElement('li')
       li.textContent = text

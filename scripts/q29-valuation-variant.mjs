@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
 
-const { as_of, rows } = JSON.parse(readFileSync(new URL('../board.json', import.meta.url), 'utf8'))
+// Q29 compares against the frozen pre-Q30 board even when run on a newer branch.
+const baseSha = 'd6b6507f7321d632299028e4e572d6c66e8fe61f'
+const cwd = fileURLToPath(new URL('..', import.meta.url))
+const { as_of, rows } = JSON.parse(execFileSync('git', ['show', `${baseSha}:board.json`], { cwd }))
 const peerRows = rows.filter(row => row.peer)
 assert.equal(as_of, '2026-11-14')
 assert.equal(rows.length, 150)

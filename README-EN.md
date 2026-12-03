@@ -51,14 +51,26 @@ The scoring cohort has reported TVL of at least $1 million. Filters exclude inac
 
 Each observed dimension scores `100 × (log1p(value) − log1p(min)) / (log1p(max) − log1p(min))`. Each snapshot has its own bounds across eligible candidates, including candidates without a peer. Constant dimensions receive 50. The total is the weighted mean across observed dimensions, rounded to two decimals. Missing values stay null and their weights are omitted from the denominator. The sealed snapshot lacks fees-adapter observations. Actual revenue and user counts are unavailable. [Scoring implementation](src/scoring.ts)
 
-An eligible peer shares the candidate's category, meets the $1 million minimum TVL and has a positive circulating market cap. The matcher minimizes absolute log TVL distance and breaks ties by slug. The valuation anchor is candidate TVL × peer circulating market cap / peer TVL. The top 20 of each view show 1×, 2× and 3× potential FDV where a peer is available, each rounded from the unrounded anchor. Mandatory sealed rows without a peer use the kit fallback. Historical details cite observed peer FDV separately and use it for a **5–10%** hypothetical aggregate distribution when available. Token issuance and individual eligibility or allocations remain unverified. [Historical scoring methods](dashboard/methodology.html)
+## Valuation Methodology
+
+The sealed board estimates implied launch value from the candidate's TVL, a tokenized market peer, signed seven-day TVL growth and the time since DefiLlama first listed the candidate. Listing age is a proxy for tokenless operating history. The snapshot records token signals and listing dates as of November 14, 2026.
+
+- **Market anchor A.** Candidate TVL × peer circulating market cap ÷ peer TVL. An eligible peer shares the candidate's category, passes the ranker's filters, has at least $1 million in TVL and has a positive circulating market cap. Matching minimizes absolute log TVL distance and breaks ties by slug.
+- **Growth factor G.** `1 + clamp(g, −60, 120) / 200`. Here `g` is signed seven-day TVL change in percentage points. Missing growth defaults to 0.
+- **Maturity discount M.** `0.6 + 0.4 × min(d, 1095) / 1095`. Here `d` is whole days from listing to the snapshot, floored at 0. Missing or invalid dates use 365 days. M is capped at 1 and must never be raised to preserve a valuation or rank.
+
+The 143 peer rows use `max(1, round(A × G × M))` in whole USD. The seven mandatory rows without a peer use the existing kit radar-1 fallback, `max(1, round(TVL × 0.25 × G × M))`. The board sorts by whole-dollar implied value descending and then by slug ascending. The top-20 peer details calculate potential FDV at 1×, 2× and 3× the unrounded `A × G × M` and round each scenario independently with the same $1 floor. The five-dimension radar explains optional-seat scoring. [Q29 decision](transcripts/q29-item5-decision.md) · [Sealed implementation](src/sealed-board.ts)
+
+On the frozen board, setting peer M to 1 moved 120 ranks relative to Full. Scaling peer M down by 20% or up by 20% (capped at 1) moved 37 or 63 ranks and changed total implied value by −19.84% or +18.68%, respectively. The downside stress test may go below the production floor of 0.6. Steakhouse Financial stayed #1 in all three tests, while its valuation ranged from $5.17 billion to $8.10 billion. Tests through the production builder confirmed the 365-day default for missing and malformed dates, 0 days for future dates and an M of 1 at and above 1,095 days. The fixed formula remains sensitive to maturity around rank boundaries. [Three-model backtest and sensitivity results](transcripts/q30-backtest.md)
+
+The historical score view uses 1×, 2× and 3× the unrounded market anchor for its potential FDV scenarios. Historical details cite observed peer FDV separately and use it for a 5–10% hypothetical aggregate distribution when available. Token issuance and individual eligibility or allocations remain unverified. [Historical scoring methods](dashboard/methodology.html)
 
 ## Submission
 
-Q25 rebuilt the root dossier for the revised homepage. Q27 refreshed the three submission PNGs from that layout. Q28 recaptured the same views from the reranked sealed export and rebuilt the dossier. All three PNGs are 1440 × 810 and each is under 512 KiB.
+Q30 rebuilt the root dossier and recaptured all three submission views from the sealed board using the growth- and maturity-adjusted valuation. The PNGs are 1440 × 810 and each is under 512 KiB.
 
 - [Valuation board with Q25 stories, TVL concentration and trends](screenshots/submission/1-board.png)
-- [Steakhouse Financial detail with the Q22 radar and Api3 peer card](screenshots/submission/2-detail.png)
+- [Steakhouse Financial detail with the Api3 peer and adjusted FDV scenarios](screenshots/submission/2-detail.png)
 - [Risk Curators filter sorted by TVL](screenshots/submission/3-filtered.png)
 
 See the [submission checklist](SUBMISSION-CHECKLIST.md), [kit adaptation plan](KIT-ADAPTATION-PLAN.md) and [Codex task archive](transcripts/README.md).

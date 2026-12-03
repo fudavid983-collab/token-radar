@@ -43,6 +43,24 @@ function stepsFor(protocol: SealedProtocol) {
   ]
 }
 
+export function sealedListingAge(asOf: string, listedAt: string | null) {
+  if (listedAt === null) return null
+  const age = Math.floor((Date.parse(asOf) - Date.parse(listedAt)) / 86_400_000)
+  return Number.isFinite(age) ? Math.max(0, age) : null
+}
+
+export function sealedValuationFactors(change7d: number | null, age: number | null) {
+  const growth = Math.min(120, Math.max(-60, change7d ?? 0))
+  return {
+    growth: 1 + growth / 200,
+    maturity: 0.6 + Math.min(age ?? 365, 1095) / 1095 * 0.4
+  }
+}
+
+export function sealedDollars(value: number) {
+  return Math.max(1, Math.round(value))
+}
+
 export function buildSealedBoard(snapshot: SealedSnapshot) {
   const protocols = new Map(snapshot.protocols.map(p => [p.slug, p]))
   const watchlist = new Set(snapshot.watchlist)
@@ -69,28 +87,25 @@ export function buildSealedBoard(snapshot: SealedSnapshot) {
   const rows = [...selected].map(slug => {
     const p = protocols.get(slug)!
     const match = bySlug.get(slug)
-    const age = p.listed_at === null ? null : Math.max(0, Math.floor((Date.parse(snapshot.as_of) - Date.parse(p.listed_at)) / 86_400_000))
-    // Use the ranker's rounded TVL × peer circulating market cap / peer TVL first.
-    // Without an anchor, mandatory rows share the kit's radar-1 fallback. Four eligible rows
-    // lack a category peer (Symbiotic, Doppler Finance, Firelight, Mezo Earn). The category
-    // filter excludes b14g, Saturn and Reti Pooling before peer matching or radar scoring.
-    // The radar selects optional seats. Both valuations use raw snapshot inputs.
-    const growth = Math.min(120, Math.max(-60, p.change_7d ?? 0))
-    const maturity = 0.6 + Math.min(age ?? 365, 1095) / 1095 * 0.4
-    const implied = match?.fdvLow ?? Math.round(p.tvl_usd * 0.25 * (1 + growth / 200) * maturity)
+    const age = sealedListingAge(snapshot.as_of, p.listed_at)
+    const peer = match?.twinDetails ?? null
+    const anchor = peer ? p.tvl_usd * peer.mcap / peer.tvl : null
+    const factors = sealedValuationFactors(p.change_7d, age)
+    // The seven unmatched watchlist rows retain the kit's radar-1 TVL × 0.25 base.
+    const adjusted = (anchor ?? p.tvl_usd * 0.25) * factors.growth * factors.maturity
     return {
       ...p, watchlist: watchlist.has(slug), age_days: age,
       score: scores.get(slug)?.score ?? null,
-      peer: match?.twinDetails ?? null, implied_value_usd: Math.max(1, implied), farm_steps: stepsFor(p)
+      peer, anchor, adjusted, valuation_factors: factors,
+      implied_value_usd: sealedDollars(adjusted), farm_steps: stepsFor(p)
     }
   })
   rows.sort((a, b) => b.implied_value_usd - a.implied_value_usd || a.slug.localeCompare(b.slug, 'en'))
   return {
     as_of: snapshot.as_of, source: snapshot.source, watchlist_size: watchlist.size, weights,
-    rows: rows.map((row, i) => {
+    rows: rows.map(({ anchor, adjusted, ...row }, i) => {
       const { peer, slug, category } = row
       const comparable = peer && !categoryIsMissing(category)
-      const anchor = comparable ? row.tvl_usd * peer.mcap / peer.tvl : null
       return {
         rank: i + 1, ...row,
         radar: scores.get(slug)?.components ?? null,
@@ -100,9 +115,9 @@ export function buildSealedBoard(snapshot: SealedSnapshot) {
             fdv: null, fdvToTvl: null, marketCapToTvl: peer.mcap / peer.tvl
           } : null,
           anchor,
-          potentialFdvUsd: anchor === null ? null : {
-            low: Math.round(anchor), mid: Math.round(2 * anchor), high: Math.round(3 * anchor)
-          }
+          potentialFdvUsd: comparable ? {
+            low: row.implied_value_usd, mid: sealedDollars(2 * adjusted), high: sealedDollars(3 * adjusted)
+          } : null
         } : undefined
       }
     })

@@ -70,7 +70,11 @@ export function buildSealedBoard(snapshot: SealedSnapshot) {
     const p = protocols.get(slug)!
     const match = bySlug.get(slug)
     const age = p.listed_at === null ? null : Math.max(0, Math.floor((Date.parse(snapshot.as_of) - Date.parse(p.listed_at)) / 86_400_000))
-    // The kit's radar-1 estimate covers mandatory rows for which the existing ranker has no anchor.
+    // Use the ranker's rounded TVL × peer circulating market cap / peer TVL first.
+    // Without an anchor, mandatory rows share the kit's radar-1 fallback. Four eligible rows
+    // lack a category peer (Symbiotic, Doppler Finance, Firelight, Mezo Earn). The category
+    // filter excludes b14g, Saturn and Reti Pooling before peer matching or radar scoring.
+    // The radar selects optional seats. Both valuations use raw snapshot inputs.
     const growth = Math.min(120, Math.max(-60, p.change_7d ?? 0))
     const maturity = 0.6 + Math.min(age ?? 365, 1095) / 1095 * 0.4
     const implied = match?.fdvLow ?? Math.round(p.tvl_usd * 0.25 * (1 + growth / 200) * maturity)

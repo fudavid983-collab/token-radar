@@ -45,3 +45,13 @@
 **候选补位使用了另一套评分。** `src/sealed-board.ts` 从 `src/ranking.ts` 的 `ranked` 顺序取 110 个可选名额，后者仍用活跃链数及仅除对数最大值的旧评分，密封输入没有链级 TVL。页面得分则来自 `scoreCandidates`。保持 40 个必选、peer、TVL 门槛和版本过滤，仅将补位改按页面现行五维分排序，110 个名额中会替换 16 个。例如当前入选 Decibel（35.84），未入选 Shift DeFi（60.68）。这影响入榜成员，和已验证的最终估值降序是两个判断。
 
 **估值口径有一个赛制披露缺口。** 143/150 的 peer 锚值只依赖 TVL 和流通市值比，七日增长与收录时长进入雷达分，直接进入估值的只有 7 条回退。官方 AI 评委的估值维度明确考察 TVL、七日增长和无代币运行时长。七项机器 gate 未要求三个因子全部进入主估值，这是评审契合度问题。
+
+
+## 4. 数据真实性抽查
+
+- **密封数据。** 逐行检查 150 条榜单的十个原始字段均来源于 kit 快照。另复核 Steakhouse Financial、Gauntlet、Veda、USDD、Nonce Capital、b14g、USDT0 与对标 Api3 的 TVL、变化、上市日及代币元数据。以 Steakhouse 为例，输入 TVL 为 $2,753,981,495，Api3 的快照 TVL $11,776,271、流通市值 $35,031,165，复算估值 $8,192,336,959。
+- **30 日曲线。** 以 DefiLlama 的 [Steakhouse](https://api.llama.fi/protocol/steakhouse-financial)、[Gauntlet](https://api.llama.fi/protocol/gauntlet)、[Veda](https://api.llama.fi/protocol/veda)、[USDD](https://api.llama.fi/protocol/usdd)、[Nonce Capital](https://api.llama.fi/protocol/nonce-capital) 日序列回查，2026-10-15 至 11-13 共 150/150 个日点相符。11-14 的五个末点都等于密封 TVL，来源时点为 01:18:33.201 UTC。五个末点均与同日日线端点不同，页面已有混合口径注释。历史详情另抽查前三个协议的 30/90 日六个基线，6/6 相符。
+- **历史 FDV。** `data/detail-observations.json` 为 Api3、Concrete 和 Aquarius 留有 12-01 报价与时间戳，[CoinGecko markets](https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=api3,concrete,aquarius) 实际也有三个 ID、FDV 和更新时间。接口返回的是 12-03 报价，无法独立追证此前报价值。FDV 情景的锚由冻结流通市值计算，历史 Peer FDV 报价用于历史分配情景。
+- **代币分类。** 11 月密封榜没有 USDT0 或 Function FBTC，150 行的快照代币信号字段均未记录代币。12 月历史榜却在 “Tokenless Protocols” 下列出 USDT0（第 1）及 Function FBTC（第 2）。官方 [USDT0 文档](https://docs.usdt0.to/) 说明其锁定 USDT 后 1:1 铸造，[Function FBTC 文档](https://docs.fbtc.com/) 说明 FBTC 已以 BTC 1:1 支持。历史榜标题需要把快照未记录与已核验产品区分开；这不是密封榜的 slug 或覆盖违规。
+
+补验官方运行版本：Node **22.23.5** 在只读 `/bot` 和 `/input`、可写 `/output` 的两个空环境均运行成功，输出与 Node 24 结果逐字节一致。使用 Node 的权限模式限制文件写入和禁开子进程，入口及运行路径只访问本地文件。服务器容器的判分结果仍待取得。入场账户的仓库归属和签名也须在提交时由实际账户确认；受审提交未见 `.makefun/owner.json`，若 GitHub 登录与仓库 owner 已关联则无需该文件。

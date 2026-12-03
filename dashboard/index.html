@@ -262,9 +262,22 @@
             <tbody id="sealed-rows"></tbody>
           </table></div>
           <details class="table-note">
-            <summary>Sealed selection and scoring</summary>
+            <summary>Sealed selection, valuation and scoring</summary>
             <p>All 40 watchlist protocols are guaranteed seats. The other 110 require a same-category tokenized peer, TVL below the kit ceiling and no version suffix. They are selected by the same five-dimensional score shown in the radar, then by higher TVL and slug. Board ranks follow implied value.</p>
+            <p>First use the peer anchor when available (143 rows). Implied USD value is candidate TVL × peer circulating market cap ÷ peer TVL, rounded to the nearest dollar with a $1 floor. Eligible peers share the candidate’s category, pass the ranker’s TVL and category filters, and have positive circulating market cap. The ranker minimizes the absolute log TVL ratio and breaks ties by slug. The top-20 detail scenarios use 1×, 2× and 3× the unrounded anchor, each rounded separately.</p>
+            <p>Otherwise, use the kit’s radar-1 formula for the mandatory watchlist row: TVL × 0.25 × (1 + g ÷ 200) × (0.6 + 0.4 × min(d, 1,095) ÷ 1,095), rounded with the same $1 floor. Clamp signed seven-day TVL growth g to −60…120 percentage points (default 0). Count whole days d from DefiLlama listing to the snapshot as a proxy for time without a token (floor 0, default 365).</p>
+            <p>Seven rows use this shared fallback, listed here in board order. The ranker excludes Restaking, Stablecoin Wrapper and Staking Pool before matching. The other four categories have no eligible peer in the snapshot.</p>
+            <ol>
+              <li>Symbiotic (#34) — no eligible Collateral Markets peer.</li>
+              <li>b14g (#44) — Restaking is filtered out.</li>
+              <li>Saturn (#56) — Stablecoin Wrapper is filtered out.</li>
+              <li>Doppler Finance (#67) — no eligible CeDeFi peer.</li>
+              <li>Reti Pooling (#72) — Staking Pool is filtered out.</li>
+              <li>Firelight (#90) — no eligible Insurance peer.</li>
+              <li>Mezo Earn (#91) — no eligible Governance Incentives peer.</li>
+            </ol>
             <p>Score inputs are TVL, fees-adapter coverage, the magnitude of 7-day TVL movement, same-category protocol count and days since listing. Each observed input is mapped to 0–100 between the minimum and maximum of its log(1 + x) across eligible candidates, including those without a peer. Constant dimensions score 50. Missing dimensions contribute neither points nor weight to the weighted mean.</p>
+            <p>The radar explains the five-dimensional score used to select optional seats. Neither the score nor its components enter either valuation formula. The fallback uses signed growth and raw listing age. The four eligible rows without a peer retain their radar scores. b14g, Saturn and Reti Pooling are outside the scoring cohort and have no score or radar.</p>
           </details>
         </section>
       </div>

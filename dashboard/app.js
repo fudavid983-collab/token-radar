@@ -492,7 +492,7 @@ function renderSealedBoard({ rows, as_of, watchlist_size, weights }) {
     id('method').hidden = Boolean(row.valuation?.peer)
     id('method').textContent = row.peer
       ? `Valuation uses ${row.peer.slug}, the same-sector peer closest in log TVL. Multiply candidate TVL by its circulating market cap (${dollars.format(row.peer.mcap)}) divided by its TVL (${dollars.format(row.peer.tvl)}). The sealed snapshot provides no FDV.`
-      : 'No eligible peer anchor. The kit’s radar-1 fallback multiplies TVL by 0.25, a growth factor (1 + seven-day percentage clamped to −60…120 ÷ 200), and a maturity factor (0.6 + 0.4 × days listed, capped at 1,095, ÷ 1,095). Missing inputs use 0% growth and 365 days.'
+      : 'The kit’s radar-1 fallback uses TVL × 0.25 × (1 + g ÷ 200) × (0.6 + 0.4 × min(d, 1,095) ÷ 1,095). The result is rounded to whole USD with a $1 floor. Signed seven-day growth g is clamped to −60…120 percentage points, and d is whole days since listing. Missing inputs use 0% growth and 365 days.'
     id('steps').replaceChildren(...row.farm_steps.map(text => {
       const li = document.createElement('li')
       li.textContent = text

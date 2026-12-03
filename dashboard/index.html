@@ -32,13 +32,13 @@
         </div>
       </div>
       <div class="intro" id="board-intro">
-        <h1>Tokenless Protocols</h1>
-        <p>Ranked candidates with no detected token signal in the frozen snapshot.</p>
+        <h1>Historical score board</h1>
+        <p>Ranked by snapshot signals. Verified token products are flagged where the snapshot filter missed them.</p>
       </div>
     </header>
 
     <dl class="kpis" id="board-kpis">
-      <div><dt>Tokenless protocols</dt><dd id="board">—</dd><small>Highest scores among candidates with a matched peer</small></div>
+      <div><dt>Ranked protocols</dt><dd id="board">—</dd><small>Highest scores among candidates with a matched peer</small></div>
       <div><dt>Total TVL</dt><dd id="tvl">—</dd><small>Reported snapshot TVL across board entries</small></div>
       <div><dt>Total potential FDV</dt><dd id="fdv">—</dd><small>Sum of peer-based 1×–3× valuation scenarios</small></div>
       <div><dt>Top 10 TVL share</dt><dd id="share">—</dd><small>TVL of the 10 largest protocols ÷ total board TVL</small></div>
@@ -146,6 +146,7 @@
           <p id="detail-category"></p>
           <h1 id="detail-title" tabindex="-1"></h1>
           <p id="detail-positioning"></p>
+          <p id="detail-token-product" hidden></p>
         </div>
         <dl class="detail-stats">
           <div><dt>Rank</dt><dd id="detail-rank"></dd></div>
@@ -210,8 +211,8 @@
       <div class="masthead">
         <div class="brand"><span aria-hidden="true" class="radar"></span>Token Radar</div>
         <div class="trust"><span><i></i>DefiLlama</span><time id="sealed-date"></time>
-          <!-- historical --><a class="method-link" href="?view=score">Historical score board ↗</a><!-- end historical -->
-          <!-- historical --><a class="method-link" href="methodology.html">Scoring methodology ↗</a><!-- end historical -->
+          <!-- historical --><a class="method-link" href="?view=score">Dec 1, 2026 historical scores ↗</a><!-- end historical -->
+          <!-- historical --><a class="method-link" href="methodology.html">Dec 1, 2026 historical scoring methods ↗</a><!-- end historical -->
         </div>
       </div>
     </header>
@@ -260,6 +261,11 @@
             <thead><tr><th scope="col">Rank</th><th scope="col">Protocol</th><th scope="col">Sector</th><th scope="col" class="numeric">TVL</th><th scope="col" class="numeric">7-day TVL</th><th scope="col" class="numeric">Implied value</th></tr></thead>
             <tbody id="sealed-rows"></tbody>
           </table></div>
+          <details class="table-note">
+            <summary>Sealed selection and scoring</summary>
+            <p>All 40 watchlist protocols are guaranteed seats. The other 110 require a same-category tokenized peer, TVL below the kit ceiling and no version suffix. They are selected by the same five-dimensional score shown in the radar, then by higher TVL and slug. Board ranks follow implied value.</p>
+            <p>Score inputs are TVL, fees-adapter coverage, the magnitude of 7-day TVL movement, same-category protocol count and days since listing. Each observed input is mapped to 0–100 between the minimum and maximum of its log(1 + x) across eligible candidates, including those without a peer. Constant dimensions score 50. Missing dimensions contribute neither points nor weight to the weighted mean.</p>
+          </details>
         </section>
       </div>
     </div>

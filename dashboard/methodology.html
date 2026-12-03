@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Token Radar · Scoring Methodology</title>
+  <title>Token Radar · Historical Scoring Methodology</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="data.js"></script>
   <script defer src="growth.js"></script>
@@ -21,8 +21,8 @@
         </div>
       </div>
       <div class="intro">
-        <h1>Scoring methodology</h1>
-        <p>How Token Radar screens protocols, ranks candidates and estimates potential FDV.</p>
+        <h1>Historical scoring methodology</h1>
+        <p>How the December 2026 historical snapshot was screened, ranked by score and used to estimate potential FDV.</p>
       </div>
     </header>
 
@@ -55,6 +55,7 @@
         <p>8,980 snapshot records were excluded from the board by the eligibility filters (8,776) or the 150-entry cutoff (204). Another 12 passed the filters but had no eligible twin.</p>
 
         <p>Filters exclude missing TVL, TVL below $1M, inactive protocols, centralized exchanges, staking or restaking, wrappers and pegged assets, and token signals on the protocol or its linked group. Token signals include symbols, token addresses, asset tokens, CoinGecko or CoinMarketCap IDs, and positive circulating market caps. A record can meet several exclusion rules.</p>
+        <p>The historical ranks preserve the recorded snapshot signals. USDT0 and Function FBTC are verified token products that passed those snapshot filters. The <a href="../data/detail-observations.json">historical observations</a> record their official documentation.</p>
 
         <h2>Peer valuation</h2>
         <p>An eligible twin has the same DefiLlama category, passes the status and category filters, has at least $1M in TVL and has a positive circulating market cap. The matcher minimizes |ln(twin TVL ÷ candidate TVL)|, breaking ties by slug. The anchor is candidate TVL × twin circulating market cap ÷ twin TVL. The low, mid and high potential FDV scenarios use 1×, 2× and 3× the unrounded anchor, each rounded to the nearest USD.</p>
@@ -68,14 +69,14 @@
           <li id="board-growth"></li>
           <li id="detail-growth"></li>
         </ul>
-        <p>The board baseline sample is selected from the top 50 by score. The detail comparison uses the top 20 dossiers. Each count includes only rows with a valid frozen baseline. Growth divides snapshot TVL by the positive TVL baseline at midnight UTC 30 calendar days earlier, then subtracts one. Ranks beyond 50 are outside the baseline sample.</p>
-        <p>Frozen daily TVL observations come from DefiLlama and peer FDV quotes come from CoinGecko. Observation dates and original sources are recorded in the <a href="../dossier.json">protocol dossier ↗</a>.</p>
+        <p>The board baseline sample is selected from the top 50 by score. The detail comparison uses the 20 historical details. Each count includes only rows with a valid frozen baseline. Growth divides snapshot TVL by the positive TVL baseline at midnight UTC 30 calendar days earlier, then subtracts one. Ranks beyond 50 are outside the baseline sample.</p>
+        <p>Frozen daily TVL observations come from DefiLlama and peer FDV quotes come from CoinGecko. Observation dates and original sources are recorded in the <a href="../data/detail-observations.json">historical observations ↗</a>.</p>
       </section>
     </div>
     <section class="panel" aria-labelledby="valuation-heading">
       <div class="panel-heading">
         <h2 id="valuation-heading">Top 20 potential FDV scenarios</h2>
-        <p>Protocol details show the underlying snapshot evidence. The dossier records the exact TVLs, circulating market cap and unrounded anchor for each estimate.</p>
+        <p>Protocol details show the underlying snapshot evidence. The <a href="data.js">generated historical data</a> records each detail, the exact TVLs, circulating market cap and unrounded anchor.</p>
       </div>
       <div class="table-wrap detail-table" tabindex="0" role="region" aria-labelledby="valuation-heading">
         <table>
@@ -87,7 +88,7 @@
     <section class="panel" aria-labelledby="unmatched-heading">
       <div class="panel-heading">
         <h2 id="unmatched-heading">Protocols without a twin</h2>
-        <p>These candidates have indicative scores. Potential FDV and airdrop values are unavailable without an eligible twin, and the dossier records each matching gap.</p>
+        <p>These candidates have indicative scores. Potential FDV and airdrop values are unavailable without an eligible twin, and the <a href="data.js">generated historical data</a> records why each candidate was unmatched.</p>
       </div>
       <ul id="unmatched-protocols" class="unmatched-protocols"></ul>
     </section>

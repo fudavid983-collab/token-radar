@@ -1,58 +1,53 @@
 # Token Radar
 
-Token Radar is an offline dashboard for make.fun's **token-radar-01** competition. It ranks DeFi protocols with no detected token signal and estimates potential fully diluted valuation (FDV) using tokenized peers. The leaderboard contains **150 candidates**, and the **top 20 by score** have dossiers with score breakdowns, peer comparisons, TVL history and farming checklists.
+Token Radar is an offline dashboard for make.fun's **token-radar-01** competition. It includes a sealed valuation leaderboard and a separate historical score board.
 
 ## Run locally
 
-Use Node.js 22.18 or later in the Node.js 22 series and run these commands from the repository root.
+Use Node.js 22.18 or later in the Node.js 22 series. From the repository root, run `node main.ts` to regenerate `board.json`, `dashboard/view-data.js`, `dashboard/story-data.js` and the historical `dashboard/data.js` offline. To type-check before generating, run `npm ci` followed by `npm run start`. Installing development dependencies requires npm registry access or a populated cache.
+
+Open [dashboard/index.html](dashboard/index.html) from disk. The default view uses the November sealed valuation board. The December 2026 historical scores and [historical scoring methods](dashboard/methodology.html) have labeled links in the header.
+
+Generate the sealed submission package in a separate directory.
 
 ```sh
-npm ci
-npm run start
+node main.ts --input input --output ../token-radar-output
 ```
 
-Run `node main.ts` to regenerate `board.json`, `dossier.json` and `dashboard/data.js` directly from the checked-in snapshot and supplemental observations. The start script type-checks the project before running the same generator. Open [dashboard/index.html](dashboard/index.html) from disk. The checked-in dashboard, detail pages and [methodology](dashboard/methodology.html) work offline without a server. Installing dependencies requires npm registry access or a populated cache.
+The sealed command writes the board, offline dashboard, submission screenshots and a newly built dossier. Copy its `dossier.json` to the repository root when refreshing the checked-in submission artifacts. To fetch a fresh snapshot for the historical view, run `npm run fetch-data` with `curl` and network access. Review the observation coverage before regenerating. The sealed board uses the frozen competition input.
 
-To refresh the source snapshot, run `npm run fetch-data` with `curl` and network access. Review the supplemental observations and farming coverage before regenerating.
+## Data sources and dashboard views
 
-## Data sources and coverage
+- The [official sealed snapshot](input/snapshot.json) contains 758 protocol records as of 2026-11-14. The 150-row [root board.json](board.json) covers 40/40 watchlist protocols. Optional seats require an eligible same-category peer, TVL below the kit's $50 million ceiling and a name without a version suffix. They are filled by descending five-dimensional score, descending TVL and ascending slug. The finished board is sorted by implied USD value. All rows have details and farming steps.
+- The Q25 sealed homepage has two story cards for positive seven-day TVL changes and sector TVL. It shows TVL concentration separately and five 30-day TVL trends from DefiLlama daily observations ending at the sealed TVL. The concentration share divides TVL of the ten largest protocols by total TVL across the sealed board.
+- The [historical snapshot](data/snapshot.json) contains 9,142 records as of 2026-12-01 17:10:48.815 UTC. Of 354 candidates with an eligible peer, the top 150 by score are in [dashboard/data.js](dashboard/data.js), with 20 full details and 12 additional eligible candidates disclosed with their missing-peer reasons. The heatmap sizes sectors by TVL and colors them by unweighted mean score. USDT0 and Function FBTC are flagged as verified token products where the historical snapshot filter missed them. [Historical observations and documentation](data/detail-observations.json)
+- The historical Top 50 is the target baseline sample. Valid 30-day changes are available for **21/150** board rows and **13/150** in the top-20 detail comparison. **Tydro (+301.27%)** leads both comparisons. The [frozen observations](data/detail-observations.json) record exact UTC baseline dates, daily DefiLlama TVL and available CoinGecko peer FDV quotes.
 
-- The [DefiLlama protocols snapshot](data/snapshot.json) contains **9,142 records** fetched at **2026-12-01 17:10:48 UTC**. Of **354 ranked candidates** with a valid peer, the top **150** appear in [board.json](board.json). The dashboard shows the score Top 20, the TVL Top 10, and sector shares by count across all 150 rows. The TVL Top 10 share divides their combined TVL by total board TVL.
-- [Supplemental observations](data/detail-observations.json) record DefiLlama daily TVL and CoinGecko peer FDV quotes. The 30- and 90-day comparisons use the frozen snapshot TVL and exact UTC baseline dates.
-- The 30-day TVL benchmark covers the top **50 of 150** ranked rows. Its largest increase is Tydro at **301.27%**. The dashboard also compares the **20 of 150** protocols with dossiers, where Metric V1 leads at **102.42%**.
+## Scoring and peer valuation
 
-## Scoring methodology
-
-Eligibility requires reported TVL of at least **$1 million** and no detected token signal in the linked protocol group. Token signals include symbols, token addresses, asset tokens, CoinGecko and CoinMarketCap IDs, and positive market capitalization. The filter excludes inactive entries, centralized exchanges, staking and restaking, and known wrapped or pegged assets. [Ranking implementation](src/ranking.ts)
+The scoring cohort has reported TVL of at least $1 million. Filters exclude inactive protocols, centralized exchanges, staking and restaking, known wrapped or pegged assets, and linked protocol groups with recorded token evidence. Sealed watchlist entries outside the scoring cohort still receive a board seat. [Ranking implementation](src/ranking.ts)
 
 | Dimension | Nominal weight | Input |
 | --- | ---: | --- |
 | Scale | 25% | Reported protocol TVL in USD |
-| Monetization | 25% | An observed value of 1 when a fees adapter is recorded |
-| Users | 20% | Number of chains with positive TVL as a proxy for reach |
-| Sector | 15% | Same-category protocol count after TVL, status and category filters, including tokenized peers |
-| Readiness | 15% | Whole days since DefiLlama listing as a proxy for maturity |
+| Monetization | 25% | An observed flag of 1 when a fees adapter is recorded |
+| Users | 20% | Absolute seven-day TVL change in percentage points as an activity proxy |
+| Category | 15% | Same-category protocol count after TVL, status and category filters, including tokenized peers |
+| Readiness | 15% | Whole days since DefiLlama listing as a maturity proxy |
 
-Each observed input is normalized as `log1p(value) / log1p(max)`, where the maximum comes from candidates with a valid peer. An observed maximum of zero gives a normalized value of zero. The score is 100 times the weighted sum of normalized inputs divided by `weightUsed`, the sum of nominal weights for observed inputs. Missing inputs are omitted. Each observed dimension's effective weight is its nominal weight divided by `weightUsed`. Ties are broken by higher TVL, then by slug.
+Each observed dimension scores `100 × (log1p(value) − log1p(min)) / (log1p(max) − log1p(min))`. Each snapshot has its own bounds across eligible candidates, including candidates without a peer. Constant dimensions receive 50. The total is the weighted mean across observed dimensions, rounded to two decimals. Missing values stay null and their weights are omitted from the denominator. The sealed snapshot lacks fees-adapter observations. Actual revenue and user counts are unavailable. [Scoring implementation](src/scoring.ts)
 
-A tokenized peer must share the DefiLlama category, have at least **$1 million** in TVL and have a positive circulating market cap. The matcher minimizes absolute log TVL distance and breaks ties by slug. The valuation anchor is the candidate's TVL multiplied by the peer's circulating market cap / TVL ratio. The potential FDV range is **1×–3×** that anchor, with each endpoint rounded to the nearest USD. Where available, the dossier separately displays the peer's observed FDV / TVL ratio and quote time.
-
-## Known gaps
-
-- Token detection depends on the snapshot and can miss existing tokens. Actual revenue and active-user counts are unavailable. Scoring uses fees adapter coverage and positive-TVL chain count as proxies.
-- The board has **11 empty official-site URLs** and **32 explicit nulls** across scoring inputs, normalized values and adapter flags. `tvlGrowth30d` is available for **50/150** board rows, with the key absent on the other 100. The separate detail comparison covers **20/150**. Some exact-date TVL and peer FDV observations are unavailable. [Dossier and coverage records](dossier.json)
-- **12 eligible candidates** lack a valid peer and are recorded in the dossier's `withoutTwin` list with indicative scores and no valuation. Each ranked candidate's valuation relies on a single peer, and large TVL differences limit comparability. [Scoring model review](scoring-model-review-notes.md)
-- Issuance schedules and individual eligibility and allocations remain unverified. Where peer FDV is available, the farming checklist illustrates a hypothetical aggregate distribution of **5–10%** of that FDV. [Farming checklists](src/farming.ts)
+An eligible peer shares the candidate's category, meets the $1 million minimum TVL and has a positive circulating market cap. The matcher minimizes absolute log TVL distance and breaks ties by slug. The valuation anchor is candidate TVL × peer circulating market cap / peer TVL. The top 20 of each view show 1×, 2× and 3× potential FDV where a peer is available, each rounded from the unrounded anchor. Mandatory sealed rows without a peer use the kit fallback. Historical details cite observed peer FDV separately and use it for a **5–10%** hypothetical aggregate distribution when available. Token issuance and individual eligibility or allocations remain unverified. [Historical scoring methods](dashboard/methodology.html)
 
 ## Submission
 
-- [P6 homepage](screenshots/data-stories-v2.png)
-- [P6 Gauntlet protocol detail](screenshots/detail-q10.png)
-- [P6 scoring methodology](screenshots/methodology-q10.png)
-- [Codex task archive](transcripts/README.md) and [Q17–Q20 delivery evidence](transcripts/q17-q20.md)
-- [Submission checklist](SUBMISSION-CHECKLIST.md)
+Q25 rebuilt the root dossier for the revised homepage. Q27 refreshed the three submission PNGs from that layout. Q28 recaptured the same views from the reranked sealed export and rebuilt the dossier. All three PNGs are 1440 × 810 and each is under 512 KiB.
 
-The three P6 captures use the Q19 baseline and predate Q20. The competition-sized board, detail and filtered-view captures are in [screenshots/submission/](screenshots/submission/).
+- [Valuation board with Q25 stories, TVL concentration and trends](screenshots/submission/1-board.png)
+- [Steakhouse Financial detail with the Q22 radar and Api3 peer card](screenshots/submission/2-detail.png)
+- [Risk Curators filter sorted by TVL](screenshots/submission/3-filtered.png)
+
+See the [submission checklist](SUBMISSION-CHECKLIST.md), [kit adaptation plan](KIT-ADAPTATION-PLAN.md) and [Codex task archive](transcripts/README.md).
 
 ## Screenshot archive
 

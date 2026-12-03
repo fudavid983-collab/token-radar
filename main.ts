@@ -19,6 +19,7 @@ type OfficialUrlObservation = { source: string, retrievedAt: string, url: string
 type DetailObservations = {
   snapshotAt: string
   history: Record<string, HistoryObservation>
+  verifiedTokenProducts?: Record<string, { description: string, source: string }>
   officialUrls?: Record<string, OfficialUrlObservation>
   peerFdv: Record<string, { fdv: number | null, asOf: string }>
   peerFdvSource: string
@@ -191,9 +192,10 @@ async function writeCheckout() {
     snapshotCount: protocols.length,
     rankedCount: ranked.length,
     withoutTwin: withoutTwin.length,
-    unmatched: withoutTwin.map(({ name, airdropScenario }) => ({ name, reason: airdropScenario.reason })),
+    unmatched: withoutTwin.map(({ name, missingReason }) => ({ name, reason: missingReason })),
     boardCount: board.length,
     heatmap,
+    verifiedTokenProducts: observationsMatch ? observations.verifiedTokenProducts ?? {} : {},
     entries: boardWithGrowth.map(row => {
       const { rank, slug, name, tvl, category, score, weightUsed, fdvLow, fdvMid, fdvHigh, twin, signals } = row
       const tvlGrowth30d = 'tvlGrowth30d' in row ? row.tvlGrowth30d : undefined

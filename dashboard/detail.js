@@ -55,6 +55,13 @@ if (snapshot) {
     setText('detail-category', categoryLabel(rowData.category))
     setText('detail-title', rowData.name)
     setText('detail-positioning', rowData.positioning)
+    const product = data.verifiedTokenProducts?.[rowData.slug]
+    const tokenStatus = byId('detail-token-product')
+    tokenStatus.hidden = !product
+    tokenStatus.replaceChildren(...(product ? [
+      `Verified token product. ${product.description} `,
+      link('Official documentation ↗', product.source)
+    ] : []))
     setText('detail-rank', `#${rowData.rank}`)
     setText('detail-score', rowData.score.toFixed(2))
     setText('detail-fdv', `${compact.format(rowData.fdvLow)} – ${compact.format(rowData.fdvHigh)}`)

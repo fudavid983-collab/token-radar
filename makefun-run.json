@@ -1,0 +1,36 @@
+{
+  "format": "makefun-run/1",
+  "prompt": {
+    "text": "Unknown. The original opening prompt for the build is unavailable.",
+    "origin": "other",
+    "via": "Unknown. The original session launch context is unavailable."
+  },
+  "system_prompt": {
+    "status": "gap",
+    "why": null
+  },
+  "instructions": {
+    "status": "withheld",
+    "why": "The original build instruction files are unavailable to this preflight. Which files were used and where they were kept are unknown."
+  },
+  "mcp_servers": [],
+  "gaps": [
+    {
+      "kind": "partial-export",
+      "why": "No original build-session exports are available here for the top-level sessions or any parent, child or worker sessions. The Q27 search found zero; the repository holds delivery notes and an index. The session inventory is unknown."
+    },
+    {
+      "kind": "system-prompt",
+      "why": "The original build system prompt is unavailable to this preflight. Its location and whether any original session recorded it are unknown."
+    }
+  ],
+  "declared": {
+    "harness": null,
+    "harness_version": null,
+    "model": null,
+    "provider": null,
+    "reasoning_effort": null,
+    "notes": "Incomplete preflight record for candidate 787fae09732021815f80d7a24e802d93cdd22a32. The opening-prompt field records an unknown value. The original build harness, version, provider, model, effort and MCP inventory are unverified. Empty MCP and context lists identify the absence of verified items available here."
+  },
+  "context": []
+}

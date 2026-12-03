@@ -13,9 +13,6 @@
   <script defer src="app.js"></script>
   <!-- historical --><script defer src="detail.js"></script><!-- end historical -->
   <style>
-    #sealed-view label { display: inline-flex; align-items: center; gap: .5rem; margin: .8rem 1rem .3rem 0; }
-    #sealed-view :is(input, select) { color-scheme: dark; font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: .4rem; padding: .4rem .6rem; }
-    #sealed-results { color: var(--muted); }
     #sealed-steps { padding: 0 1.5rem .8rem 3rem; max-width: 90ch; }
     #sealed-steps li { margin: .6rem 0; }
   </style>
@@ -214,23 +211,58 @@
         <div class="brand"><span aria-hidden="true" class="radar"></span>Token Radar</div>
         <div class="trust"><span><i></i>DefiLlama</span><time id="sealed-date"></time>
           <!-- historical --><a class="method-link" href="?view=score">Historical score board ↗</a><!-- end historical -->
+          <!-- historical --><a class="method-link" href="methodology.html">Scoring methodology ↗</a><!-- end historical -->
         </div>
       </div>
-      <div class="intro" id="sealed-intro"><h1>Pre-token valuation board</h1>
-        <p>Protocols with no recorded token, ranked by their implied launch value in USD.</p>
-      </div>
     </header>
-    <dl class="kpis" id="sealed-kpis">
-      <div><dt>Ranked protocols</dt><dd id="sealed-count"></dd><small>Watchlist and early candidates</small></div>
-      <div><dt>Watchlist coverage</dt><dd id="sealed-watch"></dd><small>Protocols from the sealed watchlist</small></div>
-      <div><dt>Peer valuations</dt><dd id="sealed-peers"></dd><small>Anchored to circulating market cap / TVL</small></div>
-      <div><dt>Highest implied value</dt><dd id="sealed-peak"></dd><small id="sealed-leader"></small></div>
-    </dl>
-    <section class="data-stories sealed-stories" id="sealed-stories" aria-labelledby="sealed-stories-heading">
-      <h2 id="sealed-stories-heading">Data stories</h2>
-      <p class="story-source"></p>
-      <div class="story-grid"></div>
-    </section>
+    <div id="sealed-overview">
+      <div class="intro" id="sealed-intro">
+        <div>
+          <h1>Pre-token valuation board</h1>
+          <p>Protocols with no recorded token, ranked by their implied launch value in USD.</p>
+          <a class="sealed-board-link" href="#sealed-list">Jump to leaderboard ↓</a>
+        </div>
+        <aside id="sealed-concentration" aria-labelledby="sealed-concentration-heading">
+          <h2 id="sealed-concentration-heading">TVL concentration</h2>
+          <p id="sealed-concentration-summary"></p>
+          <p id="sealed-concentration-sample"></p>
+        </aside>
+      </div>
+      <dl class="kpis" id="sealed-kpis">
+        <div><dt>Ranked protocols</dt><dd id="sealed-count"></dd><small>Watchlist and early candidates</small></div>
+        <div><dt>Watchlist coverage</dt><dd id="sealed-watch"></dd><small>Protocols from the sealed watchlist</small></div>
+        <div><dt>Peer valuations</dt><dd id="sealed-peers"></dd><small>Anchored to circulating market cap / TVL</small></div>
+        <div><dt>Highest implied value</dt><dd id="sealed-peak"></dd><small id="sealed-leader"></small></div>
+      </dl>
+      <section id="sealed-trends" aria-labelledby="sealed-trends-heading">
+        <header>
+          <h2 id="sealed-trends-heading">30-day TVL trends</h2>
+          <p id="sealed-trend-sample"></p>
+        </header>
+        <ul id="sealed-trend-cards" tabindex="0" aria-label="TVL trends for the largest protocols by TVL"></ul>
+        <p class="trend-source">DefiLlama daily history, ending with the sealed TVL. Charts share a percentage scale.</p>
+      </section>
+      <div class="sealed-board-layout">
+        <section class="data-stories sealed-stories" id="sealed-stories" aria-labelledby="sealed-stories-heading">
+          <h2 id="sealed-stories-heading">Data stories</h2>
+          <div class="story-grid"></div>
+        </section>
+        <section class="panel leaderboard" id="sealed-list" aria-labelledby="sealed-heading">
+          <div class="panel-heading">
+            <h2 id="sealed-heading">Valuation leaderboard</h2>
+            <div class="sealed-controls">
+              <label>Filter protocols <input id="sealed-filter" type="search" placeholder="Name, slug or sector"></label>
+              <label>Sort by <select id="sealed-sort"><option value="rank">Implied value</option><option value="tvl_usd">TVL</option><option value="change_7d">7-day TVL change</option></select></label>
+              <span id="sealed-results" role="status"></span>
+            </div>
+          </div>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable valuation leaderboard"><table>
+            <thead><tr><th scope="col">Rank</th><th scope="col">Protocol</th><th scope="col">Sector</th><th scope="col" class="numeric">TVL</th><th scope="col" class="numeric">7-day TVL</th><th scope="col" class="numeric">Implied value</th></tr></thead>
+            <tbody id="sealed-rows"></tbody>
+          </table></div>
+        </section>
+      </div>
+    </div>
     <article id="sealed-detail" hidden aria-labelledby="sealed-title">
       <nav class="detail-nav" aria-label="Protocol details"><a href="#sealed-list">← Back to board</a></nav>
       <header class="panel detail-hero">
@@ -254,18 +286,6 @@
         <ol id="sealed-steps"></ol>
       </section>
     </article>
-    <section class="panel leaderboard" id="sealed-list" aria-labelledby="sealed-heading">
-      <div class="panel-heading">
-        <h2 id="sealed-heading">Valuation leaderboard</h2>
-        <label>Filter protocols <input id="sealed-filter" type="search" placeholder="Name, slug or sector"></label>
-        <label>Sort by <select id="sealed-sort"><option value="rank">Implied value</option><option value="tvl_usd">TVL</option><option value="change_7d">7-day TVL change</option></select></label>
-        <span id="sealed-results" role="status"></span>
-      </div>
-      <div class="table-wrap"><table>
-        <thead><tr><th>Rank</th><th>Protocol</th><th>Sector</th><th class="numeric">TVL</th><th class="numeric">7-day TVL</th><th class="numeric">Implied value</th></tr></thead>
-        <tbody id="sealed-rows"></tbody>
-      </table></div>
-    </section>
   </main>
 </body>
 </html>

@@ -307,7 +307,7 @@ if (snapshot) {
 }
 
 if (globalThis.sealedRadarStories) {
-  const { asOf, candidates, missingTvl, totalTvl, tvl, growth, sectors } = globalThis.sealedRadarStories
+  const { asOf, candidates, missingTvl, totalTvl, tvl, trend, growth, sectors } = globalThis.sealedRadarStories
   const missing = '未分类/缺失'
   const moneyFormat = new Intl.NumberFormat('en-US', {
     style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 2
@@ -319,6 +319,15 @@ if (globalThis.sealedRadarStories) {
   const money = value => value == null ? missing : moneyFormat.format(value)
   const share = value => value == null ? missing : percent.format(value)
   const change = value => value == null ? missing : growthPercent.format(value / 100)
+  const reportedTvl = candidates - missingTvl
+  document.getElementById('sealed-concentration-summary').textContent = tvl.share == null
+    ? 'TVL share unavailable.'
+    : `The ${tvl.count} largest protocols hold ${share(tvl.share)} of the board’s ${money(totalTvl)} in TVL.`
+  document.getElementById('sealed-concentration-sample').textContent = tvl.leader
+    ? `${tvl.leader} leads at ${money(tvl.leaderTvl)} · ${reportedTvl}/${candidates} report TVL`
+    : `${reportedTvl}/${candidates} report TVL`
+  renderSealedTrends(trend, asOf, money, growthPercent)
+
   const cards = [
     {
       label: 'Protocol TVL',
@@ -330,19 +339,25 @@ if (globalThis.sealedRadarStories) {
       label: '7-day TVL growth',
       count: growth.count,
       headline: growth.leader ? `${growth.leader} leads weekly TVL gains at ${change(growth.change)}.` : missing,
-      subtitle: `Top ${growth.count} threshold ${change(growth.lastChange)} · Growth ${missing} ${growth.missing}`
+      subtitle: `Top ${growth.count} threshold ${change(growth.lastChange)} · Growth ${missing} ${growth.missing}`,
+      sealedSubtitle: `Cutoff ${change(growth.lastChange)} · ${candidates - growth.missing}/${candidates} report 7-day change`
     },
     {
       label: 'Sector TVL',
       count: sectors.count,
-      headline: sectors.leader ? `${sectors.leader} leads sector TVL at ${money(sectors.leaderTvl)}.` : missing,
-      subtitle: `Top ${sectors.count} share of board TVL ${share(sectors.share)} · Sector ${missing} ${sectors.missing}`
+      headline: sectors.leader ? `${sectors.leader} holds the most TVL at ${money(sectors.leaderTvl)}.` : missing,
+      subtitle: `Top ${sectors.count} share of board TVL ${share(sectors.share)} · Sector ${missing} ${sectors.missing}`,
+      sealedSubtitle: `${share(sectors.share)} of board TVL · ${reportedTvl - sectors.missing}/${reportedTvl} TVL reporters classified`
     }
   ]
   for (const section of document.querySelectorAll('.sealed-stories')) {
-    section.querySelector('.story-source').textContent =
-      `Sealed snapshot · ${asOf} UTC · ${candidates} pre-token board entries · TVL ${missing} ${missingTvl}`
-    section.querySelector('.story-grid').replaceChildren(...cards.map(({ label, count, headline, subtitle }) => {
+    const isSealedHome = section.id === 'sealed-stories'
+    if (!isSealedHome) {
+      section.querySelector('.story-source').textContent =
+        `Sealed snapshot · ${asOf} UTC · ${candidates} pre-token board entries · TVL ${missing} ${missingTvl}`
+    }
+    const stories = isSealedHome ? cards.slice(1) : cards
+    section.querySelector('.story-grid').replaceChildren(...stories.map(({ label, count, headline, subtitle, sealedSubtitle }) => {
       const card = document.createElement('article')
       card.className = 'panel story-card'
       const title = document.createElement('h3')
@@ -351,11 +366,59 @@ if (globalThis.sealedRadarStories) {
       hook.className = 'story-hook'
       hook.textContent = headline
       const caption = document.createElement('small')
-      caption.textContent = subtitle
+      caption.textContent = isSealedHome ? sealedSubtitle : subtitle
       card.append(title, hook, caption)
       return card
     }))
   }
+}
+
+function renderSealedTrends({ start, protocols }, end, money, percent) {
+  const series = protocols.map(({ name, points }) => ({
+    name, points, changes: points?.[0] > 0 ? points.map(value => value / points[0] - 1) : []
+  }))
+  const measured = series.filter(({ changes }) => changes.length).length
+  document.getElementById('sealed-trend-sample').textContent =
+    `${start} to ${end} UTC · ${measured}/${protocols.length} largest by board TVL have 30-day history`
+  const changes = series.flatMap(row => row.changes)
+  const low = Math.min(0, ...changes)
+  const range = Math.max(0, ...changes) - low || 1
+  const y = value => 30 - (value - low) / range * 26
+
+  document.getElementById('sealed-trend-cards').replaceChildren(...series.map(({ name, points, changes }) => {
+    const item = document.createElement('li')
+    const label = document.createElement('strong')
+    const change = document.createElement('span')
+    label.textContent = name
+    const last = changes.at(-1)
+    change.textContent = last === undefined ? 'History unavailable' : percent.format(last)
+    change.className = last === undefined ? '' : last < 0 ? 'trend-loss' : 'trend-gain'
+    item.append(label, change)
+    if (last === undefined) return item
+
+    const chart = document.createElement('canvas')
+    chart.width = 240
+    chart.height = 34
+    chart.setAttribute('role', 'img')
+    chart.setAttribute('aria-label', `${name} TVL from ${money(points[0])} on ${start} to ${money(points.at(-1))} on ${end} UTC`)
+    chart.title = chart.getAttribute('aria-label')
+    const context = chart.getContext('2d')
+    context.strokeStyle = '#7a626d'
+    context.beginPath()
+    context.moveTo(2, y(0))
+    context.lineTo(238, y(0))
+    context.stroke()
+    context.beginPath()
+    context.moveTo(2, y(0))
+    for (let i = 1; i < changes.length; i++) {
+      context.lineTo(2 + i / (changes.length - 1) * 236, y(changes[i]))
+    }
+    context.strokeStyle = last < 0 ? '#ffb7be' : '#b5e2c9'
+    context.lineWidth = 2
+    context.stroke()
+    item.append(chart)
+    return item
+  }))
 }
 
 if (globalThis.sealedRadar && !snapshot) renderSealedBoard(globalThis.sealedRadar)
@@ -374,8 +437,8 @@ function renderSealedBoard({ rows, as_of, watchlist_size, weights }) {
   id('count').textContent = rows.length
   id('watch').textContent = `${rows.filter(row => row.watchlist).length} / ${watchlist_size}`
   id('peers').textContent = rows.filter(row => row.peer).length
-  id('peak').textContent = money.format(rows[0].implied_value_usd)
-  id('leader').textContent = rows[0].name
+  id('peak').textContent = rows.length ? money.format(rows[0].implied_value_usd) : '—'
+  id('leader').textContent = rows[0]?.name ?? ''
 
   function showRows() {
     const term = filter.value.trim().toLowerCase()
@@ -404,7 +467,7 @@ function renderSealedBoard({ rows, as_of, watchlist_size, weights }) {
     const row = rows.find(item => location.hash === '#protocol/' + encodeURIComponent(item.slug))
     const previous = id('detail').dataset.slug
     id('detail').hidden = !row
-    for (const section of ['intro', 'kpis', 'stories', 'list']) id(section).hidden = Boolean(row)
+    id('overview').hidden = Boolean(row)
     document.title = row ? `${row.name} · Token Radar` : 'Token Radar · Protocol Dashboard'
     if (!row) {
       if (previous) id('rows').querySelector(`tr[data-slug="${CSS.escape(previous)}"] a`)?.focus()

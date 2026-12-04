@@ -11,17 +11,17 @@
   },
   "instructions": {
     "status": "withheld",
-    "why": "The original build instruction files are unavailable to this preflight. Which files were used and where they were kept are unknown."
+    "why": "The transcripts/README.md index, Q/P notes, README setup, submission checklist and Git history do not identify the original build instructions. Q27 and P15/Q31 found no sessions to confirm which instruction files were used or where they were kept."
   },
   "mcp_servers": [],
   "gaps": [
     {
       "kind": "partial-export",
-      "why": "No original build-session exports are available here for the top-level sessions or any parent, child or worker sessions. The Q27 search found zero; the repository holds delivery notes and an index. The session inventory is unknown."
+      "why": "Q27 reported zero sessions from its bundle search. P15/Q31 and Q33 found zero locally. The transcripts/README.md index and Q/P notes document deliveries. Original top-level, parent, child and worker exports, the session inventory and any harness export limits remain unverified."
     },
     {
       "kind": "system-prompt",
-      "why": "The original build system prompt is unavailable to this preflight. Its location and whether any original session recorded it are unknown."
+      "why": "The transcripts/README.md index and Q/P delivery notes contain no original system prompt. Q27, P15/Q31 and Q33 preflight notes document missing original recordings. The prompt's location, presence in original recordings and any harness disclosure restriction remain unverified."
     }
   ],
   "declared": {
@@ -30,7 +30,7 @@
     "model": null,
     "provider": null,
     "reasoning_effort": null,
-    "notes": "Incomplete preflight record for the Q32 review baseline at main commit 942dfef8714565dfb63dac6e8d2e74478e7859d9. The opening-prompt field records an unknown value. The original build harness, version, provider, model, effort and MCP inventory are unverified. Empty MCP and context lists identify the absence of verified items available here."
+    "notes": "Q35 evidence review at c58e5a8b538e1c971a0f2dcd5a1ad72b3df0ceee. prompt.text: the transcripts/README.md index and Q/P delivery notes record outcomes and task links; the original first user message is unavailable. prompt.via and prompt.origin: those links and the Git delivery history do not establish the original launch method or parent chat. harness, harness_version, model, provider and reasoning_effort: the delivery index, Git history and Q27, P15/Q31 and Q33 preflight records supply no original-session configuration or provider metadata for these five fields. The Node and kit versions identify later checks. mcp_servers: the delivery notes, README, SUBMISSION-CHECKLIST.md and P15/Q31 preflight record supply no original server inventory or tool-call evidence. context: those records and the committed file list do not establish which instructions, parent chats or other attachments were supplied to the build. Empty lists record zero verified items."
   },
   "context": []
 }

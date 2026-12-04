@@ -34,3 +34,16 @@ Two independent reviewers compared the Q10 opening view with the light variant i
 | 2 | 0 | 0 | 2/2 (100%) | 80% |
 
 The Dune homepage was shown after votes were locked for visual hierarchy only. The notes include the three answers from each reviewer, the source revisions and rendering checks, and five prioritized follow-ups. [Q11 blind review #2 notes](blind-review-2-notes.md)
+
+## Q31 internal blind review #4 and public competitors
+
+**Adopt B for the sealed valuation board.** Two independent GPT-6.2 Astra reviewers saw the same 150 protocols and dashboard design in opposite orders. Each chose B for all three questions. It directly uses TVL, seven-day growth and listing age on all 150 rows. A uses all three on the seven fallback rows.
+
+| Question | Reviewer 1 | Reviewer 2 | B win rate |
+| --- | --- | --- | ---: |
+| Fit to the official valuation requirement | B | B | 2/2 (100%) |
+| Credibility of the explanation | B | B | 2/2 (100%) |
+| Credibility of the ranking | B | B | 2/2 (100%) |
+| **Total** | **3 B** | **3 B** | **6/6 (100%)** |
+
+The adoption threshold was 80% (at least five of six votes). Both reviewers flagged the 233.86× TVL gap behind the leading valuation. Public development entries show held-out valuation checks and costs alongside the ranking. Their provisional standings give context for competition. The notes record the verified main SHA, the blind labels, each ballot and the public sources. [Q31 review notes](transcripts/q31-blind-review-4-notes.md)

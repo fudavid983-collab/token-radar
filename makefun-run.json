@@ -7,7 +7,7 @@
   },
   "system_prompt": {
     "status": "gap",
-    "why": "The original build system prompt is unavailable to this preflight. Its location and whether any original session recorded it are unknown."
+    "why": null
   },
   "instructions": {
     "status": "withheld",
